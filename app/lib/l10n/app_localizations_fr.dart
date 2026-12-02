@@ -2033,4 +2033,56 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get planInUse => 'Plan en cours';
+
+  @override
+  String get accountRequiredTitle => 'Créez votre compte';
+
+  @override
+  String get accountRequiredHint =>
+      'C\'est gratuit et rapide : votre numéro de téléphone suffit.';
+
+  @override
+  String get accountReasonBook =>
+      'Un compte est nécessaire pour envoyer une demande de réservation et suivre la réponse de l\'hôtel.';
+
+  @override
+  String get accountReasonContact =>
+      'Un compte est nécessaire pour contacter l\'annonceur ou demander une visite.';
+
+  @override
+  String get accountReasonFavorite =>
+      'Un compte est nécessaire pour enregistrer vos annonces préférées et les retrouver sur tous vos appareils.';
+
+  @override
+  String get accountReasonReport =>
+      'Un compte est nécessaire pour signaler une annonce.';
+
+  @override
+  String get accountReasonRequests =>
+      'Vos réservations et vos demandes de contact apparaîtront ici une fois votre compte créé.';
+
+  @override
+  String get accountReasonNotifications =>
+      'Un compte est nécessaire pour recevoir les réponses des hôtels et des annonceurs.';
+
+  @override
+  String get accountReasonPro =>
+      'Un compte est nécessaire pour publier vos annonces : hôtel, agence, promoteur ou particulier.';
+
+  @override
+  String get haveAccountSignIn => 'J\'ai déjà un compte';
+
+  @override
+  String get signUpWelcome => 'Créez votre compte ZAKA';
+
+  @override
+  String get signUpTagline =>
+      'Gratuit, avec votre numéro de téléphone, votre e-mail ou votre compte Google.';
+
+  @override
+  String get accountGuestTitle => 'Vous visitez ZAKA';
+
+  @override
+  String get accountGuestBody =>
+      'Parcourez librement les hôtels et les biens. Créez un compte pour réserver, contacter les annonceurs et garder vos favoris.';
 }

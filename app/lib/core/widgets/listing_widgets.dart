@@ -1,10 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
 import '../../features/auth/data/auth_repository.dart';
+import '../../features/auth/presentation/account_gate.dart';
 import '../../features/listings/data/listings_repository.dart';
 import '../../features/listings/domain/listing.dart';
 import '../../l10n/app_localizations.dart';
@@ -240,7 +240,7 @@ class DetailHeader extends StatelessWidget {
   }
 }
 
-/// Bouton cœur : ajoute ou retire des favoris (connexion demandée si besoin).
+/// Bouton cœur : ajoute ou retire des favoris (compte demandé au visiteur).
 class FavoriteButton extends ConsumerWidget {
   const FavoriteButton({super.key, required this.targetId, required this.favorite, this.onImage = false});
 
@@ -256,11 +256,8 @@ class FavoriteButton extends ConsumerWidget {
     final palette = ZakaPalette.of(context);
     final isFavorite = ref.watch(favoriteIdsProvider).contains(targetId);
     Future<void> toggle() async {
-      final uid = ref.read(authStateProvider).value?.uid;
-      if (uid == null) {
-        context.push('/connexion?retour=${Uri.encodeComponent(GoRouterState.of(context).uri.toString())}');
-        return;
-      }
+      if (!await requireAccount(context, ref, AccountReason.favorite)) return;
+      final uid = ref.read(authStateProvider).value!.uid;
       final repo = ref.read(favoritesRepositoryProvider);
       isFavorite ? await repo.remove(uid, targetId) : await repo.add(uid, targetId, favorite);
     }

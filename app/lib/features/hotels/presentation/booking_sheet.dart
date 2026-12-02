@@ -6,13 +6,13 @@ import '../../../app/theme.dart';
 import '../../../core/money.dart';
 import '../../../core/widgets/listing_widgets.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../auth/data/auth_repository.dart';
+import '../../auth/presentation/account_gate.dart';
 import '../../listings/domain/listing.dart';
 import '../../listings/presentation/listing_labels.dart';
 import '../../organizations/data/organization_repository.dart';
 import '../../requests/data/requests_repository.dart';
 
-/// Ouvre le formulaire de demande de réservation (connexion demandée si besoin).
+/// Ouvre le formulaire de demande de réservation (compte demandé au visiteur).
 Future<void> showBookingSheet(
   BuildContext context,
   WidgetRef ref, {
@@ -23,10 +23,8 @@ Future<void> showBookingSheet(
   DateTime? checkOut,
   int? guests,
 }) async {
-  if (ref.read(authStateProvider).value == null) {
-    context.push('/connexion?retour=${Uri.encodeComponent('/hotel/${hotel.id}')}');
-    return;
-  }
+  if (!await requireAccount(context, ref, AccountReason.book)) return;
+  if (!context.mounted) return;
   await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,

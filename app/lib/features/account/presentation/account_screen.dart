@@ -6,6 +6,7 @@ import '../../../app/theme.dart';
 import '../../../core/widgets/listing_widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/data/auth_repository.dart';
+import '../../auth/presentation/account_gate.dart';
 import '../../listings/data/listings_repository.dart';
 import '../../organizations/data/organization_repository.dart';
 import '../../requests/data/requests_repository.dart';
@@ -113,21 +114,27 @@ class AccountScreen extends ConsumerWidget {
                     const ZakaLogo(size: 56, color: Colors.white),
                     const SizedBox(height: 16),
                     Text(
-                      l10n.signInWelcome,
+                      l10n.accountGuestTitle,
                       textAlign: TextAlign.center,
                       style: theme.textTheme.titleLarge?.copyWith(color: Colors.white),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      l10n.accountSignedOut,
+                      l10n.accountGuestBody,
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Colors.white.withValues(alpha: 0.85)),
                     ),
                     const SizedBox(height: 20),
                     FilledButton(
                       style: FilledButton.styleFrom(backgroundColor: palette.gold, foregroundColor: palette.onGold),
-                      onPressed: () => context.push('/connexion'),
-                      child: Text(l10n.signIn),
+                      onPressed: () => context.push(signInLocation(signUp: true)),
+                      child: Text(l10n.signUp),
+                    ),
+                    const SizedBox(height: 6),
+                    TextButton(
+                      style: TextButton.styleFrom(foregroundColor: Colors.white),
+                      onPressed: () => context.push(signInLocation()),
+                      child: Text(l10n.haveAccountSignIn),
                     ),
                   ],
                 ),
@@ -139,7 +146,7 @@ class AccountScreen extends ConsumerWidget {
                     icon: Icons.storefront_outlined,
                     title: l10n.homeProAction,
                     subtitle: l10n.homeProTitle,
-                    onTap: () => context.push('/pro'),
+                    onTap: () => openProSpace(context, ref),
                   ),
                   MenuTile(icon: Icons.gavel_outlined, title: l10n.legalTerms, onTap: () => context.push('/cgu')),
                   MenuTile(icon: Icons.privacy_tip_outlined, title: l10n.legalPrivacy, onTap: () => context.push('/confidentialite')),

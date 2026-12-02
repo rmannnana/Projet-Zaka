@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme.dart';
 import '../../../core/widgets/listing_widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/presentation/account_gate.dart';
 import '../../listings/presentation/listing_labels.dart';
 import '../../organizations/data/organization_repository.dart';
 import '../data/requests_repository.dart';
@@ -18,14 +19,18 @@ class MyRequestsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    return DefaultTabController(
-      length: 2,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.navRequests),
-          bottom: PillTabBar(labels: [l10n.bookings, l10n.contactRequests]),
+    return MembersOnly(
+      title: l10n.navRequests,
+      reason: AccountReason.requests,
+      child: DefaultTabController(
+        length: 2,
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(l10n.navRequests),
+            bottom: PillTabBar(labels: [l10n.bookings, l10n.contactRequests]),
+          ),
+          body: const TabBarView(children: [_MyBookings(), _MyLeads()]),
         ),
-        body: const TabBarView(children: [_MyBookings(), _MyLeads()]),
       ),
     );
   }

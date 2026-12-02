@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../auth/data/auth_repository.dart';
+import '../../auth/presentation/account_gate.dart';
 import '../data/account_requests_repository.dart';
 
 extension ReportReasonLabel on ReportReason {
@@ -25,12 +25,10 @@ Future<void> showReportDialog(
   required ReportTarget target,
   required String targetId,
 }) async {
+  if (!await requireAccount(context, ref, AccountReason.report)) return;
+  if (!context.mounted) return;
   final l10n = AppLocalizations.of(context);
-  final uid = ref.read(authStateProvider).value?.uid;
-  if (uid == null) {
-    context.push('/connexion');
-    return;
-  }
+  final uid = ref.read(authStateProvider).value!.uid;
   final messenger = ScaffoldMessenger.of(context);
   final details = TextEditingController();
   ReportReason? reason;

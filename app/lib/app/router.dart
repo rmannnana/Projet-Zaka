@@ -51,10 +51,12 @@ final publicRouterProvider = Provider<GoRouter>((ref) {
     initialLocation: '/',
     refreshListenable: refresh,
     debugLogDiagnostics: kDebugMode,
-    // Espaces pros et vérification du numéro : connexion obligatoire.
+    // Tout se consulte sans compte. Les pages privées ouvertes par un lien direct
+    // (espace pro, une demande, un paiement) renvoient vers la connexion. Les onglets
+    // Demandes et Favoris invitent eux-mêmes le visiteur à créer un compte.
     redirect: (context, state) {
       final path = state.matchedLocation;
-      const private = ['/pro', '/demandes', '/reservations', '/contacts', '/paiement', '/favoris'];
+      const private = ['/pro', '/reservations', '/contacts', '/paiement'];
       final needsAuth = private.any(path.startsWith) ||
           path == '/compte/telephone' ||
           path == '/compte/notifications';
@@ -154,7 +156,10 @@ final publicRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/connexion',
         parentNavigatorKey: _rootKey,
-        builder: (_, state) => SignInScreen(redirectTo: state.uri.queryParameters['retour']),
+        builder: (_, state) => SignInScreen(
+          redirectTo: state.uri.queryParameters['retour'],
+          signUp: state.uri.queryParameters['mode'] == 'inscription',
+        ),
       ),
       GoRoute(
         path: '/pro',

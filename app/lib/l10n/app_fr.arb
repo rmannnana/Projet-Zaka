@@ -1118,5 +1118,19 @@
   "proTypeTitle": "Quel espace créer ?",
   "proTypeIntro": "Chaque espace a ses propres annonces, demandes et abonnement. Vous pourrez en créer d'autres plus tard.",
   "clientLabel": "Client",
-  "planInUse": "Plan en cours"
+  "planInUse": "Plan en cours",
+  "accountRequiredTitle": "Créez votre compte",
+  "accountRequiredHint": "C'est gratuit et rapide : votre numéro de téléphone suffit.",
+  "accountReasonBook": "Un compte est nécessaire pour envoyer une demande de réservation et suivre la réponse de l'hôtel.",
+  "accountReasonContact": "Un compte est nécessaire pour contacter l'annonceur ou demander une visite.",
+  "accountReasonFavorite": "Un compte est nécessaire pour enregistrer vos annonces préférées et les retrouver sur tous vos appareils.",
+  "accountReasonReport": "Un compte est nécessaire pour signaler une annonce.",
+  "accountReasonRequests": "Vos réservations et vos demandes de contact apparaîtront ici une fois votre compte créé.",
+  "accountReasonNotifications": "Un compte est nécessaire pour recevoir les réponses des hôtels et des annonceurs.",
+  "accountReasonPro": "Un compte est nécessaire pour publier vos annonces : hôtel, agence, promoteur ou particulier.",
+  "haveAccountSignIn": "J'ai déjà un compte",
+  "signUpWelcome": "Créez votre compte ZAKA",
+  "signUpTagline": "Gratuit, avec votre numéro de téléphone, votre e-mail ou votre compte Google.",
+  "accountGuestTitle": "Vous visitez ZAKA",
+  "accountGuestBody": "Parcourez librement les hôtels et les biens. Créez un compte pour réserver, contacter les annonceurs et garder vos favoris."
 }

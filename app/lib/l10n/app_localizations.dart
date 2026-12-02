@@ -3399,6 +3399,90 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Plan en cours'**
   String get planInUse;
+
+  /// No description provided for @accountRequiredTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez votre compte'**
+  String get accountRequiredTitle;
+
+  /// No description provided for @accountRequiredHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est gratuit et rapide : votre numéro de téléphone suffit.'**
+  String get accountRequiredHint;
+
+  /// No description provided for @accountReasonBook.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un compte est nécessaire pour envoyer une demande de réservation et suivre la réponse de l\'hôtel.'**
+  String get accountReasonBook;
+
+  /// No description provided for @accountReasonContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un compte est nécessaire pour contacter l\'annonceur ou demander une visite.'**
+  String get accountReasonContact;
+
+  /// No description provided for @accountReasonFavorite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un compte est nécessaire pour enregistrer vos annonces préférées et les retrouver sur tous vos appareils.'**
+  String get accountReasonFavorite;
+
+  /// No description provided for @accountReasonReport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un compte est nécessaire pour signaler une annonce.'**
+  String get accountReasonReport;
+
+  /// No description provided for @accountReasonRequests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos réservations et vos demandes de contact apparaîtront ici une fois votre compte créé.'**
+  String get accountReasonRequests;
+
+  /// No description provided for @accountReasonNotifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un compte est nécessaire pour recevoir les réponses des hôtels et des annonceurs.'**
+  String get accountReasonNotifications;
+
+  /// No description provided for @accountReasonPro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un compte est nécessaire pour publier vos annonces : hôtel, agence, promoteur ou particulier.'**
+  String get accountReasonPro;
+
+  /// No description provided for @haveAccountSignIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai déjà un compte'**
+  String get haveAccountSignIn;
+
+  /// No description provided for @signUpWelcome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez votre compte ZAKA'**
+  String get signUpWelcome;
+
+  /// No description provided for @signUpTagline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gratuit, avec votre numéro de téléphone, votre e-mail ou votre compte Google.'**
+  String get signUpTagline;
+
+  /// No description provided for @accountGuestTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous visitez ZAKA'**
+  String get accountGuestTitle;
+
+  /// No description provided for @accountGuestBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parcourez librement les hôtels et les biens. Créez un compte pour réserver, contacter les annonceurs et garder vos favoris.'**
+  String get accountGuestBody;
 }
 
 class _AppLocalizationsDelegate

@@ -14,9 +14,13 @@ enum _Method { phone, email }
 /// Le téléphone est proposé en premier : c'est l'identifiant le plus répandu
 /// dans la zone UEMOA.
 class SignInScreen extends ConsumerStatefulWidget {
-  const SignInScreen({super.key, this.redirectTo});
+  const SignInScreen({super.key, this.redirectTo, this.signUp = false});
 
+  /// Page à ouvrir une fois connecté. Sans elle, on revient à la page précédente.
   final String? redirectTo;
+
+  /// Ouvre sur la création de compte (visiteur qui veut réserver, contacter…).
+  final bool signUp;
 
   @override
   ConsumerState<SignInScreen> createState() => _SignInScreenState();
@@ -28,7 +32,15 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   String? _googleError;
 
   void _done() {
-    if (mounted) context.go(widget.redirectTo ?? '/compte');
+    if (!mounted) return;
+    final target = widget.redirectTo;
+    if (target != null) {
+      context.go(target);
+    } else if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/compte');
+    }
   }
 
   Future<void> _google() async {
@@ -61,10 +73,14 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             children: [
               const Center(child: ZakaLogo(size: 64)),
               const SizedBox(height: 16),
-              Text(l10n.signInWelcome, textAlign: TextAlign.center, style: theme.textTheme.headlineSmall),
+              Text(
+                widget.signUp ? l10n.signUpWelcome : l10n.signInWelcome,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.headlineSmall,
+              ),
               const SizedBox(height: 6),
               Text(
-                l10n.signInTagline,
+                widget.signUp ? l10n.signUpTagline : l10n.signInTagline,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium?.copyWith(color: ZakaPalette.of(context).muted),
               ),
@@ -88,7 +104,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               const SizedBox(height: 24),
               switch (_method) {
                 _Method.phone => PhoneVerificationForm(onVerified: _done),
-                _Method.email => _EmailForm(onDone: _done),
+                _Method.email => _EmailForm(onDone: _done, signUp: widget.signUp),
               },
               const SizedBox(height: 24),
               Row(
@@ -121,9 +137,10 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
 }
 
 class _EmailForm extends ConsumerStatefulWidget {
-  const _EmailForm({required this.onDone});
+  const _EmailForm({required this.onDone, this.signUp = false});
 
   final VoidCallback onDone;
+  final bool signUp;
 
   @override
   ConsumerState<_EmailForm> createState() => _EmailFormState();
@@ -134,7 +151,7 @@ class _EmailFormState extends ConsumerState<_EmailForm> {
   final _name = TextEditingController();
   final _email = TextEditingController();
   final _password = TextEditingController();
-  bool _signUp = false;
+  late bool _signUp = widget.signUp;
   bool _busy = false;
   String? _error;
 

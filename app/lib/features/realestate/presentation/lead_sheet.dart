@@ -6,7 +6,7 @@ import '../../../app/theme.dart';
 import '../../../core/widgets/listing_widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../account/data/user_repository.dart';
-import '../../auth/data/auth_repository.dart';
+import '../../auth/presentation/account_gate.dart';
 import '../../listings/presentation/listing_labels.dart';
 import '../../organizations/data/organization_repository.dart';
 import '../../requests/data/requests_repository.dart';
@@ -23,11 +23,8 @@ Future<void> showLeadSheet(
   String? unitId,
   String? unitLabel,
 }) async {
-  if (ref.read(authStateProvider).value == null) {
-    final back = targetType == 'property' ? '/bien/$targetId' : '/programme/$targetId';
-    context.push('/connexion?retour=${Uri.encodeComponent(back)}');
-    return;
-  }
+  if (!await requireAccount(context, ref, AccountReason.contact)) return;
+  if (!context.mounted) return;
   await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,

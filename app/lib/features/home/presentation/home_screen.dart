@@ -9,6 +9,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../account/data/account_requests_repository.dart';
 import '../../account/data/user_repository.dart';
 import '../../auth/data/auth_repository.dart';
+import '../../auth/presentation/account_gate.dart';
 import '../../listings/data/listings_repository.dart';
 import '../../listings/presentation/cards.dart';
 
@@ -136,7 +137,9 @@ class _TopBar extends ConsumerWidget {
             icon: Icons.notifications_none_rounded,
             tooltip: l10n.notifications,
             badge: unread,
-            onTap: () => context.push(signedIn ? '/compte/notifications' : '/connexion'),
+            onTap: () => signedIn
+                ? context.push('/compte/notifications')
+                : requireAccount(context, ref, AccountReason.notifications),
           ),
           const SizedBox(width: 8),
         ],
@@ -268,7 +271,7 @@ class _Categories extends StatelessWidget {
     final palette = ZakaPalette.of(context);
     final items = [
       (Icons.bed_outlined, l10n.homeCategoryHotels, palette.peach, palette.onPeach, _SearchMode.hotels),
-      (Icons.vpn_key_outlined, l10n.rent, palette.sage, palette.onSage, _SearchMode.rent),
+      (Icons.vpn_key_outlined, l10n.rent, palette.sky, palette.onSky, _SearchMode.rent),
       (Icons.sell_outlined, l10n.buy, palette.lavender, palette.onLavender, _SearchMode.sale),
       (Icons.domain_outlined, l10n.homeCategoryProjects, palette.mint, palette.onMint, _SearchMode.projects),
     ];
@@ -303,11 +306,11 @@ class _Categories extends StatelessWidget {
 }
 
 /// Bannière d'invitation aux professionnels, dans le bleu marine de la marque.
-class _ProBanner extends StatelessWidget {
+class _ProBanner extends ConsumerWidget {
   const _ProBanner();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final palette = ZakaPalette.of(context);
     return Material(
@@ -322,7 +325,7 @@ class _ProBanner extends StatelessWidget {
           ),
         ),
         child: InkWell(
-          onTap: () => context.push('/pro'),
+          onTap: () => openProSpace(context, ref),
           child: Stack(
             children: [
               Positioned(
