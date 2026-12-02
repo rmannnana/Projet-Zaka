@@ -27,7 +27,7 @@ class _Catalog {
   final bool withId;
 }
 
-final _countries = {for (final c in uemoaCountries) c.code: '${c.flag} ${c.name}'};
+final _countries = {for (final c in uemoaCountries) c.code: c.name};
 
 final _catalogs = [
   _Catalog('cities', 'Villes', [

@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
-/// Couleurs de marque ZAKA : vert sapin, doré, fonds clairs et teintes douces.
+/// Couleurs de marque ZAKA : bleu marine, doré, fonds clairs et teintes douces.
 abstract final class ZakaColors {
-  static const brand = Color(0xFF0B4A3C);
-  static const brandDark = Color(0xFF073428);
+  static const brand = Color(0xFF102A4C);
+  static const brandDark = Color(0xFF0A1D36);
+
+  /// Fin des dégradés de marque (bannières, en-têtes).
+  static const brandLight = Color(0xFF1F4475);
   static const accent = Color(0xFFE6AD5E);
   static const heart = Color(0xFFEA3A47);
-  static const ink = Color(0xFF16211F);
+  static const ink = Color(0xFF141B2A);
 
   /// Statuts : accepté, publié, vérifié…
   static const success = Color(0xFF2E7D4F);
@@ -63,17 +66,17 @@ class ZakaPalette extends ThemeExtension<ZakaPalette> {
     gold: ZakaColors.accent,
     onGold: Color(0xFF2B1D05),
     heart: ZakaColors.heart,
-    muted: Color(0xFF6B7673),
-    line: Color(0xFFE5E9E7),
-    shadow: Color(0x140B2A22),
+    muted: Color(0xFF667085),
+    line: Color(0xFFE4E7EC),
+    shadow: Color(0x140B1A33),
     peach: Color(0xFFFBEFE0),
     onPeach: Color(0xFFB0721A),
     sage: Color(0xFFEAF4EC),
     onSage: Color(0xFF2E7D4F),
     lavender: Color(0xFFF0EDFB),
     onLavender: Color(0xFF5B4BB7),
-    mint: Color(0xFFE4F2EE),
-    onMint: Color(0xFF0B6B5A),
+    mint: Color(0xFFE7EDF6),
+    onMint: Color(0xFF1B3B6B),
     sky: Color(0xFFE8F1FB),
     onSky: Color(0xFF2563A6),
   );
@@ -82,8 +85,8 @@ class ZakaPalette extends ThemeExtension<ZakaPalette> {
     gold: Color(0xFFF0C07A),
     onGold: Color(0xFF2B1D05),
     heart: Color(0xFFFF6B75),
-    muted: Color(0xFFA3AFAB),
-    line: Color(0xFF2B3532),
+    muted: Color(0xFFA5AEBD),
+    line: Color(0xFF2A3341),
     shadow: Color(0x33000000),
     peach: Color(0xFF3A2E1E),
     onPeach: Color(0xFFF3C98C),
@@ -91,8 +94,8 @@ class ZakaPalette extends ThemeExtension<ZakaPalette> {
     onSage: Color(0xFF8FD8A8),
     lavender: Color(0xFF2A2640),
     onLavender: Color(0xFFC3B8FF),
-    mint: Color(0xFF17332D),
-    onMint: Color(0xFF7FD1B5),
+    mint: Color(0xFF1A2740),
+    onMint: Color(0xFFA9C2EC),
     sky: Color(0xFF1B2A3B),
     onSky: Color(0xFF9CC5F5),
   );
@@ -147,45 +150,45 @@ abstract final class ZakaTheme {
       return base.copyWith(
         primary: ZakaColors.brand,
         onPrimary: Colors.white,
-        primaryContainer: const Color(0xFFE2EFEA),
+        primaryContainer: const Color(0xFFE3EAF5),
         onPrimaryContainer: ZakaColors.brand,
         secondary: ZakaColors.accent,
         onSecondary: const Color(0xFF2B1D05),
         secondaryContainer: const Color(0xFFFBEFE0),
         onSecondaryContainer: const Color(0xFF6B4A12),
-        surface: const Color(0xFFF6F7F6),
+        surface: const Color(0xFFF6F7F9),
         onSurface: ZakaColors.ink,
-        onSurfaceVariant: const Color(0xFF5F6B68),
+        onSurfaceVariant: const Color(0xFF5D6779),
         surfaceContainerLowest: Colors.white,
         surfaceContainerLow: Colors.white,
-        surfaceContainer: const Color(0xFFF0F2F1),
-        surfaceContainerHigh: const Color(0xFFECEFED),
-        surfaceContainerHighest: const Color(0xFFE6EAE8),
-        outline: const Color(0xFF8A9592),
-        outlineVariant: const Color(0xFFE3E8E6),
+        surfaceContainer: const Color(0xFFF0F2F5),
+        surfaceContainerHigh: const Color(0xFFECEEF2),
+        surfaceContainerHighest: const Color(0xFFE5E8ED),
+        outline: const Color(0xFF8A93A3),
+        outlineVariant: const Color(0xFFE2E5EA),
         error: const Color(0xFFC93A3A),
         surfaceTint: Colors.transparent,
       );
     }
     return base.copyWith(
-      primary: const Color(0xFF7FD1B5),
-      onPrimary: const Color(0xFF00382B),
-      primaryContainer: const Color(0xFF0E5443),
-      onPrimaryContainer: const Color(0xFFBDEFD9),
+      primary: const Color(0xFFA9C2EC),
+      onPrimary: ZakaColors.brandDark,
+      primaryContainer: const Color(0xFF1E3A63),
+      onPrimaryContainer: const Color(0xFFD7E3F8),
       secondary: const Color(0xFFF0C07A),
       onSecondary: const Color(0xFF2B1D05),
       secondaryContainer: const Color(0xFF3A2E1E),
       onSecondaryContainer: const Color(0xFFF3C98C),
-      surface: const Color(0xFF0F1513),
-      onSurface: const Color(0xFFE3EAE7),
-      onSurfaceVariant: const Color(0xFFA7B3AF),
-      surfaceContainerLowest: const Color(0xFF0B100F),
-      surfaceContainerLow: const Color(0xFF161D1B),
-      surfaceContainer: const Color(0xFF1A2220),
-      surfaceContainerHigh: const Color(0xFF1F2826),
-      surfaceContainerHighest: const Color(0xFF26302D),
-      outline: const Color(0xFF6E7A77),
-      outlineVariant: const Color(0xFF2C3633),
+      surface: const Color(0xFF0E131B),
+      onSurface: const Color(0xFFE4E8EF),
+      onSurfaceVariant: const Color(0xFFA8B1C0),
+      surfaceContainerLowest: const Color(0xFF0A0E14),
+      surfaceContainerLow: const Color(0xFF151B25),
+      surfaceContainer: const Color(0xFF19202B),
+      surfaceContainerHigh: const Color(0xFF1E2633),
+      surfaceContainerHighest: const Color(0xFF252E3C),
+      outline: const Color(0xFF6F7A8B),
+      outlineVariant: const Color(0xFF2C3544),
       surfaceTint: Colors.transparent,
     );
   }

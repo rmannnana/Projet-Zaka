@@ -102,7 +102,7 @@ class AccountScreen extends ConsumerWidget {
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [ZakaColors.brand, Color(0xFF136B55)],
+                    colors: [ZakaColors.brand, ZakaColors.brandLight],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),

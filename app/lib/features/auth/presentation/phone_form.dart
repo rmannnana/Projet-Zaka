@@ -99,7 +99,7 @@ class _PhoneVerificationFormState extends ConsumerState<PhoneVerificationForm> {
                 onChanged: _busy ? null : (c) => setState(() => _country = c!),
                 items: [
                   for (final c in uemoaCountries)
-                    DropdownMenuItem(value: c, child: Text('${c.flag} +${c.dialCode}')),
+                    DropdownMenuItem(value: c, child: Text('${c.code} +${c.dialCode}')),
                 ],
               ),
               const SizedBox(width: 8),

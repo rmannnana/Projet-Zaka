@@ -8,7 +8,6 @@ void main() {
   test('le Burkina Faso est le pays par défaut', () {
     expect(countryByCode(null).code, 'BF');
     expect(countryByCode('FR').code, 'BF');
-    expect(bf.flag, '🇧🇫');
   });
 
   test('accepte les saisies courantes', () {

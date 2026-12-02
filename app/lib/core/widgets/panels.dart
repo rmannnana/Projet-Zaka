@@ -71,7 +71,7 @@ class InitialsAvatar extends StatelessWidget {
   }
 }
 
-/// Bandeau vert dégradé avec le logo en filigrane (en-tête d'espace pro, plan en cours).
+/// Bandeau bleu marine dégradé avec le logo en filigrane (en-tête d'espace pro, plan en cours).
 class BrandCard extends StatelessWidget {
   const BrandCard({super.key, required this.child, this.padding = const EdgeInsets.all(20), this.onTap});
 
@@ -86,7 +86,7 @@ class BrandCard extends StatelessWidget {
     child: Ink(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [ZakaColors.brand, Color(0xFF136B55)],
+          colors: [ZakaColors.brand, ZakaColors.brandLight],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -114,7 +114,7 @@ class BrandCard extends StatelessWidget {
   );
 }
 
-/// Pastille sur fond vert (statut dans un [BrandCard]).
+/// Pastille sur fond bleu marine (statut dans un [BrandCard]).
 class OnBrandPill extends StatelessWidget {
   const OnBrandPill(this.label, {super.key, this.icon, this.gold = false});
 

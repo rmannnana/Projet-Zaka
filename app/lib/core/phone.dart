@@ -11,8 +11,6 @@ class UemoaCountry {
 
   /// Nombres de chiffres acceptés après l'indicatif.
   final List<int> nationalLengths;
-
-  String get flag => String.fromCharCodes(code.codeUnits.map((c) => 0x1F1E6 + c - 0x41));
 }
 
 const uemoaCountries = [

@@ -78,7 +78,7 @@ const adminDestinations = [
   AdminDestination('/journal', "Journal d'activité", Icons.history, 'Les 100 dernières opérations sensibles.'),
 ];
 
-/// Mise en page du back-office : menu latéral vert sur grand écran, tiroir sinon.
+/// Mise en page du back-office : menu latéral bleu marine sur grand écran, tiroir sinon.
 class AdminShell extends ConsumerWidget {
   const AdminShell({super.key, required this.location, required this.child});
 
@@ -146,7 +146,7 @@ class AdminShell extends ConsumerWidget {
   }
 }
 
-/// Menu vert foncé : logo, rubriques avec compteurs, compte connecté.
+/// Menu bleu marine : logo, rubriques avec compteurs, compte connecté.
 class _Sidebar extends ConsumerWidget {
   const _Sidebar({required this.destinations, required this.index, required this.onSelect});
 

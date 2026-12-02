@@ -302,7 +302,7 @@ class _Categories extends StatelessWidget {
   }
 }
 
-/// Bannière d'invitation aux professionnels, dans le vert de la marque.
+/// Bannière d'invitation aux professionnels, dans le bleu marine de la marque.
 class _ProBanner extends StatelessWidget {
   const _ProBanner();
 
@@ -316,7 +316,7 @@ class _ProBanner extends StatelessWidget {
       child: Ink(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [ZakaColors.brand, Color(0xFF136B55)],
+            colors: [ZakaColors.brand, ZakaColors.brandLight],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),

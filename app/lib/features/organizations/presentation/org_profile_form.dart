@@ -120,7 +120,7 @@ class _OrgProfileFormState extends State<OrgProfileForm> {
             decoration: InputDecoration(labelText: l10n.country),
             items: [
               for (final c in uemoaCountries)
-                DropdownMenuItem(value: c.code, child: Text('${c.flag} ${c.name}')),
+                DropdownMenuItem(value: c.code, child: Text(c.name)),
             ],
             onChanged: (v) => setState(() => _country = v!),
           ),

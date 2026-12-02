@@ -1943,11 +1943,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String homeGreeting(String name) {
-    return 'Bonjour $name 👋';
+    return 'Bonjour $name';
   }
 
   @override
-  String get homeGreetingAnonymous => 'Bonjour 👋';
+  String get homeGreetingAnonymous => 'Bonjour';
 
   @override
   String get homeTagline =>

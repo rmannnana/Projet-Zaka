@@ -3229,13 +3229,13 @@ abstract class AppLocalizations {
   /// No description provided for @homeGreeting.
   ///
   /// In fr, this message translates to:
-  /// **'Bonjour {name} 👋'**
+  /// **'Bonjour {name}'**
   String homeGreeting(String name);
 
   /// No description provided for @homeGreetingAnonymous.
   ///
   /// In fr, this message translates to:
-  /// **'Bonjour 👋'**
+  /// **'Bonjour'**
   String get homeGreetingAnonymous;
 
   /// No description provided for @homeTagline.

@@ -175,7 +175,7 @@ class _HotelInfoTabState extends ConsumerState<_HotelInfoTab> {
                   decoration: InputDecoration(labelText: l10n.stars),
                   items: [
                     DropdownMenuItem(value: null, child: Text(l10n.notRated)),
-                    for (var i = 1; i <= 5; i++) DropdownMenuItem(value: i, child: Text('★' * i)),
+                    for (var i = 1; i <= 5; i++) DropdownMenuItem(value: i, child: Text(l10n.starsValue(i))),
                   ],
                   onChanged: (v) => setState(() => _stars = v),
                 ),

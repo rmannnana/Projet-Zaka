@@ -125,7 +125,7 @@ class OrgScreen extends ConsumerWidget {
   }
 }
 
-/// Bandeau vert : nom, type, ville et statut de l'espace.
+/// Bandeau bleu marine : nom, type, ville et statut de l'espace.
 class _Header extends StatelessWidget {
   const _Header({required this.org});
 

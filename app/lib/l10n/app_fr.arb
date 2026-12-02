@@ -1083,7 +1083,7 @@
       }
     }
   },
-  "homeGreeting": "Bonjour {name} 👋",
+  "homeGreeting": "Bonjour {name}",
   "@homeGreeting": {
     "placeholders": {
       "name": {
@@ -1091,7 +1091,7 @@
       }
     }
   },
-  "homeGreetingAnonymous": "Bonjour 👋",
+  "homeGreetingAnonymous": "Bonjour",
   "homeTagline": "Trouvez l'hôtel ou le logement qui vous ressemble",
   "homeSearchHint": "Hôtel, location, achat…",
   "homeSearchTitle": "Que cherchez-vous ?",

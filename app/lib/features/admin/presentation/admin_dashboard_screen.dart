@@ -41,7 +41,7 @@ class AdminDashboardScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            firstName.isEmpty ? 'Bonjour 👋' : 'Bonjour $firstName 👋',
+                            firstName.isEmpty ? 'Bonjour' : 'Bonjour $firstName',
                             style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 20),
                           ),
                           const SizedBox(height: 4),

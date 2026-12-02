@@ -54,7 +54,7 @@ class EnvBanner extends StatelessWidget {
       : Banner(
           message: flavor.name.toUpperCase(),
           location: BannerLocation.topEnd,
-          color: flavor == Flavor.dev ? Colors.green.shade700 : Colors.orange.shade800,
+          color: flavor == Flavor.dev ? Colors.red.shade700 : Colors.orange.shade800,
           child: child,
         );
 }
