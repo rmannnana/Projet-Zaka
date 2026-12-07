@@ -1,6 +1,8 @@
 import { z } from "zod";
 
+import { DayString } from "../bookings/stay";
 import type { OrgType } from "../organizations/schema";
+import type { StaffRole } from "../shared/constants";
 
 export const ListingKinds = ["hotel", "property", "project"] as const;
 export type ListingKind = (typeof ListingKinds)[number];
@@ -39,18 +41,44 @@ const publishableFrom: Record<ListingKind, readonly string[]> = {
 };
 
 /**
- * Statut obtenu en publiant : en ligne directement pour un pro vérifié,
- * en attente de validation ZAKA pour un particulier. null : publication impossible.
+ * Statut obtenu en publiant. Un bien à louer ou à vendre attend toujours
+ * l'approbation de ZAKA, quel que soit le publieur ; un hôtel ou un programme
+ * est mis en ligne directement. null : publication impossible.
  */
-export function publishTarget(
-  kind: ListingKind,
-  status: string,
-  mode: string,
-): "published" | "pending_review" | null {
+export function publishTarget(kind: ListingKind, status: string): "published" | "pending_review" | null {
   // Sous offre → de nouveau disponible : le contenu n'a pas changé, pas de nouvelle validation.
   if (kind === "property" && status === "under_offer") return "published";
   if (!publishableFrom[kind].includes(status)) return null;
-  return mode === "review" ? "pending_review" : "published";
+  return kind === "property" ? "pending_review" : "published";
+}
+
+export type InspectionAction = "request" | "cancel" | "report";
+
+/**
+ * Visite sur place d'un bien en attente de validation. [inspection] est l'état
+ * de la visite en cours ("requested", "done") ou null. Renvoie ce qui empêche
+ * l'action, ou null.
+ */
+export function inspectionProblem(
+  action: InspectionAction,
+  listingStatus: string,
+  inspection: string | null,
+  role: StaffRole,
+): string | null {
+  if (listingStatus !== "pending_review") return "Cette annonce n'est plus en attente de validation.";
+  if (action === "request") {
+    return inspection === "requested" ? "Une visite sur place est déjà demandée pour cette annonce." : null;
+  }
+  if (inspection !== "requested") return "Aucune visite sur place n'est en attente pour cette annonce.";
+  if (action === "cancel" && role !== "admin") return "Seul un administrateur peut annuler une visite sur place.";
+  return null;
+}
+
+/** Une annonce ne s'approuve pas tant qu'une visite demandée n'a pas son compte rendu. */
+export function approvalProblem(inspection: string | null): string | null {
+  return inspection === "requested"
+    ? "Une visite sur place est demandée : attendez son compte rendu, ou annulez la visite."
+    : null;
 }
 
 /** Contenu minimal d'une annonce publiée. Renvoie ce qui manque, ou null. */
@@ -97,6 +125,23 @@ export const ReviewListingInput = ListingRef.extend({
   decision: z.enum(["publish", "reject"]),
   note: z.string().trim().max(1000).optional(),
 });
+
+/** Visite sur place : demande (consigne facultative), annulation ou compte rendu. */
+export const InspectListingInput = z.discriminatedUnion("action", [
+  z.object({
+    id: z.string().min(1),
+    action: z.literal("request"),
+    instructions: z.string().trim().max(1000).optional(),
+  }),
+  z.object({ id: z.string().min(1), action: z.literal("cancel") }),
+  z.object({
+    id: z.string().min(1),
+    action: z.literal("report"),
+    visitedOn: DayString,
+    favorable: z.boolean(),
+    report: z.string().trim().min(10).max(3000),
+  }),
+]);
 
 export const ModerateListingInput = ListingRef.extend({
   decision: z.enum(["suspend", "reinstate"]),

@@ -11,14 +11,13 @@ import '../../listings/presentation/listing_labels.dart';
 import '../../organizations/data/organization_repository.dart';
 import 'editor_widgets.dart';
 
-/// Bouton « Publier » (ou « Envoyer à la validation ») d'une annonce.
+/// Bouton « Publier » d'un hôtel ou d'un programme, « Envoyer pour approbation » d'un bien.
 class PublishButton extends ConsumerWidget {
-  const PublishButton({super.key, required this.kind, required this.id, required this.status, required this.review});
+  const PublishButton({super.key, required this.kind, required this.id, required this.status});
 
   final ListingKind kind;
   final String id;
   final ListingStatus status;
-  final bool review;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -38,7 +37,7 @@ class PublishButton extends ConsumerWidget {
             if (context.mounted) showResult(context, functionErrorMessage(e), error: true);
           }
         },
-        child: Text(review ? l10n.sendForReview : l10n.publish),
+        child: Text(kind.needsApproval ? l10n.sendForReview : l10n.publish),
       ),
     );
   }
@@ -55,8 +54,7 @@ class PropertyEditorScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final property = ref.watch(propertyProvider(propertyId)).value;
-    final org = ref.watch(organizationProvider(orgId)).value;
-    if (property == null || org == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    if (property == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
@@ -64,24 +62,18 @@ class PropertyEditorScreen extends ConsumerWidget {
         actions: [
           Center(child: StatusPill(property.status.label(l10n), property.status.color(scheme))),
           const SizedBox(width: 8),
-          PublishButton(
-            kind: ListingKind.property,
-            id: propertyId,
-            status: property.status,
-            review: org.requiresListingReview,
-          ),
+          PublishButton(kind: ListingKind.property, id: propertyId, status: property.status),
         ],
       ),
-      body: _PropertyForm(property: property, review: org.requiresListingReview, orgId: orgId),
+      body: _PropertyForm(property: property, orgId: orgId),
     );
   }
 }
 
 class _PropertyForm extends ConsumerStatefulWidget {
-  const _PropertyForm({required this.property, required this.review, required this.orgId});
+  const _PropertyForm({required this.property, required this.orgId});
 
   final Property property;
-  final bool review;
   final String orgId;
 
   @override
@@ -131,26 +123,39 @@ class _PropertyFormState extends ConsumerState<_PropertyForm> {
     super.dispose();
   }
 
+  Property get _current => ref.read(propertyProvider(p.id)).value ?? p;
+
+  /// Un bien en ligne repasse en attente d'approbation dès qu'il est modifié.
+  ListingStatus? get _statusAfterEdit => _current.status.isPublic ? ListingStatus.pendingReview : null;
+
+  /// Vrai si le bien peut être modifié : toujours hors ligne, après accord s'il
+  /// est en ligne, jamais tant qu'il attend l'approbation de ZAKA.
+  Future<bool> _confirmEdit() async {
+    final l10n = AppLocalizations.of(context);
+    if (_current.status == ListingStatus.pendingReview) {
+      showResult(context, l10n.waitingForReview, error: true);
+      return false;
+    }
+    if (!_current.status.isPublic) return true;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.reviewAgainTitle),
+        content: Text(l10n.reviewAgainBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(l10n.confirm)),
+        ],
+      ),
+    );
+    return ok == true;
+  }
+
   Future<void> _save() async {
     final l10n = AppLocalizations.of(context);
     if (!_form.currentState!.validate()) return;
-    final current = ref.read(propertyProvider(p.id)).value ?? p;
-    ListingStatus? status;
-    if (widget.review && current.status == ListingStatus.published) {
-      final ok = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(l10n.reviewAgainTitle),
-          content: Text(l10n.reviewAgainBody),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
-            FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(l10n.save)),
-          ],
-        ),
-      );
-      if (ok != true) return;
-      status = ListingStatus.pendingReview;
-    }
+    if (!await _confirmEdit() || !mounted) return;
+    final status = _statusAfterEdit;
     setState(() => _saving = true);
     try {
       await ref.read(listingsRepositoryProvider).update(ListingKind.property, p.id, {
@@ -193,10 +198,8 @@ class _PropertyFormState extends ConsumerState<_PropertyForm> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            if (widget.review) ...[
-              NoticeCard(text: l10n.listingsReviewedByZaka, icon: Icons.fact_check_outlined),
-              const SizedBox(height: 14),
-            ],
+            NoticeCard(text: l10n.listingsReviewedByZaka, icon: Icons.fact_check_outlined),
+            const SizedBox(height: 14),
             if (live.moderation?.reason != null && live.status == ListingStatus.rejected) ...[
               NoticeCard(
                 text: l10n.moderationReason(live.moderation!.reason!),
@@ -319,14 +322,10 @@ class _PropertyFormState extends ConsumerState<_PropertyForm> {
                   orgId: widget.orgId,
                   listingId: p.id,
                   photos: live.photos,
-                  onChanged: (photos) => ref.read(listingsRepositoryProvider).update(
-                    ListingKind.property,
-                    p.id,
-                    {'photos': photos},
-                    status: widget.review && live.status == ListingStatus.published
-                        ? ListingStatus.pendingReview
-                        : null,
-                  ),
+                  confirm: _confirmEdit,
+                  onChanged: (photos) => ref
+                      .read(listingsRepositoryProvider)
+                      .update(ListingKind.property, p.id, {'photos': photos}, status: _statusAfterEdit),
                 ),
               ],
             ),
@@ -361,7 +360,7 @@ class ProjectEditorScreen extends ConsumerWidget {
         actions: [
           Center(child: StatusPill(project.status.label(l10n), project.status.color(scheme))),
           const SizedBox(width: 8),
-          PublishButton(kind: ListingKind.project, id: projectId, status: project.status, review: false),
+          PublishButton(kind: ListingKind.project, id: projectId, status: project.status),
         ],
       ),
       body: _ProjectForm(project: project, orgId: orgId),

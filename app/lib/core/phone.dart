@@ -1,6 +1,5 @@
-/// Pays de la zone UEMOA, Burkina Faso en tête.
-///
-/// Les SMS de vérification sont limités à ces indicatifs (coûts, fraude).
+/// Pays de la zone UEMOA, Burkina Faso en tête, avec leur indicatif pour
+/// mettre en forme les numéros de contact.
 class UemoaCountry {
   const UemoaCountry(this.code, this.name, this.dialCode, this.nationalLengths);
 

@@ -26,7 +26,6 @@ void main() {
       'name': 'Particulier supprimé',
       'contact': {'country': 'BF'},
       'verification': {'status': 'suspended'},
-      'publishingMode': 'review',
     });
     expect(org.contact.phone, '');
     expect(org.verification.status, VerificationStatus.suspended);

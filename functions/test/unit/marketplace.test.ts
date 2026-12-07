@@ -12,7 +12,10 @@ import {
   stayProblem,
 } from "../../src/bookings/stay";
 import {
+  InspectListingInput,
+  approvalProblem,
   featuredProblem,
+  inspectionProblem,
   kindFitsOrg,
   limitProblem,
   missingContent,
@@ -121,14 +124,43 @@ describe("publication des annonces", () => {
     expect(kindFitsOrg("project", "agency")).toBe(false);
   });
 
-  it("un pro publie directement, un particulier passe par la validation ZAKA", () => {
-    expect(publishTarget("property", "draft", "direct")).toBe("published");
-    expect(publishTarget("property", "draft", "review")).toBe("pending_review");
-    expect(publishTarget("property", "rejected", "review")).toBe("pending_review");
-    expect(publishTarget("property", "rented", "direct")).toBe("published");
-    expect(publishTarget("property", "published", "direct")).toBeNull();
-    expect(publishTarget("property", "suspended", "direct")).toBeNull();
-    expect(publishTarget("hotel", "inactive", "direct")).toBe("published");
+  it("un bien attend toujours l'approbation de ZAKA ; un hôtel ou un programme est mis en ligne directement", () => {
+    expect(publishTarget("property", "draft")).toBe("pending_review");
+    expect(publishTarget("property", "rejected")).toBe("pending_review");
+    expect(publishTarget("property", "rented")).toBe("pending_review");
+    expect(publishTarget("property", "under_offer")).toBe("published");
+    expect(publishTarget("property", "published")).toBeNull();
+    expect(publishTarget("property", "pending_review")).toBeNull();
+    expect(publishTarget("property", "suspended")).toBeNull();
+    expect(publishTarget("hotel", "inactive")).toBe("published");
+    expect(publishTarget("project", "draft")).toBe("published");
+  });
+
+  it("une visite sur place se demande, se rend compte ou s'annule sur un bien en attente", () => {
+    expect(inspectionProblem("request", "pending_review", null, "moderator")).toBeNull();
+    expect(inspectionProblem("request", "pending_review", "done", "admin")).toBeNull();
+    expect(inspectionProblem("request", "pending_review", "requested", "admin")).toMatch(/déjà demandée/);
+    expect(inspectionProblem("request", "published", null, "admin")).toMatch(/plus en attente/);
+    expect(inspectionProblem("report", "pending_review", "requested", "moderator")).toBeNull();
+    expect(inspectionProblem("report", "pending_review", null, "moderator")).toMatch(/Aucune visite/);
+    expect(inspectionProblem("report", "pending_review", "done", "moderator")).toMatch(/Aucune visite/);
+    expect(inspectionProblem("cancel", "pending_review", "requested", "admin")).toBeNull();
+    expect(inspectionProblem("cancel", "pending_review", "requested", "moderator")).toMatch(/administrateur/);
+  });
+
+  it("pas d'approbation tant qu'une visite demandée n'a pas son compte rendu", () => {
+    expect(approvalProblem(null)).toBeNull();
+    expect(approvalProblem("done")).toBeNull();
+    expect(approvalProblem("requested")).toMatch(/compte rendu/);
+  });
+
+  it("un compte rendu de visite a une date, un avis et un constat", () => {
+    const report = { id: "p1", action: "report", visitedOn: "2026-12-05", favorable: true, report: "Villa conforme aux photos." };
+    expect(InspectListingInput.safeParse(report).success).toBe(true);
+    expect(InspectListingInput.safeParse({ ...report, report: "Ok" }).success).toBe(false);
+    expect(InspectListingInput.safeParse({ ...report, visitedOn: "05/12/2026" }).success).toBe(false);
+    expect(InspectListingInput.safeParse({ id: "p1", action: "request" }).success).toBe(true);
+    expect(InspectListingInput.safeParse({ id: "p1", action: "approve" }).success).toBe(false);
   });
 
   it("une annonce publiée a un titre, une ville, un prix et une photo", () => {

@@ -1,9 +1,37 @@
 import { FieldValue } from "firebase-admin/firestore";
-import { onDocumentWritten } from "firebase-functions/v2/firestore";
+import { onDocumentUpdated, onDocumentWritten } from "firebase-functions/v2/firestore";
 
+import { adminUrl } from "../shared/appConfig";
 import { db } from "../shared/config";
 import { money } from "../shared/format";
-import { ListingKinds, listingCollection } from "./status";
+import { notifyUser, staffUids } from "../shared/notify";
+import { ListingKinds, listingCollection, listingTitle, publicStatuses } from "./status";
+
+/**
+ * Bien en ligne modifié par son publieur : les règles Firestore le renvoient en
+ * validation. Il reprend sa place dans la file d'attente et l'équipe est prévenue
+ * (un premier envoi passe par publishListing, qui s'en charge lui-même).
+ */
+export const onPropertyUpdated = onDocumentUpdated("properties/{propertyId}", async (event) => {
+  const before = event.data?.before.data();
+  const after = event.data?.after.data();
+  if (!before || !after) return;
+  if (after.status !== "pending_review" || !publicStatuses.property.includes(before.status)) return;
+
+  const staff = await staffUids();
+  const batch = db.batch();
+  batch.update(event.data!.after.ref, { submittedAt: FieldValue.serverTimestamp() });
+  for (const uid of staff) {
+    notifyUser(batch, uid, {
+      title: "Annonce modifiée à valider",
+      body:
+        `${after.orgName ?? "Un publieur"} a modifié « ${listingTitle(after)} » : ` +
+        "l'annonce est retirée du site jusqu'à votre décision.",
+      link: `${adminUrl()}/annonces`,
+    });
+  }
+  await batch.commit();
+});
 
 /**
  * Prix « à partir de » et capacité maximale d'un hôtel, recalculés à chaque

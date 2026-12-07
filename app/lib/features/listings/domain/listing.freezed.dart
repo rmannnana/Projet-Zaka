@@ -560,6 +560,272 @@ as String?,
 
 
 /// @nodoc
+mixin _$InspectionRef {
+
+ String get id; InspectionStatus get status;
+/// Create a copy of InspectionRef
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$InspectionRefCopyWith<InspectionRef> get copyWith => _$InspectionRefCopyWithImpl<InspectionRef>(this as InspectionRef, _$identity);
+
+  /// Serializes this InspectionRef to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InspectionRef&&(identical(other.id, id) || other.id == id)&&(identical(other.status, status) || other.status == status));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,status);
+
+@override
+String toString() {
+  return 'InspectionRef(id: $id, status: $status)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $InspectionRefCopyWith<$Res>  {
+  factory $InspectionRefCopyWith(InspectionRef value, $Res Function(InspectionRef) _then) = _$InspectionRefCopyWithImpl;
+@useResult
+$Res call({
+ String id, InspectionStatus status
+});
+
+
+
+
+}
+/// @nodoc
+class _$InspectionRefCopyWithImpl<$Res>
+    implements $InspectionRefCopyWith<$Res> {
+  _$InspectionRefCopyWithImpl(this._self, this._then);
+
+  final InspectionRef _self;
+  final $Res Function(InspectionRef) _then;
+
+/// Create a copy of InspectionRef
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? status = null,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as InspectionStatus,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [InspectionRef].
+extension InspectionRefPatterns on InspectionRef {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _InspectionRef value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _InspectionRef() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _InspectionRef value)  $default,){
+final _that = this;
+switch (_that) {
+case _InspectionRef():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _InspectionRef value)?  $default,){
+final _that = this;
+switch (_that) {
+case _InspectionRef() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  InspectionStatus status)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _InspectionRef() when $default != null:
+return $default(_that.id,_that.status);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  InspectionStatus status)  $default,) {final _that = this;
+switch (_that) {
+case _InspectionRef():
+return $default(_that.id,_that.status);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  InspectionStatus status)?  $default,) {final _that = this;
+switch (_that) {
+case _InspectionRef() when $default != null:
+return $default(_that.id,_that.status);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _InspectionRef implements InspectionRef {
+  const _InspectionRef({this.id = '', this.status = InspectionStatus.requested});
+  factory _InspectionRef.fromJson(Map<String, dynamic> json) => _$InspectionRefFromJson(json);
+
+@override@JsonKey() final  String id;
+@override@JsonKey() final  InspectionStatus status;
+
+/// Create a copy of InspectionRef
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$InspectionRefCopyWith<_InspectionRef> get copyWith => __$InspectionRefCopyWithImpl<_InspectionRef>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$InspectionRefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InspectionRef&&(identical(other.id, id) || other.id == id)&&(identical(other.status, status) || other.status == status));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,status);
+
+@override
+String toString() {
+  return 'InspectionRef(id: $id, status: $status)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$InspectionRefCopyWith<$Res> implements $InspectionRefCopyWith<$Res> {
+  factory _$InspectionRefCopyWith(_InspectionRef value, $Res Function(_InspectionRef) _then) = __$InspectionRefCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, InspectionStatus status
+});
+
+
+
+
+}
+/// @nodoc
+class __$InspectionRefCopyWithImpl<$Res>
+    implements _$InspectionRefCopyWith<$Res> {
+  __$InspectionRefCopyWithImpl(this._self, this._then);
+
+  final _InspectionRef _self;
+  final $Res Function(_InspectionRef) _then;
+
+/// Create a copy of InspectionRef
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? status = null,}) {
+  return _then(_InspectionRef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as InspectionStatus,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$HotelRules {
 
  String get checkIn; String get checkOut; bool get pets; String get cancellationPolicy; String get other;
@@ -2102,7 +2368,7 @@ as String,
 /// @nodoc
 mixin _$Property {
 
-@JsonKey(includeToJson: false) String get id; String get orgId; String? get orgName; String? get orgType; TransactionType get transactionType; String get propertyType; String get title; String get description; String get city; String get district; String get address; String get country; Money get price; RentPeriod? get rentPeriod; int? get surface; int? get rooms; int? get bedrooms; int? get bathrooms; List<String> get features; PropertyConditions get conditions; List<String> get photos;@JsonKey(includeToJson: false) bool get featured; ListingStatus get status;@JsonKey(includeToJson: false) ListingStats get stats;@JsonKey(includeToJson: false) Moderation? get moderation;@JsonKey(includeToJson: false)@TimestampConverter() DateTime? get publishedAt;@JsonKey(includeToJson: false)@TimestampConverter() DateTime? get createdAt;@JsonKey(includeToJson: false)@TimestampConverter() DateTime? get updatedAt;
+@JsonKey(includeToJson: false) String get id; String get orgId; String? get orgName; String? get orgType; TransactionType get transactionType; String get propertyType; String get title; String get description; String get city; String get district; String get address; String get country; Money get price; RentPeriod? get rentPeriod; int? get surface; int? get rooms; int? get bedrooms; int? get bathrooms; List<String> get features; PropertyConditions get conditions; List<String> get photos;@JsonKey(includeToJson: false) bool get featured; ListingStatus get status;@JsonKey(includeToJson: false) ListingStats get stats;@JsonKey(includeToJson: false) Moderation? get moderation;@JsonKey(includeToJson: false) InspectionRef? get inspection;@JsonKey(includeToJson: false)@TimestampConverter() DateTime? get submittedAt;@JsonKey(includeToJson: false)@TimestampConverter() DateTime? get publishedAt;@JsonKey(includeToJson: false)@TimestampConverter() DateTime? get createdAt;@JsonKey(includeToJson: false)@TimestampConverter() DateTime? get updatedAt;
 /// Create a copy of Property
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2115,16 +2381,16 @@ $PropertyCopyWith<Property> get copyWith => _$PropertyCopyWithImpl<Property>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Property&&(identical(other.id, id) || other.id == id)&&(identical(other.orgId, orgId) || other.orgId == orgId)&&(identical(other.orgName, orgName) || other.orgName == orgName)&&(identical(other.orgType, orgType) || other.orgType == orgType)&&(identical(other.transactionType, transactionType) || other.transactionType == transactionType)&&(identical(other.propertyType, propertyType) || other.propertyType == propertyType)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.city, city) || other.city == city)&&(identical(other.district, district) || other.district == district)&&(identical(other.address, address) || other.address == address)&&(identical(other.country, country) || other.country == country)&&(identical(other.price, price) || other.price == price)&&(identical(other.rentPeriod, rentPeriod) || other.rentPeriod == rentPeriod)&&(identical(other.surface, surface) || other.surface == surface)&&(identical(other.rooms, rooms) || other.rooms == rooms)&&(identical(other.bedrooms, bedrooms) || other.bedrooms == bedrooms)&&(identical(other.bathrooms, bathrooms) || other.bathrooms == bathrooms)&&const DeepCollectionEquality().equals(other.features, features)&&(identical(other.conditions, conditions) || other.conditions == conditions)&&const DeepCollectionEquality().equals(other.photos, photos)&&(identical(other.featured, featured) || other.featured == featured)&&(identical(other.status, status) || other.status == status)&&(identical(other.stats, stats) || other.stats == stats)&&(identical(other.moderation, moderation) || other.moderation == moderation)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Property&&(identical(other.id, id) || other.id == id)&&(identical(other.orgId, orgId) || other.orgId == orgId)&&(identical(other.orgName, orgName) || other.orgName == orgName)&&(identical(other.orgType, orgType) || other.orgType == orgType)&&(identical(other.transactionType, transactionType) || other.transactionType == transactionType)&&(identical(other.propertyType, propertyType) || other.propertyType == propertyType)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.city, city) || other.city == city)&&(identical(other.district, district) || other.district == district)&&(identical(other.address, address) || other.address == address)&&(identical(other.country, country) || other.country == country)&&(identical(other.price, price) || other.price == price)&&(identical(other.rentPeriod, rentPeriod) || other.rentPeriod == rentPeriod)&&(identical(other.surface, surface) || other.surface == surface)&&(identical(other.rooms, rooms) || other.rooms == rooms)&&(identical(other.bedrooms, bedrooms) || other.bedrooms == bedrooms)&&(identical(other.bathrooms, bathrooms) || other.bathrooms == bathrooms)&&const DeepCollectionEquality().equals(other.features, features)&&(identical(other.conditions, conditions) || other.conditions == conditions)&&const DeepCollectionEquality().equals(other.photos, photos)&&(identical(other.featured, featured) || other.featured == featured)&&(identical(other.status, status) || other.status == status)&&(identical(other.stats, stats) || other.stats == stats)&&(identical(other.moderation, moderation) || other.moderation == moderation)&&(identical(other.inspection, inspection) || other.inspection == inspection)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,orgId,orgName,orgType,transactionType,propertyType,title,description,city,district,address,country,price,rentPeriod,surface,rooms,bedrooms,bathrooms,const DeepCollectionEquality().hash(features),conditions,const DeepCollectionEquality().hash(photos),featured,status,stats,moderation,publishedAt,createdAt,updatedAt]);
+int get hashCode => Object.hashAll([runtimeType,id,orgId,orgName,orgType,transactionType,propertyType,title,description,city,district,address,country,price,rentPeriod,surface,rooms,bedrooms,bathrooms,const DeepCollectionEquality().hash(features),conditions,const DeepCollectionEquality().hash(photos),featured,status,stats,moderation,inspection,submittedAt,publishedAt,createdAt,updatedAt]);
 
 @override
 String toString() {
-  return 'Property(id: $id, orgId: $orgId, orgName: $orgName, orgType: $orgType, transactionType: $transactionType, propertyType: $propertyType, title: $title, description: $description, city: $city, district: $district, address: $address, country: $country, price: $price, rentPeriod: $rentPeriod, surface: $surface, rooms: $rooms, bedrooms: $bedrooms, bathrooms: $bathrooms, features: $features, conditions: $conditions, photos: $photos, featured: $featured, status: $status, stats: $stats, moderation: $moderation, publishedAt: $publishedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'Property(id: $id, orgId: $orgId, orgName: $orgName, orgType: $orgType, transactionType: $transactionType, propertyType: $propertyType, title: $title, description: $description, city: $city, district: $district, address: $address, country: $country, price: $price, rentPeriod: $rentPeriod, surface: $surface, rooms: $rooms, bedrooms: $bedrooms, bathrooms: $bathrooms, features: $features, conditions: $conditions, photos: $photos, featured: $featured, status: $status, stats: $stats, moderation: $moderation, inspection: $inspection, submittedAt: $submittedAt, publishedAt: $publishedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -2135,11 +2401,11 @@ abstract mixin class $PropertyCopyWith<$Res>  {
   factory $PropertyCopyWith(Property value, $Res Function(Property) _then) = _$PropertyCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(includeToJson: false) String id, String orgId, String? orgName, String? orgType, TransactionType transactionType, String propertyType, String title, String description, String city, String district, String address, String country, Money price, RentPeriod? rentPeriod, int? surface, int? rooms, int? bedrooms, int? bathrooms, List<String> features, PropertyConditions conditions, List<String> photos,@JsonKey(includeToJson: false) bool featured, ListingStatus status,@JsonKey(includeToJson: false) ListingStats stats,@JsonKey(includeToJson: false) Moderation? moderation,@JsonKey(includeToJson: false)@TimestampConverter() DateTime? publishedAt,@JsonKey(includeToJson: false)@TimestampConverter() DateTime? createdAt,@JsonKey(includeToJson: false)@TimestampConverter() DateTime? updatedAt
+@JsonKey(includeToJson: false) String id, String orgId, String? orgName, String? orgType, TransactionType transactionType, String propertyType, String title, String description, String city, String district, String address, String country, Money price, RentPeriod? rentPeriod, int? surface, int? rooms, int? bedrooms, int? bathrooms, List<String> features, PropertyConditions conditions, List<String> photos,@JsonKey(includeToJson: false) bool featured, ListingStatus status,@JsonKey(includeToJson: false) ListingStats stats,@JsonKey(includeToJson: false) Moderation? moderation,@JsonKey(includeToJson: false) InspectionRef? inspection,@JsonKey(includeToJson: false)@TimestampConverter() DateTime? submittedAt,@JsonKey(includeToJson: false)@TimestampConverter() DateTime? publishedAt,@JsonKey(includeToJson: false)@TimestampConverter() DateTime? createdAt,@JsonKey(includeToJson: false)@TimestampConverter() DateTime? updatedAt
 });
 
 
-$PropertyConditionsCopyWith<$Res> get conditions;$ListingStatsCopyWith<$Res> get stats;$ModerationCopyWith<$Res>? get moderation;
+$PropertyConditionsCopyWith<$Res> get conditions;$ListingStatsCopyWith<$Res> get stats;$ModerationCopyWith<$Res>? get moderation;$InspectionRefCopyWith<$Res>? get inspection;
 
 }
 /// @nodoc
@@ -2152,7 +2418,7 @@ class _$PropertyCopyWithImpl<$Res>
 
 /// Create a copy of Property
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? orgId = null,Object? orgName = freezed,Object? orgType = freezed,Object? transactionType = null,Object? propertyType = null,Object? title = null,Object? description = null,Object? city = null,Object? district = null,Object? address = null,Object? country = null,Object? price = null,Object? rentPeriod = freezed,Object? surface = freezed,Object? rooms = freezed,Object? bedrooms = freezed,Object? bathrooms = freezed,Object? features = null,Object? conditions = null,Object? photos = null,Object? featured = null,Object? status = null,Object? stats = null,Object? moderation = freezed,Object? publishedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? orgId = null,Object? orgName = freezed,Object? orgType = freezed,Object? transactionType = null,Object? propertyType = null,Object? title = null,Object? description = null,Object? city = null,Object? district = null,Object? address = null,Object? country = null,Object? price = null,Object? rentPeriod = freezed,Object? surface = freezed,Object? rooms = freezed,Object? bedrooms = freezed,Object? bathrooms = freezed,Object? features = null,Object? conditions = null,Object? photos = null,Object? featured = null,Object? status = null,Object? stats = null,Object? moderation = freezed,Object? inspection = freezed,Object? submittedAt = freezed,Object? publishedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,orgId: null == orgId ? _self.orgId : orgId // ignore: cast_nullable_to_non_nullable
@@ -2179,7 +2445,9 @@ as List<String>,featured: null == featured ? _self.featured : featured // ignore
 as bool,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ListingStatus,stats: null == stats ? _self.stats : stats // ignore: cast_nullable_to_non_nullable
 as ListingStats,moderation: freezed == moderation ? _self.moderation : moderation // ignore: cast_nullable_to_non_nullable
-as Moderation?,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
+as Moderation?,inspection: freezed == inspection ? _self.inspection : inspection // ignore: cast_nullable_to_non_nullable
+as InspectionRef?,submittedAt: freezed == submittedAt ? _self.submittedAt : submittedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,
@@ -2214,6 +2482,18 @@ $ModerationCopyWith<$Res>? get moderation {
 
   return $ModerationCopyWith<$Res>(_self.moderation!, (value) {
     return _then(_self.copyWith(moderation: value));
+  });
+}/// Create a copy of Property
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$InspectionRefCopyWith<$Res>? get inspection {
+    if (_self.inspection == null) {
+    return null;
+  }
+
+  return $InspectionRefCopyWith<$Res>(_self.inspection!, (value) {
+    return _then(_self.copyWith(inspection: value));
   });
 }
 }
@@ -2297,10 +2577,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false)  String id,  String orgId,  String? orgName,  String? orgType,  TransactionType transactionType,  String propertyType,  String title,  String description,  String city,  String district,  String address,  String country,  Money price,  RentPeriod? rentPeriod,  int? surface,  int? rooms,  int? bedrooms,  int? bathrooms,  List<String> features,  PropertyConditions conditions,  List<String> photos, @JsonKey(includeToJson: false)  bool featured,  ListingStatus status, @JsonKey(includeToJson: false)  ListingStats stats, @JsonKey(includeToJson: false)  Moderation? moderation, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? publishedAt, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? createdAt, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false)  String id,  String orgId,  String? orgName,  String? orgType,  TransactionType transactionType,  String propertyType,  String title,  String description,  String city,  String district,  String address,  String country,  Money price,  RentPeriod? rentPeriod,  int? surface,  int? rooms,  int? bedrooms,  int? bathrooms,  List<String> features,  PropertyConditions conditions,  List<String> photos, @JsonKey(includeToJson: false)  bool featured,  ListingStatus status, @JsonKey(includeToJson: false)  ListingStats stats, @JsonKey(includeToJson: false)  Moderation? moderation, @JsonKey(includeToJson: false)  InspectionRef? inspection, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? submittedAt, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? publishedAt, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? createdAt, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Property() when $default != null:
-return $default(_that.id,_that.orgId,_that.orgName,_that.orgType,_that.transactionType,_that.propertyType,_that.title,_that.description,_that.city,_that.district,_that.address,_that.country,_that.price,_that.rentPeriod,_that.surface,_that.rooms,_that.bedrooms,_that.bathrooms,_that.features,_that.conditions,_that.photos,_that.featured,_that.status,_that.stats,_that.moderation,_that.publishedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.orgId,_that.orgName,_that.orgType,_that.transactionType,_that.propertyType,_that.title,_that.description,_that.city,_that.district,_that.address,_that.country,_that.price,_that.rentPeriod,_that.surface,_that.rooms,_that.bedrooms,_that.bathrooms,_that.features,_that.conditions,_that.photos,_that.featured,_that.status,_that.stats,_that.moderation,_that.inspection,_that.submittedAt,_that.publishedAt,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -2318,10 +2598,10 @@ return $default(_that.id,_that.orgId,_that.orgName,_that.orgType,_that.transacti
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false)  String id,  String orgId,  String? orgName,  String? orgType,  TransactionType transactionType,  String propertyType,  String title,  String description,  String city,  String district,  String address,  String country,  Money price,  RentPeriod? rentPeriod,  int? surface,  int? rooms,  int? bedrooms,  int? bathrooms,  List<String> features,  PropertyConditions conditions,  List<String> photos, @JsonKey(includeToJson: false)  bool featured,  ListingStatus status, @JsonKey(includeToJson: false)  ListingStats stats, @JsonKey(includeToJson: false)  Moderation? moderation, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? publishedAt, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? createdAt, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false)  String id,  String orgId,  String? orgName,  String? orgType,  TransactionType transactionType,  String propertyType,  String title,  String description,  String city,  String district,  String address,  String country,  Money price,  RentPeriod? rentPeriod,  int? surface,  int? rooms,  int? bedrooms,  int? bathrooms,  List<String> features,  PropertyConditions conditions,  List<String> photos, @JsonKey(includeToJson: false)  bool featured,  ListingStatus status, @JsonKey(includeToJson: false)  ListingStats stats, @JsonKey(includeToJson: false)  Moderation? moderation, @JsonKey(includeToJson: false)  InspectionRef? inspection, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? submittedAt, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? publishedAt, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? createdAt, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _Property():
-return $default(_that.id,_that.orgId,_that.orgName,_that.orgType,_that.transactionType,_that.propertyType,_that.title,_that.description,_that.city,_that.district,_that.address,_that.country,_that.price,_that.rentPeriod,_that.surface,_that.rooms,_that.bedrooms,_that.bathrooms,_that.features,_that.conditions,_that.photos,_that.featured,_that.status,_that.stats,_that.moderation,_that.publishedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.orgId,_that.orgName,_that.orgType,_that.transactionType,_that.propertyType,_that.title,_that.description,_that.city,_that.district,_that.address,_that.country,_that.price,_that.rentPeriod,_that.surface,_that.rooms,_that.bedrooms,_that.bathrooms,_that.features,_that.conditions,_that.photos,_that.featured,_that.status,_that.stats,_that.moderation,_that.inspection,_that.submittedAt,_that.publishedAt,_that.createdAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2338,10 +2618,10 @@ return $default(_that.id,_that.orgId,_that.orgName,_that.orgType,_that.transacti
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeToJson: false)  String id,  String orgId,  String? orgName,  String? orgType,  TransactionType transactionType,  String propertyType,  String title,  String description,  String city,  String district,  String address,  String country,  Money price,  RentPeriod? rentPeriod,  int? surface,  int? rooms,  int? bedrooms,  int? bathrooms,  List<String> features,  PropertyConditions conditions,  List<String> photos, @JsonKey(includeToJson: false)  bool featured,  ListingStatus status, @JsonKey(includeToJson: false)  ListingStats stats, @JsonKey(includeToJson: false)  Moderation? moderation, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? publishedAt, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? createdAt, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeToJson: false)  String id,  String orgId,  String? orgName,  String? orgType,  TransactionType transactionType,  String propertyType,  String title,  String description,  String city,  String district,  String address,  String country,  Money price,  RentPeriod? rentPeriod,  int? surface,  int? rooms,  int? bedrooms,  int? bathrooms,  List<String> features,  PropertyConditions conditions,  List<String> photos, @JsonKey(includeToJson: false)  bool featured,  ListingStatus status, @JsonKey(includeToJson: false)  ListingStats stats, @JsonKey(includeToJson: false)  Moderation? moderation, @JsonKey(includeToJson: false)  InspectionRef? inspection, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? submittedAt, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? publishedAt, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? createdAt, @JsonKey(includeToJson: false)@TimestampConverter()  DateTime? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _Property() when $default != null:
-return $default(_that.id,_that.orgId,_that.orgName,_that.orgType,_that.transactionType,_that.propertyType,_that.title,_that.description,_that.city,_that.district,_that.address,_that.country,_that.price,_that.rentPeriod,_that.surface,_that.rooms,_that.bedrooms,_that.bathrooms,_that.features,_that.conditions,_that.photos,_that.featured,_that.status,_that.stats,_that.moderation,_that.publishedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.orgId,_that.orgName,_that.orgType,_that.transactionType,_that.propertyType,_that.title,_that.description,_that.city,_that.district,_that.address,_that.country,_that.price,_that.rentPeriod,_that.surface,_that.rooms,_that.bedrooms,_that.bathrooms,_that.features,_that.conditions,_that.photos,_that.featured,_that.status,_that.stats,_that.moderation,_that.inspection,_that.submittedAt,_that.publishedAt,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -2353,7 +2633,7 @@ return $default(_that.id,_that.orgId,_that.orgName,_that.orgType,_that.transacti
 @JsonSerializable()
 
 class _Property extends Property {
-  const _Property({@JsonKey(includeToJson: false) this.id = '', required this.orgId, this.orgName, this.orgType, this.transactionType = TransactionType.rent, this.propertyType = '', this.title = '', this.description = '', this.city = '', this.district = '', this.address = '', this.country = 'BF', this.price = Money.zero, this.rentPeriod, this.surface, this.rooms, this.bedrooms, this.bathrooms, final  List<String> features = const [], this.conditions = const PropertyConditions(), final  List<String> photos = const [], @JsonKey(includeToJson: false) this.featured = false, this.status = ListingStatus.draft, @JsonKey(includeToJson: false) this.stats = const ListingStats(), @JsonKey(includeToJson: false) this.moderation, @JsonKey(includeToJson: false)@TimestampConverter() this.publishedAt, @JsonKey(includeToJson: false)@TimestampConverter() this.createdAt, @JsonKey(includeToJson: false)@TimestampConverter() this.updatedAt}): _features = features,_photos = photos,super._();
+  const _Property({@JsonKey(includeToJson: false) this.id = '', required this.orgId, this.orgName, this.orgType, this.transactionType = TransactionType.rent, this.propertyType = '', this.title = '', this.description = '', this.city = '', this.district = '', this.address = '', this.country = 'BF', this.price = Money.zero, this.rentPeriod, this.surface, this.rooms, this.bedrooms, this.bathrooms, final  List<String> features = const [], this.conditions = const PropertyConditions(), final  List<String> photos = const [], @JsonKey(includeToJson: false) this.featured = false, this.status = ListingStatus.draft, @JsonKey(includeToJson: false) this.stats = const ListingStats(), @JsonKey(includeToJson: false) this.moderation, @JsonKey(includeToJson: false) this.inspection, @JsonKey(includeToJson: false)@TimestampConverter() this.submittedAt, @JsonKey(includeToJson: false)@TimestampConverter() this.publishedAt, @JsonKey(includeToJson: false)@TimestampConverter() this.createdAt, @JsonKey(includeToJson: false)@TimestampConverter() this.updatedAt}): _features = features,_photos = photos,super._();
   factory _Property.fromJson(Map<String, dynamic> json) => _$PropertyFromJson(json);
 
 @override@JsonKey(includeToJson: false) final  String id;
@@ -2393,6 +2673,8 @@ class _Property extends Property {
 @override@JsonKey() final  ListingStatus status;
 @override@JsonKey(includeToJson: false) final  ListingStats stats;
 @override@JsonKey(includeToJson: false) final  Moderation? moderation;
+@override@JsonKey(includeToJson: false) final  InspectionRef? inspection;
+@override@JsonKey(includeToJson: false)@TimestampConverter() final  DateTime? submittedAt;
 @override@JsonKey(includeToJson: false)@TimestampConverter() final  DateTime? publishedAt;
 @override@JsonKey(includeToJson: false)@TimestampConverter() final  DateTime? createdAt;
 @override@JsonKey(includeToJson: false)@TimestampConverter() final  DateTime? updatedAt;
@@ -2410,16 +2692,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Property&&(identical(other.id, id) || other.id == id)&&(identical(other.orgId, orgId) || other.orgId == orgId)&&(identical(other.orgName, orgName) || other.orgName == orgName)&&(identical(other.orgType, orgType) || other.orgType == orgType)&&(identical(other.transactionType, transactionType) || other.transactionType == transactionType)&&(identical(other.propertyType, propertyType) || other.propertyType == propertyType)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.city, city) || other.city == city)&&(identical(other.district, district) || other.district == district)&&(identical(other.address, address) || other.address == address)&&(identical(other.country, country) || other.country == country)&&(identical(other.price, price) || other.price == price)&&(identical(other.rentPeriod, rentPeriod) || other.rentPeriod == rentPeriod)&&(identical(other.surface, surface) || other.surface == surface)&&(identical(other.rooms, rooms) || other.rooms == rooms)&&(identical(other.bedrooms, bedrooms) || other.bedrooms == bedrooms)&&(identical(other.bathrooms, bathrooms) || other.bathrooms == bathrooms)&&const DeepCollectionEquality().equals(other._features, _features)&&(identical(other.conditions, conditions) || other.conditions == conditions)&&const DeepCollectionEquality().equals(other._photos, _photos)&&(identical(other.featured, featured) || other.featured == featured)&&(identical(other.status, status) || other.status == status)&&(identical(other.stats, stats) || other.stats == stats)&&(identical(other.moderation, moderation) || other.moderation == moderation)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Property&&(identical(other.id, id) || other.id == id)&&(identical(other.orgId, orgId) || other.orgId == orgId)&&(identical(other.orgName, orgName) || other.orgName == orgName)&&(identical(other.orgType, orgType) || other.orgType == orgType)&&(identical(other.transactionType, transactionType) || other.transactionType == transactionType)&&(identical(other.propertyType, propertyType) || other.propertyType == propertyType)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.city, city) || other.city == city)&&(identical(other.district, district) || other.district == district)&&(identical(other.address, address) || other.address == address)&&(identical(other.country, country) || other.country == country)&&(identical(other.price, price) || other.price == price)&&(identical(other.rentPeriod, rentPeriod) || other.rentPeriod == rentPeriod)&&(identical(other.surface, surface) || other.surface == surface)&&(identical(other.rooms, rooms) || other.rooms == rooms)&&(identical(other.bedrooms, bedrooms) || other.bedrooms == bedrooms)&&(identical(other.bathrooms, bathrooms) || other.bathrooms == bathrooms)&&const DeepCollectionEquality().equals(other._features, _features)&&(identical(other.conditions, conditions) || other.conditions == conditions)&&const DeepCollectionEquality().equals(other._photos, _photos)&&(identical(other.featured, featured) || other.featured == featured)&&(identical(other.status, status) || other.status == status)&&(identical(other.stats, stats) || other.stats == stats)&&(identical(other.moderation, moderation) || other.moderation == moderation)&&(identical(other.inspection, inspection) || other.inspection == inspection)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,orgId,orgName,orgType,transactionType,propertyType,title,description,city,district,address,country,price,rentPeriod,surface,rooms,bedrooms,bathrooms,const DeepCollectionEquality().hash(_features),conditions,const DeepCollectionEquality().hash(_photos),featured,status,stats,moderation,publishedAt,createdAt,updatedAt]);
+int get hashCode => Object.hashAll([runtimeType,id,orgId,orgName,orgType,transactionType,propertyType,title,description,city,district,address,country,price,rentPeriod,surface,rooms,bedrooms,bathrooms,const DeepCollectionEquality().hash(_features),conditions,const DeepCollectionEquality().hash(_photos),featured,status,stats,moderation,inspection,submittedAt,publishedAt,createdAt,updatedAt]);
 
 @override
 String toString() {
-  return 'Property(id: $id, orgId: $orgId, orgName: $orgName, orgType: $orgType, transactionType: $transactionType, propertyType: $propertyType, title: $title, description: $description, city: $city, district: $district, address: $address, country: $country, price: $price, rentPeriod: $rentPeriod, surface: $surface, rooms: $rooms, bedrooms: $bedrooms, bathrooms: $bathrooms, features: $features, conditions: $conditions, photos: $photos, featured: $featured, status: $status, stats: $stats, moderation: $moderation, publishedAt: $publishedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'Property(id: $id, orgId: $orgId, orgName: $orgName, orgType: $orgType, transactionType: $transactionType, propertyType: $propertyType, title: $title, description: $description, city: $city, district: $district, address: $address, country: $country, price: $price, rentPeriod: $rentPeriod, surface: $surface, rooms: $rooms, bedrooms: $bedrooms, bathrooms: $bathrooms, features: $features, conditions: $conditions, photos: $photos, featured: $featured, status: $status, stats: $stats, moderation: $moderation, inspection: $inspection, submittedAt: $submittedAt, publishedAt: $publishedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -2430,11 +2712,11 @@ abstract mixin class _$PropertyCopyWith<$Res> implements $PropertyCopyWith<$Res>
   factory _$PropertyCopyWith(_Property value, $Res Function(_Property) _then) = __$PropertyCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(includeToJson: false) String id, String orgId, String? orgName, String? orgType, TransactionType transactionType, String propertyType, String title, String description, String city, String district, String address, String country, Money price, RentPeriod? rentPeriod, int? surface, int? rooms, int? bedrooms, int? bathrooms, List<String> features, PropertyConditions conditions, List<String> photos,@JsonKey(includeToJson: false) bool featured, ListingStatus status,@JsonKey(includeToJson: false) ListingStats stats,@JsonKey(includeToJson: false) Moderation? moderation,@JsonKey(includeToJson: false)@TimestampConverter() DateTime? publishedAt,@JsonKey(includeToJson: false)@TimestampConverter() DateTime? createdAt,@JsonKey(includeToJson: false)@TimestampConverter() DateTime? updatedAt
+@JsonKey(includeToJson: false) String id, String orgId, String? orgName, String? orgType, TransactionType transactionType, String propertyType, String title, String description, String city, String district, String address, String country, Money price, RentPeriod? rentPeriod, int? surface, int? rooms, int? bedrooms, int? bathrooms, List<String> features, PropertyConditions conditions, List<String> photos,@JsonKey(includeToJson: false) bool featured, ListingStatus status,@JsonKey(includeToJson: false) ListingStats stats,@JsonKey(includeToJson: false) Moderation? moderation,@JsonKey(includeToJson: false) InspectionRef? inspection,@JsonKey(includeToJson: false)@TimestampConverter() DateTime? submittedAt,@JsonKey(includeToJson: false)@TimestampConverter() DateTime? publishedAt,@JsonKey(includeToJson: false)@TimestampConverter() DateTime? createdAt,@JsonKey(includeToJson: false)@TimestampConverter() DateTime? updatedAt
 });
 
 
-@override $PropertyConditionsCopyWith<$Res> get conditions;@override $ListingStatsCopyWith<$Res> get stats;@override $ModerationCopyWith<$Res>? get moderation;
+@override $PropertyConditionsCopyWith<$Res> get conditions;@override $ListingStatsCopyWith<$Res> get stats;@override $ModerationCopyWith<$Res>? get moderation;@override $InspectionRefCopyWith<$Res>? get inspection;
 
 }
 /// @nodoc
@@ -2447,7 +2729,7 @@ class __$PropertyCopyWithImpl<$Res>
 
 /// Create a copy of Property
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? orgId = null,Object? orgName = freezed,Object? orgType = freezed,Object? transactionType = null,Object? propertyType = null,Object? title = null,Object? description = null,Object? city = null,Object? district = null,Object? address = null,Object? country = null,Object? price = null,Object? rentPeriod = freezed,Object? surface = freezed,Object? rooms = freezed,Object? bedrooms = freezed,Object? bathrooms = freezed,Object? features = null,Object? conditions = null,Object? photos = null,Object? featured = null,Object? status = null,Object? stats = null,Object? moderation = freezed,Object? publishedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? orgId = null,Object? orgName = freezed,Object? orgType = freezed,Object? transactionType = null,Object? propertyType = null,Object? title = null,Object? description = null,Object? city = null,Object? district = null,Object? address = null,Object? country = null,Object? price = null,Object? rentPeriod = freezed,Object? surface = freezed,Object? rooms = freezed,Object? bedrooms = freezed,Object? bathrooms = freezed,Object? features = null,Object? conditions = null,Object? photos = null,Object? featured = null,Object? status = null,Object? stats = null,Object? moderation = freezed,Object? inspection = freezed,Object? submittedAt = freezed,Object? publishedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_Property(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,orgId: null == orgId ? _self.orgId : orgId // ignore: cast_nullable_to_non_nullable
@@ -2474,7 +2756,9 @@ as List<String>,featured: null == featured ? _self.featured : featured // ignore
 as bool,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ListingStatus,stats: null == stats ? _self.stats : stats // ignore: cast_nullable_to_non_nullable
 as ListingStats,moderation: freezed == moderation ? _self.moderation : moderation // ignore: cast_nullable_to_non_nullable
-as Moderation?,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
+as Moderation?,inspection: freezed == inspection ? _self.inspection : inspection // ignore: cast_nullable_to_non_nullable
+as InspectionRef?,submittedAt: freezed == submittedAt ? _self.submittedAt : submittedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,
@@ -2510,6 +2794,18 @@ $ModerationCopyWith<$Res>? get moderation {
 
   return $ModerationCopyWith<$Res>(_self.moderation!, (value) {
     return _then(_self.copyWith(moderation: value));
+  });
+}/// Create a copy of Property
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$InspectionRefCopyWith<$Res>? get inspection {
+    if (_self.inspection == null) {
+    return null;
+  }
+
+  return $InspectionRefCopyWith<$Res>(_self.inspection!, (value) {
+    return _then(_self.copyWith(inspection: value));
   });
 }
 }

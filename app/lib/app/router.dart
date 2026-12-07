@@ -16,7 +16,6 @@ import '../features/admin/presentation/team_screen.dart';
 import '../features/admin/presentation/billing_admin_screen.dart';
 import '../features/auth/data/auth_repository.dart';
 import '../features/auth/presentation/sign_in_screen.dart';
-import '../features/auth/presentation/verify_phone_screen.dart';
 import '../features/billing/presentation/checkout_screen.dart';
 import '../features/billing/presentation/org_commissions_screen.dart';
 import '../features/billing/presentation/subscription_screen.dart';
@@ -57,9 +56,7 @@ final publicRouterProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final path = state.matchedLocation;
       const private = ['/pro', '/reservations', '/contacts', '/paiement'];
-      final needsAuth = private.any(path.startsWith) ||
-          path == '/compte/telephone' ||
-          path == '/compte/notifications';
+      final needsAuth = private.any(path.startsWith) || path == '/compte/notifications';
       final auth = ref.read(authStateProvider);
       if (!needsAuth || auth.isLoading || auth.value != null) return null;
       return '/connexion?retour=${Uri.encodeComponent(state.uri.toString())}';
@@ -89,12 +86,6 @@ final publicRouterProvider = Provider<GoRouter>((ref) {
                   path: 'notifications',
                   parentNavigatorKey: _rootKey,
                   builder: (_, _) => const NotificationsScreen(),
-                ),
-                GoRoute(
-                  path: 'telephone',
-                  parentNavigatorKey: _rootKey,
-                  builder: (_, state) =>
-                      VerifyPhoneScreen(redirectTo: state.uri.queryParameters['retour']),
                 ),
               ],
             ),

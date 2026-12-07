@@ -286,101 +286,23 @@ abstract class AppLocalizations {
   /// **'Annuler'**
   String get cancel;
 
-  /// No description provided for @methodPhone.
-  ///
-  /// In fr, this message translates to:
-  /// **'Téléphone'**
-  String get methodPhone;
-
-  /// No description provided for @methodEmail.
-  ///
-  /// In fr, this message translates to:
-  /// **'E-mail'**
-  String get methodEmail;
-
   /// No description provided for @continueWithGoogle.
   ///
   /// In fr, this message translates to:
   /// **'Continuer avec Google'**
   String get continueWithGoogle;
 
-  /// No description provided for @phoneNumber.
+  /// No description provided for @forgotPassword.
   ///
   /// In fr, this message translates to:
-  /// **'Numéro de téléphone'**
-  String get phoneNumber;
+  /// **'Mot de passe oublié ?'**
+  String get forgotPassword;
 
-  /// No description provided for @phoneSendCode.
+  /// No description provided for @passwordResetSent.
   ///
   /// In fr, this message translates to:
-  /// **'Recevoir le code par SMS'**
-  String get phoneSendCode;
-
-  /// No description provided for @phoneSmsNotice.
-  ///
-  /// In fr, this message translates to:
-  /// **'Un SMS contenant un code à 6 chiffres vous sera envoyé. Numéros de la zone UEMOA uniquement.'**
-  String get phoneSmsNotice;
-
-  /// No description provided for @phoneInvalidForCountry.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ce numéro ne correspond pas au pays choisi ({country}).'**
-  String phoneInvalidForCountry(String country);
-
-  /// No description provided for @phoneCodeSentTo.
-  ///
-  /// In fr, this message translates to:
-  /// **'Code envoyé au {phone}.'**
-  String phoneCodeSentTo(String phone);
-
-  /// No description provided for @phoneCode.
-  ///
-  /// In fr, this message translates to:
-  /// **'Code à 6 chiffres'**
-  String get phoneCode;
-
-  /// No description provided for @phoneVerify.
-  ///
-  /// In fr, this message translates to:
-  /// **'Valider'**
-  String get phoneVerify;
-
-  /// No description provided for @phoneChangeNumber.
-  ///
-  /// In fr, this message translates to:
-  /// **'Changer de numéro'**
-  String get phoneChangeNumber;
-
-  /// No description provided for @phoneVerified.
-  ///
-  /// In fr, this message translates to:
-  /// **'Numéro vérifié'**
-  String get phoneVerified;
-
-  /// No description provided for @verifyPhoneTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Vérifier mon numéro'**
-  String get verifyPhoneTitle;
-
-  /// No description provided for @verifyPhoneIntro.
-  ///
-  /// In fr, this message translates to:
-  /// **'Un numéro vérifié est nécessaire pour publier une annonce en tant que particulier. Il permet aussi aux pros et aux clients de vous joindre.'**
-  String get verifyPhoneIntro;
-
-  /// No description provided for @accountAddPhone.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ajouter un numéro de téléphone'**
-  String get accountAddPhone;
-
-  /// No description provided for @accountPhoneVerified.
-  ///
-  /// In fr, this message translates to:
-  /// **'Numéro vérifié'**
-  String get accountPhoneVerified;
+  /// **'Si un compte existe avec cette adresse, vous allez recevoir un e-mail pour choisir un nouveau mot de passe.'**
+  String get passwordResetSent;
 
   /// No description provided for @accountEditName.
   ///
@@ -433,7 +355,7 @@ abstract class AppLocalizations {
   /// No description provided for @proIndividualIntro.
   ///
   /// In fr, this message translates to:
-  /// **'En tant que particulier, vous publiez vos biens sans document officiel. Chaque annonce est vérifiée par ZAKA avant sa mise en ligne.'**
+  /// **'En tant que particulier, vous publiez vos biens sans document officiel. Chaque annonce est approuvée par ZAKA avant sa mise en ligne.'**
   String get proIndividualIntro;
 
   /// No description provided for @proBusinessIntro.
@@ -493,7 +415,7 @@ abstract class AppLocalizations {
   /// No description provided for @orgTypeIndividualHelp.
   ///
   /// In fr, this message translates to:
-  /// **'Louez ou vendez votre propre bien. Numéro de téléphone vérifié requis.'**
+  /// **'Louez ou vendez votre propre bien, sans document officiel.'**
   String get orgTypeIndividualHelp;
 
   /// No description provided for @orgName.
@@ -628,11 +550,11 @@ abstract class AppLocalizations {
   /// **'Votre compte est vérifié : vos annonces sont publiées directement.'**
   String get statusVerifiedHelp;
 
-  /// No description provided for @statusVerifiedIndividualHelp.
+  /// No description provided for @statusVerifiedReviewHelp.
   ///
   /// In fr, this message translates to:
-  /// **'Vous pouvez publier. Chaque annonce est vérifiée par ZAKA avant sa mise en ligne.'**
-  String get statusVerifiedIndividualHelp;
+  /// **'Votre compte est vérifié. Chaque bien à louer ou à vendre est approuvé par ZAKA avant sa mise en ligne.'**
+  String get statusVerifiedReviewHelp;
 
   /// No description provided for @statusRejectedHelp.
   ///
@@ -2038,6 +1960,12 @@ abstract class AppLocalizations {
   /// **'L\'annonceur pourra vous rappeler à ce numéro.'**
   String get contactPhoneHelp;
 
+  /// No description provided for @bookingPhoneHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facultatif : l\'hôtel pourra vous joindre à ce numéro.'**
+  String get bookingPhoneHelp;
+
   /// No description provided for @leadMessageRequired.
   ///
   /// In fr, this message translates to:
@@ -2365,8 +2293,20 @@ abstract class AppLocalizations {
   /// No description provided for @listingsReviewedByZaka.
   ///
   /// In fr, this message translates to:
-  /// **'Vos annonces sont vérifiées par ZAKA avant d\'être publiées, généralement sous 24 h.'**
+  /// **'Chaque bien à louer ou à vendre est approuvé par ZAKA avant sa mise en ligne. Une visite sur place peut être nécessaire.'**
   String get listingsReviewedByZaka;
+
+  /// No description provided for @inspectionPlanned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visite sur place prévue'**
+  String get inspectionPlanned;
+
+  /// No description provided for @inspectionPlannedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un collaborateur ZAKA vous contactera pour vérifier ce bien sur place.'**
+  String get inspectionPlannedHint;
 
   /// No description provided for @listingsOnline.
   ///
@@ -2449,7 +2389,7 @@ abstract class AppLocalizations {
   /// No description provided for @sendForReview.
   ///
   /// In fr, this message translates to:
-  /// **'Envoyer à la validation'**
+  /// **'Envoyer pour approbation'**
   String get sendForReview;
 
   /// No description provided for @publishedNow.
@@ -2461,7 +2401,7 @@ abstract class AppLocalizations {
   /// No description provided for @sentForReview.
   ///
   /// In fr, this message translates to:
-  /// **'Annonce envoyée à ZAKA pour validation.'**
+  /// **'Annonce envoyée à ZAKA : elle sera en ligne après approbation.'**
   String get sentForReview;
 
   /// No description provided for @takeOffline.
@@ -2539,7 +2479,7 @@ abstract class AppLocalizations {
   /// No description provided for @listingPendingReview.
   ///
   /// In fr, this message translates to:
-  /// **'En validation'**
+  /// **'En attente d\'approbation'**
   String get listingPendingReview;
 
   /// No description provided for @listingPublished.
@@ -2599,19 +2539,19 @@ abstract class AppLocalizations {
   /// No description provided for @waitingForReview.
   ///
   /// In fr, this message translates to:
-  /// **'En cours de validation par ZAKA'**
+  /// **'En attente d\'approbation par ZAKA'**
   String get waitingForReview;
 
   /// No description provided for @reviewAgainTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Nouvelle validation'**
+  /// **'Nouvelle approbation'**
   String get reviewAgainTitle;
 
   /// No description provided for @reviewAgainBody.
   ///
   /// In fr, this message translates to:
-  /// **'Votre annonce est en ligne : après modification, elle sera de nouveau vérifiée par ZAKA avant d\'être republiée.'**
+  /// **'Votre annonce est en ligne : après modification, elle sera retirée du site jusqu\'à sa nouvelle approbation par ZAKA.'**
   String get reviewAgainBody;
 
   /// No description provided for @tabInfo.
@@ -3409,7 +3349,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountRequiredHint.
   ///
   /// In fr, this message translates to:
-  /// **'C\'est gratuit et rapide : votre numéro de téléphone suffit.'**
+  /// **'C\'est gratuit et rapide : une adresse e-mail ou votre compte Google suffit.'**
   String get accountRequiredHint;
 
   /// No description provided for @accountReasonBook.
@@ -3469,7 +3409,7 @@ abstract class AppLocalizations {
   /// No description provided for @signUpTagline.
   ///
   /// In fr, this message translates to:
-  /// **'Gratuit, avec votre numéro de téléphone, votre e-mail ou votre compte Google.'**
+  /// **'Gratuit, avec votre adresse e-mail ou votre compte Google.'**
   String get signUpTagline;
 
   /// No description provided for @accountGuestTitle.

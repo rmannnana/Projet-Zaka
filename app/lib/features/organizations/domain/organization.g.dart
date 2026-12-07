@@ -20,12 +20,6 @@ _Organization _$OrganizationFromJson(Map<String, dynamic> json) =>
       verification: json['verification'] == null
           ? const Verification()
           : Verification.fromJson(json['verification'] as Map<String, dynamic>),
-      publishingMode:
-          $enumDecodeNullable(
-            _$PublishingModeEnumMap,
-            json['publishingMode'],
-          ) ??
-          PublishingMode.direct,
       subscriptionId: json['subscriptionId'] as String?,
       createdBy: json['createdBy'] as String?,
       deletedAt: const TimestampConverter().fromJson(json['deletedAt']),
@@ -42,7 +36,6 @@ Map<String, dynamic> _$OrganizationToJson(_Organization instance) =>
       'contact': instance.contact.toJson(),
       'legal': ?instance.legal?.toJson(),
       'verification': instance.verification.toJson(),
-      'publishingMode': _$PublishingModeEnumMap[instance.publishingMode]!,
       'subscriptionId': ?instance.subscriptionId,
       'createdBy': ?instance.createdBy,
       'deletedAt': ?const TimestampConverter().toJson(instance.deletedAt),
@@ -55,11 +48,6 @@ const _$OrgTypeEnumMap = {
   OrgType.individualOwner: 'individual_owner',
   OrgType.agency: 'agency',
   OrgType.developer: 'developer',
-};
-
-const _$PublishingModeEnumMap = {
-  PublishingMode.direct: 'direct',
-  PublishingMode.review: 'review',
 };
 
 _OrgContact _$OrgContactFromJson(Map<String, dynamic> json) => _OrgContact(

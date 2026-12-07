@@ -60,6 +60,23 @@ void main() {
     expect(normalize(rent.priceLabel(l10n)), '150 000 FCFA / mois');
   });
 
+  test('un bien attend une approbation, et parfois une visite sur place', () {
+    expect(ListingKind.property.needsApproval, isTrue);
+    expect(ListingKind.hotel.needsApproval, isFalse);
+    expect(ListingKind.project.needsApproval, isFalse);
+
+    final waiting = Property.fromJson({
+      'orgId': 'o',
+      'status': 'pending_review',
+      'inspection': {'id': 'v1', 'status': 'requested'},
+    });
+    expect(waiting.awaitsInspection, isTrue);
+    expect(waiting.copyWith(inspection: const InspectionRef(id: 'v1', status: InspectionStatus.done)).awaitsInspection, isFalse);
+    expect(waiting.copyWith(inspection: null).awaitsInspection, isFalse);
+    // Le compte rendu reste dans le back-office : il n'est jamais renvoyé avec l'annonce.
+    expect(waiting.toJson().containsKey('inspection'), isFalse);
+  });
+
   test('réservation : statuts, paiement et début du séjour', () {
     final b = BookingRequest.fromJson({
       'hotelId': 'h',

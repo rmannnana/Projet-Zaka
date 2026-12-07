@@ -3,7 +3,6 @@
 import "./shared/config";
 
 export { onUserCreated } from "./auth/onUserCreated";
-export { syncProfileFromAuth } from "./auth/syncProfileFromAuth";
 export { createOrganization } from "./organizations/createOrganization";
 export { submitOrgVerification } from "./organizations/submitOrgVerification";
 export { reviewOrg } from "./organizations/reviewOrg";
@@ -23,11 +22,12 @@ export { onBookingMessageCreated, onLeadMessageCreated, onReportCreated } from "
 export {
   publishListing,
   reviewListing,
+  inspectListing,
   moderateListing,
   setFeatured,
   recordView,
 } from "./listings/listingFunctions";
-export { onRoomTypeWritten, onUnitWritten } from "./listings/triggers";
+export { onRoomTypeWritten, onUnitWritten, onPropertyUpdated } from "./listings/triggers";
 export { createBookingRequest, updateBookingStatus } from "./bookings/bookingFunctions";
 export { bookingMaintenance } from "./bookings/bookingMaintenance";
 export { createLead, onLeadUpdated } from "./leads/leadFunctions";

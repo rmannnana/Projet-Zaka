@@ -125,7 +125,7 @@ class OrgScreen extends ConsumerWidget {
   }
 }
 
-/// Bandeau bleu marine : nom, type, ville et statut de l'espace.
+/// Bandeau bleu : nom, type, ville et statut de l'espace.
 class _Header extends StatelessWidget {
   const _Header({required this.org});
 
@@ -243,7 +243,6 @@ class _StatusCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final v = org.verification;
     final date = DateFormat.yMMMMd('fr');
-    final isIndividual = !org.type.requiresDocuments;
 
     final (String text, String? action, Tone tone, IconData icon) = switch (v.status) {
       VerificationStatus.draft => (l10n.statusDraftHelp, l10n.verificationComplete, Tone.peach, Icons.edit_note),
@@ -254,7 +253,7 @@ class _StatusCard extends StatelessWidget {
         Icons.hourglass_top,
       ),
       VerificationStatus.verified => (
-        isIndividual ? l10n.statusVerifiedIndividualHelp : l10n.statusVerifiedHelp,
+        org.canPublishProperties ? l10n.statusVerifiedReviewHelp : l10n.statusVerifiedHelp,
         null,
         Tone.sage,
         Icons.verified_outlined,

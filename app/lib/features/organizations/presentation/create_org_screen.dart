@@ -46,15 +46,7 @@ class _TypeChoice extends ConsumerWidget {
         title: Text(type.label(l10n), style: const TextStyle(fontWeight: FontWeight.w800)),
         subtitle: Padding(padding: const EdgeInsets.only(top: 2), child: Text(description)),
         trailing: const Icon(Icons.chevron_right),
-        onTap: () {
-          final phone = ref.read(authStateProvider).value?.phoneNumber;
-          final target = '/pro/nouveau?type=${_typeParam(type)}';
-          if (type == OrgType.individualOwner && phone == null) {
-            context.push('/compte/telephone?retour=${Uri.encodeComponent(target)}');
-          } else {
-            context.replace(target);
-          }
-        },
+        onTap: () => context.replace('/pro/nouveau?type=${_typeParam(type)}'),
       ),
     );
 
@@ -114,7 +106,7 @@ class _ProfileStep extends ConsumerWidget {
             name: isIndividual ? (profile?.displayName ?? user?.displayName ?? '') : '',
             description: '',
             contact: OrgContact(
-              phone: user?.phoneNumber ?? '',
+              phone: profile?.phone ?? '',
               email: user?.email,
               city: '',
               country: profile?.country ?? 'BF',

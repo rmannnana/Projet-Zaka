@@ -81,7 +81,7 @@ publier une annonce.
 5.2. Vous devez avoir au moins 18 ans pour créer un compte.
 
 5.3. Vous vous engagez à fournir des informations exactes et à les
-tenir à jour. Votre numéro de téléphone peut être vérifié par SMS.
+tenir à jour.
 
 5.4. Vous êtes responsable de la confidentialité de vos moyens de
 connexion et de toute activité réalisée depuis votre compte.
@@ -99,17 +99,23 @@ fournir :
 - un contrat de bail ou tout autre justificatif de résidence.
 ZAKA examine ces documents avant d'activer le compte. ZAKA peut
 refuser un compte sans avoir à se justifier au-delà d'un motif
-sommaire. Une fois le compte validé, le partenaire publie et met à
-jour ses annonces lui-même.
+sommaire. Une fois le compte validé, le partenaire gère ses annonces
+lui-même. Les hôtels et les programmes immobiliers sont mis en ligne
+directement ; les biens à louer ou à vendre suivent l'article 6.3.
 
 6.2. Particuliers propriétaires
-Un particulier propriétaire peut publier ses biens immobiliers sans
-fournir de document officiel. En contrepartie, chacune de ses
-annonces, ainsi que chaque modification, est examinée par ZAKA
-avant d'être visible. ZAKA peut refuser une annonce en indiquant le
-motif.
+Un particulier propriétaire peut proposer ses biens immobiliers sans
+fournir de document officiel.
 
-6.3. Engagements des partenaires
+6.3. Approbation des biens à louer ou à vendre
+Chaque bien à louer ou à vendre, quel que soit le partenaire qui le
+propose, est examiné par ZAKA avant d'être visible. Il en va de même
+pour chaque modification d'une annonce déjà en ligne, qui est
+retirée du site jusqu'à sa nouvelle approbation. ZAKA peut se rendre
+sur place pour vérifier le bien avant de l'approuver, et peut
+refuser une annonce en indiquant le motif.
+
+6.4. Engagements des partenaires
 Chaque partenaire s'engage à :
 - publier uniquement des offres réelles, dont il a le droit de
   disposer (propriétaire, mandataire ou exploitant) ;
@@ -244,9 +250,9 @@ sans pouvoir le garantir. Des interruptions peuvent survenir pour
 maintenance ou pour des raisons techniques.
 
 14.2. ZAKA vérifie les documents des partenaires professionnels et
-les annonces des particuliers, mais ne peut pas garantir
-l'exactitude de toutes les informations publiées par les
-partenaires.
+examine les biens à louer ou à vendre avant leur mise en ligne, mais
+ne peut pas garantir l'exactitude de toutes les informations
+publiées par les partenaires.
 
 14.3. ZAKA ne peut être tenue responsable des dommages résultant de
 l'utilisation de la plateforme par un utilisateur, d'une annonce
@@ -311,8 +317,9 @@ Faso.
 2. QUELLES DONNÉES COLLECTONS-NOUS ?
 
 2.1. Pour tous les utilisateurs disposant d'un compte :
-- nom, prénom, numéro de téléphone, adresse e-mail, photo de profil
-  (facultative), pays ;
+- nom, prénom, adresse e-mail, photo de profil (facultative), pays ;
+- votre numéro de téléphone, seulement si vous l'indiquez pour être
+  rappelé par un partenaire ;
 - identifiants de connexion (nous ne voyons jamais votre mot de
   passe).
 
@@ -329,7 +336,10 @@ Faso.
 - les informations de l'entreprise (nom, IFU, RCCM, représentant,
   coordonnées) ;
 - les copies de l'IFU, du RCCM et du justificatif de résidence ;
-- les annonces publiées et les statistiques associées.
+- les annonces publiées et les statistiques associées ;
+- pour tout partenaire, particulier compris : le compte rendu des
+  visites de vérification effectuées sur place par ZAKA avant
+  l'approbation d'un bien.
 
 2.4. Données techniques :
 - type d'appareil, version de l'application, données de connexion,

@@ -257,7 +257,8 @@ class ListingsRepository {
     return ref.id;
   }
 
-  /// Enregistre le contenu. Particulier : une annonce publiée repasse en validation.
+  /// Enregistre le contenu. Un bien en ligne repasse en attente d'approbation
+  /// ([status] = pendingReview, exigé par les règles Firestore).
   Future<void> update(ListingKind kind, String id, Map<String, dynamic> fields, {ListingStatus? status}) =>
       _col(kind).doc(id).update({
         ...fields,
@@ -269,7 +270,7 @@ class ListingsRepository {
   Future<void> setStatus(ListingKind kind, String id, ListingStatus status) =>
       _col(kind).doc(id).update({'status': status.key, 'updatedAt': FieldValue.serverTimestamp()});
 
-  /// Mise en ligne (pro) ou envoi à la validation (particulier) ; renvoie le nouveau statut.
+  /// Mise en ligne (hôtel, programme) ou envoi à l'approbation de ZAKA (bien) ; renvoie le nouveau statut.
   Future<ListingStatus> publish(ListingKind kind, String id) async {
     final result = await _functions.httpsCallable('publishListing').call<Map<String, dynamic>>({
       'kind': kind.name,

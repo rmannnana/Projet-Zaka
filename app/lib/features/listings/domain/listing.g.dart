@@ -39,6 +39,26 @@ Map<String, dynamic> _$ModerationToJson(_Moderation instance) =>
       'reason': ?instance.reason,
     };
 
+_InspectionRef _$InspectionRefFromJson(Map<String, dynamic> json) =>
+    _InspectionRef(
+      id: json['id'] as String? ?? '',
+      status:
+          $enumDecodeNullable(_$InspectionStatusEnumMap, json['status']) ??
+          InspectionStatus.requested,
+    );
+
+Map<String, dynamic> _$InspectionRefToJson(_InspectionRef instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'status': _$InspectionStatusEnumMap[instance.status]!,
+    };
+
+const _$InspectionStatusEnumMap = {
+  InspectionStatus.requested: 'requested',
+  InspectionStatus.done: 'done',
+  InspectionStatus.cancelled: 'cancelled',
+};
+
 _HotelRules _$HotelRulesFromJson(Map<String, dynamic> json) => _HotelRules(
   checkIn: json['checkIn'] as String? ?? '',
   checkOut: json['checkOut'] as String? ?? '',
@@ -242,6 +262,10 @@ _Property _$PropertyFromJson(Map<String, dynamic> json) => _Property(
   moderation: json['moderation'] == null
       ? null
       : Moderation.fromJson(json['moderation'] as Map<String, dynamic>),
+  inspection: json['inspection'] == null
+      ? null
+      : InspectionRef.fromJson(json['inspection'] as Map<String, dynamic>),
+  submittedAt: const TimestampConverter().fromJson(json['submittedAt']),
   publishedAt: const TimestampConverter().fromJson(json['publishedAt']),
   createdAt: const TimestampConverter().fromJson(json['createdAt']),
   updatedAt: const TimestampConverter().fromJson(json['updatedAt']),

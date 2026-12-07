@@ -60,7 +60,7 @@ class _TeamScreenState extends ConsumerState<TeamScreen> {
               child: TextField(
                 controller: _search,
                 decoration: const InputDecoration(
-                  labelText: 'E-mail ou téléphone (+226…)',
+                  labelText: 'Adresse e-mail',
                   helperText: 'La personne doit déjà avoir un compte ZAKA.',
                 ),
                 onSubmitted: (_) => _run(),
@@ -121,7 +121,7 @@ class _UserRoleTileState extends ConsumerState<_UserRoleTile> {
     return ListTile(
       leading: const CircleAvatar(child: Icon(Icons.person)),
       title: Text(u.displayName.isEmpty ? u.id : u.displayName),
-      subtitle: Text([u.email, u.phone].whereType<String>().join(' · ')),
+      subtitle: Text(u.email ?? ''),
       trailing: _busy
           ? const SizedBox.square(dimension: 24, child: CircularProgressIndicator(strokeWidth: 2))
           : DropdownButton<String>(

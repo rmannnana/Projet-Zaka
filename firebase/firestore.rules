@@ -3,7 +3,8 @@ rules_version = '2';
 // Règles Firestore de ZAKA. Principes (docs/PLAN_CONCEPTION.md, section 3) :
 // - lecture publique uniquement des annonces publiées ;
 // - un pro n'écrit que sur les données de son organisation, si elle est vérifiée ;
-// - un particulier (publishingMode "review") ne publie jamais lui-même ;
+// - un bien à louer ou à vendre n'est jamais mis en ligne par son publieur : il attend
+//   l'approbation de ZAKA, et toute modification d'un bien en ligne le renvoie en attente ;
 // - les champs sensibles (statuts, montants, audit) sont écrits par les Cloud Functions.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -92,12 +93,11 @@ service cloud.firestore {
     match /organizations/{orgId} {
       // Profil public du publieur (nom, contact). Les pièces sont dans Storage, en privé.
       allow read: if true;
-      // Création, vérification, mode de publication : via Cloud Functions.
+      // Création et vérification : via Cloud Functions.
       allow create, delete: if false;
       // Les données légales (IFU, RCCM, représentant) sont figées dès l'envoi du dossier.
       allow update: if isOrgOwner(orgId)
-        && keeps(['type', 'verification', 'publishingMode', 'subscriptionId', 'createdBy',
-                  'createdAt', 'deletedAt'])
+        && keeps(['type', 'verification', 'subscriptionId', 'createdBy', 'createdAt', 'deletedAt'])
         && (keeps(['legal']) || resource.data.verification.status in ['draft', 'rejected']);
 
       match /members/{memberUid} {
@@ -108,12 +108,12 @@ service cloud.firestore {
 
     // ---------- Annonces : principes communs ----------
     // Un pro crée et modifie le contenu de ses annonces. La mise en ligne passe
-    // par la fonction publishListing (limite du plan, validation des annonces de
-    // particuliers) ; la suspension, par l'équipe ZAKA. Les champs calculés ou
-    // de modération ne s'écrivent jamais depuis l'app.
+    // par la fonction publishListing (limite du plan, approbation des biens par
+    // ZAKA) ; la suspension, par l'équipe ZAKA. Les champs calculés ou de
+    // modération ne s'écrivent jamais depuis l'app.
 
     function protectedListingFields() {
-      return ['orgId', 'featured', 'moderation', 'stats', 'publishedAt', 'submittedAt',
+      return ['orgId', 'featured', 'moderation', 'inspection', 'stats', 'publishedAt', 'submittedAt',
               'previousStatus', 'suspendedWithOrg', 'createdAt'];
     }
 
@@ -181,25 +181,34 @@ service cloud.firestore {
           org(request.resource.data.orgId).type in ['individual_owner', 'agency', 'developer'])
         && isText('title', 120) && isText('description', 5000);
 
-      // Particulier : toute modification d'une annonce publiée la renvoie en validation.
-      // Loué, vendu, sous offre : seulement pour une annonce déjà en ligne.
+      function live() {
+        return resource.data.status in ['published', 'under_offer'];
+      }
+
+      // Hors ligne (brouillon, refusé, retiré, loué, vendu) : le contenu se modifie librement,
+      // sans jamais remettre le bien en ligne. En ligne : toute modification du contenu renvoie
+      // le bien en attente d'approbation ; seul son état (sous offre, loué, vendu) change sans
+      // nouvelle validation. En attente ou suspendu : rien ne se modifie.
       allow update: if canManage(resource.data.orgId)
         && !(resource.data.status in ['suspended', 'pending_review'])
         && keeps(protectedListingFields())
         && isText('title', 120) && isText('description', 5000)
         && (
-          (request.resource.data.status == resource.data.status
-            && (resource.data.status != 'published'
-                || org(resource.data.orgId).publishingMode == 'direct'))
-          || request.resource.data.status in ['draft', 'inactive']
-          || (request.resource.data.status in ['under_offer', 'rented', 'sold']
-              && resource.data.status in ['published', 'under_offer', 'rented', 'sold'])
-          || (request.resource.data.status == 'pending_review'
-              && resource.data.status == 'published'
-              && org(resource.data.orgId).publishingMode == 'review')
+          request.resource.data.status in ['draft', 'inactive']
+          || (!live() && request.resource.data.status == resource.data.status)
+          || (live() && request.resource.data.status == 'pending_review')
+          || (live() && onlyChanges(['status', 'updatedAt'])
+              && request.resource.data.status in ['under_offer', 'rented', 'sold'])
         );
 
       allow delete: if false;
+
+      // Visites sur place (consigne, constat, avis) : réservées à l'équipe ZAKA,
+      // écrites par la fonction inspectListing.
+      match /inspections/{inspectionId} {
+        allow read: if isStaff();
+        allow write: if false;
+      }
     }
 
     match /projects/{projectId} {

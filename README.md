@@ -73,11 +73,6 @@ Au MVP, les paiements sont **simulés** : l'écran de paiement affiche « Mode t
 paiement réel » et l'on choisit l'issue (réussite, échec, annulation). Les tarifs se
 règlent dans le back-office, menu *Facturation* (admins).
 
-### Connexion par SMS en local
-
-L'émulateur n'envoie pas de SMS : le code apparaît dans la console des émulateurs
-(http://localhost:4000/auth) et dans le terminal qui les a lancés.
-
 ### Devenir admin en local
 
 1. Créer un compte depuis l'app (onglet **Compte**).

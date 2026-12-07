@@ -17,7 +17,8 @@ Les textes des CGU et de la politique de confidentialité sont dans [CGU_ET_CONF
 | Langue | Français au lancement. Le code est prêt pour l'i18n (fichiers `.arb`) |
 | Plateformes | Une seule base Flutter : **Android** et **Web** (site public + espace pro). Le back-office admin est une **cible web séparée** du même code. **iOS est écarté pour le moment** : les utilisateurs d'iPhone passent par le site web |
 | Vérification des comptes pros (hôtels, agences, promoteurs) | Pièces exigées : **IFU**, **RCCM**, **contrat de bail ou autre justificatif de résidence**. Le compte est vérifié une fois, puis le pro publie librement. L'admin modère après coup (signalements) |
-| Particuliers propriétaires | **Aucun document officiel** demandé, seulement un numéro de téléphone vérifié par SMS. En contrepartie, **chaque annonce est validée par ZAKA** dans l'admin avant d'être visible |
+| Particuliers propriétaires | **Aucun document officiel** demandé : un compte (e-mail ou Google) suffit |
+| Biens à louer ou à vendre | **Chaque bien est approuvé par un administrateur** dans le back-office avant d'être visible, quel que soit le publieur (particulier, agence, promoteur). Selon le cas, un collaborateur **se rend sur place** et consigne un compte rendu avant l'approbation. Les hôtels et les programmes neufs restent publiés directement par les pros vérifiés |
 | Réservation hôtel | Demande soumise à confirmation. **Elle expire après 48 h** sans réponse de l'hôtel |
 | Commission hôtelière | Due **après le séjour** (statut `completed`) |
 | Conservation des données | **Tout est conservé**, sauf quand un utilisateur demande la suppression de ses données personnelles. Dans ce cas, ses données personnelles sont effacées et ses transactions sont anonymisées (elles restent utiles à la comptabilité des commissions) |
@@ -42,8 +43,8 @@ Il n'y a **pas de serveur classique** à maintenir : le « serveur » est consti
                │ SDK Firebase                  │ HTTPS (callable)
 ┌──────────────▼──────────────┐   ┌────────────▼───────────────┐
 │ Firebase                    │   │ Cloud Functions (2nd gen)  │
-│ • Auth (téléphone, e-mail,  │◄──┤ TypeScript, europe-west1   │
-│   Google)                   │   │ • logique métier sensible  │
+│ • Auth (e-mail, mot de      │◄──┤ TypeScript, europe-west1   │
+│   passe, Google)            │   │ • logique métier sensible  │
 │ • Firestore (données)       │   │ • changements de statut    │
 │ • Storage (photos, pièces)  │   │ • commissions, paiements   │
 │ • FCM (notifications push)  │   │   (simulés puis CinetPay)  │
@@ -88,7 +89,7 @@ lib/
 ├── app/                 # router, thème, flavors, i18n
 ├── core/                # widgets communs, Money, dates, erreurs
 └── features/
-    ├── auth/            # connexion, inscription, OTP
+    ├── auth/            # connexion, inscription (e-mail, Google)
     ├── account/         # profil, favoris, notifications
     ├── organizations/   # compte pro, membres, vérification
     ├── billing/         # abonnements, commissions, paiements simulés
@@ -110,9 +111,9 @@ lib/
 |---|---|---|
 | **Visiteur** | Non connecté | Rechercher, consulter les fiches publiées |
 | **Client** | Tout utilisateur connecté | Envoyer des demandes, suivre ses demandes, gérer ses favoris, signaler une annonce |
-| **Membre pro** | Document `organizations/{orgId}/members/{uid}` (rôle `owner` ou `editor`) | Gérer les annonces et les demandes **de son organisation uniquement**. Pro vérifié : publication directe. Particulier : chaque annonce passe par la validation ZAKA |
-| **Modérateur** | Custom claim `role: moderator` | Vérifier les comptes pros, **valider les annonces des particuliers**, traiter les signalements, suspendre une annonce, exporter un dossier pour un litige, traiter les demandes de suppression de données |
-| **Admin** | Custom claim `role: admin` | Tout ce que fait le modérateur, plus les rôles, catalogues, **commissions, abonnements**, statistiques et configuration |
+| **Membre pro** | Document `organizations/{orgId}/members/{uid}` (rôle `owner` ou `editor`) | Gérer les annonces et les demandes **de son organisation uniquement**. Hôtels et programmes : publication directe par le pro vérifié. Biens à louer ou à vendre : chaque annonce passe par l'approbation ZAKA |
+| **Modérateur** | Custom claim `role: moderator` | Vérifier les comptes pros, **demander une visite sur place d'un bien en attente, s'y rendre et consigner le compte rendu** (sans pouvoir approuver), traiter les signalements, suspendre une annonce, exporter un dossier pour un litige, traiter les demandes de suppression de données |
+| **Admin** | Custom claim `role: admin` | Tout ce que fait le modérateur, plus **l'approbation ou le refus des biens à louer ou à vendre**, les rôles, catalogues, **commissions, abonnements**, statistiques et configuration |
 
 Une même personne peut être client et membre d'une ou plusieurs organisations.
 
@@ -120,12 +121,12 @@ Une même personne peut être client et membre d'une ou plusieurs organisations.
 
 - Lecture publique **uniquement** des annonces au statut `published`.
 - Écriture sur une annonce : réservée aux membres de l'organisation propriétaire, et seulement si l'organisation a le statut `verified`.
-- Une organisation en mode `review` (particulier) ne peut **jamais** passer elle-même une annonce en `published` : elle la soumet (`pending_review`), et seule une Cloud Function appelée par un modérateur la publie. Toute modification d'une annonce déjà publiée la renvoie en validation.
+- Aucun publieur ne peut passer lui-même un bien à louer ou à vendre en `published` : il le soumet (`pending_review`), et seule une Cloud Function appelée par un **administrateur** le publie. Toute modification d'un bien en ligne le renvoie en attente d'approbation. Quand une visite sur place a été demandée, l'approbation est bloquée jusqu'au compte rendu du collaborateur (sous-collection `properties/{id}/inspections`, lisible par l'équipe ZAKA seulement).
 - Les champs sensibles ne s'écrivent **que** depuis les Cloud Functions : statut de vérification, paiements, commissions, abonnements, journal d'audit, compteurs.
 - Les changements de statut d'une demande (accepter, refuser) passent par une **fonction callable**, qui vérifie la transition et écrit dans le journal d'audit.
 - Storage : photos d'annonces en lecture publique. **Pièces justificatives (IFU, RCCM, bail) en accès privé** : le propriétaire du compte et les modérateurs seulement.
 - App Check est activé sur Firestore, Storage et Functions.
-- Firebase Auth : l'envoi de SMS est **limité aux indicatifs UEMOA** (+221, +223, +225, +226, +227, +228, +229, +245) pour limiter la fraude et les coûts.
+- Firebase Auth : connexion par **e-mail et mot de passe ou Google uniquement**. Le fournisseur Téléphone est désactivé : aucun SMS n'est envoyé et aucun numéro n'est vérifié.
 
 ---
 
@@ -166,7 +167,7 @@ erDiagram
 **`users/{uid}`**
 | Champ | Type | Note |
 |---|---|---|
-| displayName, email, phone, photoUrl | string | |
+| displayName, email, phone, photoUrl | string | `phone` : numéro de contact facultatif, jamais vérifié |
 | country | string | code pays UEMOA (`BF` par défaut, `CI`, `SN`…) |
 | locale | string | `fr` |
 | orgIds | string[] | 🔒 organisations dont l'utilisateur est membre |
@@ -188,14 +189,13 @@ erDiagram
 | verification.documents | map | `{ ifu, rccm, proofOfAddress }` : chemins Storage privés (vide pour un particulier) |
 | verification.submittedAt / reviewedBy / reviewedAt / note | | 🔒 |
 | createdBy | string | 🔒 uid du créateur |
-| publishingMode | enum | 🔒 `direct` (pro vérifié) · `review` (particulier : chaque annonce est validée) |
 | subscriptionId | string? | 🔒 abonnement en cours |
 
 - `organizations/{orgId}/members/{uid}` → `{ role: owner|editor, addedAt }`
 
 **Cycle de vérification**
-- **Pro** (hôtel, agence, promoteur) : `draft` (pièces en cours d'envoi) → `pending` (dossier complet) → `verified` ou `rejected` (avec motif). `publishingMode = direct`.
-- **Particulier** : vérifié automatiquement dès que son téléphone est confirmé, sans document. `publishingMode = review`. Un particulier ne peut publier que des biens immobiliers (pas d'hôtel ni de programme).
+- **Pro** (hôtel, agence, promoteur) : `draft` (pièces en cours d'envoi) → `pending` (dossier complet) → `verified` ou `rejected` (avec motif).
+- **Particulier** : vérifié d'office à la création de son espace, sans document. Un particulier ne peut publier que des biens immobiliers (pas d'hôtel ni de programme).
 - Dans les deux cas, l'admin peut passer un compte en `suspended`.
 
 ### 4.2 Commissions, abonnements et paiements (paramétrables par l'admin)
@@ -340,16 +340,28 @@ Une fois la demande `accepted`, le client peut payer en ligne (simulé au MVP) o
 | projectId?, unitId? | string | si le bien est un lot d'un programme |
 | featured | bool | 🔒 |
 | status | enum | `draft` · `pending_review` · `published` · `rejected` · `under_offer` · `rented` · `sold` · `inactive` · `suspended` |
-| moderation | map | 🔒 `{ reviewedBy, reviewedAt, reason }` : renseigné pour les annonces de particuliers |
+| moderation | map | 🔒 `{ reviewedBy, reviewedAt, reason }` : décision d'approbation ou de refus |
+| inspection | map? | 🔒 `{ id, status }` : visite sur place demandée (`requested`) ou faite (`done`) ; effacé à la décision |
+| submittedAt | timestamp | 🔒 date d'envoi pour approbation |
 
-**Cycle d'une annonce de particulier**
+**Cycle d'un bien à louer ou à vendre** (tous les publieurs)
 ```
 draft ──► pending_review ──► published ──► rented / sold / inactive
                  │                │
                  └──► rejected    └── modification ──► pending_review
                       (motif, corrigeable puis resoumise)
 ```
-Pour un pro vérifié, l'annonce passe directement de `draft` à `published`.
+Un administrateur approuve ou refuse. Tant que le bien est en attente, l'équipe ZAKA peut demander une **visite sur place** : le collaborateur qui s'y rend consigne la date, son avis (favorable ou non) et son constat, et l'approbation reste bloquée jusqu'à ce compte rendu (ou jusqu'à l'annulation de la visite par un administrateur).
+
+**`properties/{propertyId}/inspections/{inspectionId}`** : visites sur place, lisibles par l'équipe ZAKA seulement, écrites par les Cloud Functions
+| Champ | Type | Note |
+|---|---|---|
+| status | enum | `requested` · `done` · `cancelled` |
+| requestedBy, requestedByName, requestedAt | | qui a demandé la visite |
+| instructions | string? | ce que le collaborateur doit vérifier |
+| visitedBy, visitedByName, visitedOn | | qui s'est rendu sur place, et quel jour |
+| favorable | bool | avis du collaborateur |
+| report | string | constat |
 
 **`projects/{projectId}`** : programme immobilier d'un promoteur
 | Champ | Type |
@@ -414,7 +426,7 @@ Le détail des champs figure dans la version précédente du plan et sera repris
 ### 5.1 Visiteur / Client
 | Fonctionnalité | MVP |
 |---|:-:|
-| Inscription et connexion (téléphone OTP, e-mail, Google) | ✅ |
+| Inscription et connexion (e-mail et mot de passe, Google) | ✅ |
 | Recherche d'hôtels : ville, dates, personnes, prix, équipements | ✅ |
 | Recherche de biens : location/vente, type, ville/quartier, budget, pièces | ✅ |
 | Fiches détaillées (hôtel, bien, programme) avec galerie et carte | ✅ |
@@ -446,9 +458,9 @@ Le détail des champs figure dans la version précédente du plan et sera repris
 | Fonctionnalité | MVP |
 |---|:-:|
 | Agence ou promoteur : compte pro et vérification (IFU, RCCM, justificatif de résidence) | ✅ |
-| Particulier : inscription sans document, téléphone vérifié | ✅ |
+| Particulier : inscription sans document | ✅ |
 | Publier, modifier et changer le statut des biens (loué, vendu…) | ✅ |
-| Particulier : suivre la validation de ses annonces (en attente, publiée, refusée avec motif) | ✅ |
+| Biens à louer ou à vendre : suivre l'approbation de ses annonces (en attente, visite sur place prévue, publiée, refusée avec motif) | ✅ |
 | Programmes immobiliers et leurs lots (promoteur) | ✅ |
 | Gérer les demandes de contact et de visite | ✅ |
 | Choisir un abonnement (paiement **simulé**) | ✅ |
@@ -459,7 +471,7 @@ Le détail des champs figure dans la version précédente du plan et sera repris
 | Fonctionnalité | MVP |
 |---|:-:|
 | File de vérification des comptes pros : consulter les pièces, valider, refuser avec motif, suspendre | ✅ |
-| **File de validation des annonces des particuliers** : publier ou refuser avec motif | ✅ |
+| **File d'approbation des biens à louer ou à vendre** : demander une visite sur place et consigner le compte rendu (collaborateurs), approuver ou refuser avec motif (administrateurs) | ✅ |
 | Traitement des demandes de suppression de données | ✅ |
 | Traitement des signalements, suspension d'annonces | ✅ |
 | Gestion des utilisateurs et des rôles | ✅ |
@@ -480,11 +492,12 @@ Le détail des champs figure dans la version précédente du plan et sera repris
 | `onUserCreated` | Auth | Crée `users/{uid}` |
 | `submitOrgVerification` | Callable | Vérifie que les 3 pièces sont présentes, passe le compte en `pending`, alerte les modérateurs |
 | `reviewOrg` | Callable (modérateur) | Valide ou refuse le compte, notifie le pro, écrit l'audit |
-| `createOrganization` | Callable | Crée l'espace d'un pro (`draft`) ou d'un particulier (téléphone vérifié obligatoire, vérifié d'office, mode `review`) |
+| `createOrganization` | Callable | Crée l'espace d'un pro (`draft`) ou d'un particulier (vérifié d'office) |
 | `addOrgMember` / `removeOrgMember` | Callable (propriétaire) | Gère les membres d'un compte pro ; le dernier propriétaire ne peut pas être retiré |
-| `syncProfileFromAuth` | Callable | Recopie dans le profil le téléphone et l'e-mail vérifiés par Firebase Auth |
-| `publishListing` | Callable (membre) | Met une annonce en ligne (pro vérifié) ou l'envoie à la validation (particulier), après contrôle du contenu minimal et de la limite d'annonces du plan. Une annonce se crée toujours en brouillon depuis l'app |
-| `reviewListing` | Callable (modérateur) | Publie ou refuse (motif obligatoire) une annonce de particulier. Notification et audit |
+| `publishListing` | Callable (membre) | Met en ligne un hôtel ou un programme (pro vérifié) ; envoie un bien à louer ou à vendre en attente d'approbation, quel que soit le publieur. Contrôle le contenu minimal et la limite d'annonces du plan. Une annonce se crée toujours en brouillon depuis l'app |
+| `reviewListing` | Callable (admin) | Approuve ou refuse (motif obligatoire) un bien en attente. L'approbation est refusée tant qu'une visite demandée n'a pas de compte rendu. Notification et audit |
+| `inspectListing` | Callable (équipe) | Visite sur place d'un bien en attente : demande (avec consigne), compte rendu du collaborateur (date, avis, constat), annulation (admin). Notifie l'équipe et le publieur, écrit l'audit |
+| `onPropertyUpdated` | Firestore | Bien en ligne modifié par son publieur : date la nouvelle demande d'approbation et alerte l'équipe |
 | `moderateListing` | Callable (modérateur) | Suspend (motif obligatoire) ou rétablit une annonce, dans son état précédent |
 | `setFeatured` / `recordView` | Callable | Mise à la une dans la limite du plan ; compteur de vues des fiches |
 | `setUserRole` | Callable (admin) | Pose les custom claims |
@@ -521,7 +534,7 @@ Le détail des champs figure dans la version précédente du plan et sera repris
 | Données personnelles | Conservation illimitée par défaut. Suppression sur demande via `deletionRequests` (anonymisation des transactions) |
 | Sauvegardes | Point-in-time recovery Firestore et sauvegardes planifiées quotidiennes (rétention de 30 jours) |
 | Journalisation | `auditLogs`, Cloud Logging, Crashlytics |
-| Coûts | Alertes de budget GCP, SMS limités aux pays UEMOA, lectures limitées par la pagination et la dénormalisation |
+| Coûts | Alertes de budget GCP, aucun SMS d'authentification, lectures limitées par la pagination et la dénormalisation |
 | Tests | Tests unitaires des repositories, widget tests des écrans clés, tests des règles avec l'émulateur, CI GitHub Actions |
 | Documentation | README d'installation, procédure de sauvegarde et de restauration, comptes de test par rôle |
 
@@ -535,7 +548,7 @@ Le détail des champs figure dans la version précédente du plan et sera repris
 | **1. Socle** ✅ (déployée sur `zaka-dev-01`) | Auth, profils, organisations, vérification pro (IFU, RCCM, justificatif), comptes particuliers, rôles, catalogues, admin de base, signalements, suppression de compte. *La file de validation des annonces de particuliers arrive avec les annonces (phase 4)* | Un pro peut créer son compte et se faire valider |
 | **2. Facturation (simulée)** ✅ (déployée sur `zaka-dev-01`) | Plans d'abonnement et règles de commission éditables dans l'admin, paiement simulé, registre des commissions | L'admin pilote les tarifs sans développeur |
 | **3. Hôtellerie** ✅ (déployée sur `zaka-dev-01`) | Fiche hôtel, chambres, offres, disponibilités, recherche, demandes avec expiration à 48 h, paiement simulé, notifications | Parcours de réservation complet |
-| **4. Immobilier** ✅ (déployée sur `zaka-dev-01`) | Biens, programmes et lots, recherche, leads, visites, espace pro, validation des annonces de particuliers | Parcours immobilier complet |
+| **4. Immobilier** ✅ (déployée sur `zaka-dev-01`) | Biens, programmes et lots, recherche, leads, visites, espace pro, approbation des biens à louer ou à vendre (avec visite sur place) | Parcours immobilier complet |
 | **5. Lancement MVP** ◐ (partie code faite : CGU dans l'app, push, App Check prêt, procédure de sauvegarde) | Tests utilisateurs, sécurité, sauvegardes, statistiques, mise en ligne des CGU et de la politique de confidentialité, publication sur les stores et le web | **Lancement MVP** (focus Burkina Faso) |
 | **6. Paiements réels** | Intégration CinetPay (Mobile Money + carte), webhooks, rapprochement | Paiement réel activé par Remote Config |
 | **Stand-by** | Achat échelonné, investissement participatif | À relancer après validation juridique |

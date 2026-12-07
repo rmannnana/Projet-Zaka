@@ -117,4 +117,6 @@ export const CreateBookingInput = z.object({
   children: z.number().int().min(0).max(50).default(0),
   rooms: z.number().int().min(1).max(20).default(1),
   message: z.string().trim().max(1000).default(""),
+  /** Numéro où l'hôtel peut rappeler le client (facultatif). */
+  phone: z.string().trim().max(20).optional(),
 });

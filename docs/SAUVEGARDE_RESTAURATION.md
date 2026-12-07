@@ -11,7 +11,7 @@
 |---|---|---|
 | Comptes, annonces, demandes, messages, commissions, paiements, journal d'audit | Firestore | Point-in-time recovery (7 jours) + sauvegarde quotidienne conservée 7 jours + sauvegarde hebdomadaire (dimanche) conservée 14 semaines |
 | Photos d'annonces, pièces justificatives, exports de litiges | Cloud Storage | Versionnage des objets : un fichier supprimé ou écrasé reste récupérable 30 jours, puis il est effacé automatiquement |
-| Comptes de connexion (e-mail, téléphone, Google) | Firebase Authentication | Export mensuel (`firebase auth:export`) conservé hors du projet |
+| Comptes de connexion (e-mail, Google) | Firebase Authentication | Export mensuel (`firebase auth:export`) conservé hors du projet |
 | Code, règles de sécurité, index, scripts | GitHub | Historique git ; tout se redéploie depuis le dépôt |
 
 Les règles de sécurité et les index ne se sauvegardent pas à part : ils viennent du dépôt

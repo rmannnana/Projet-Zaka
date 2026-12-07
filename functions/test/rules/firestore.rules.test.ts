@@ -41,21 +41,19 @@ beforeEach(async () => {
   await env.withSecurityRulesDisabled(async (ctx) => {
     const db = ctx.firestore();
     const orgs: Record<string, object> = {
-      // Particulier : vérifié d'office, publication soumise à validation.
+      // Particulier : vérifié d'office.
       owner1: {
         type: "individual_owner",
         name: "Awa",
         contact,
         verification: { status: "verified" },
-        publishingMode: "review",
       },
-      // Agence vérifiée : publication directe.
+      // Agence vérifiée.
       agency1: {
         type: "agency",
         name: "Faso Immo",
         contact,
         verification: { status: "verified" },
-        publishingMode: "direct",
       },
       // Hôtel pas encore vérifié.
       hotel1: {
@@ -63,7 +61,6 @@ beforeEach(async () => {
         name: "Hôtel Nazemse",
         contact,
         verification: { status: "pending" },
-        publishingMode: "direct",
       },
     };
     for (const [id, data] of Object.entries(orgs)) {
@@ -97,11 +94,19 @@ beforeEach(async () => {
       name: "Hôtel Splendid",
       contact,
       verification: { status: "verified" },
-      publishingMode: "direct",
     });
     await setDoc(doc(db, "organizations/hotel2/members/sali"), { role: "owner" });
     await setDoc(doc(db, "hotels/banned"), { orgId: "hotel2", status: "suspended", name: "Suspendu" });
     await setDoc(doc(db, "properties/live2"), { orgId: "agency1", status: "published", title: "Duplex" });
+    await setDoc(doc(db, "properties/offer1"), { orgId: "agency1", status: "under_offer", title: "Studio" });
+    await setDoc(doc(db, "properties/rented1"), { orgId: "agency1", status: "rented", title: "F4" });
+    await setDoc(doc(db, "properties/waiting1"), {
+      orgId: "agency1",
+      status: "pending_review",
+      title: "Villa à vérifier",
+      inspection: { id: "v1", status: "requested" },
+    });
+    await setDoc(doc(db, "properties/waiting1/inspections/v1"), { status: "requested", instructions: "Vérifier le titre foncier" });
     await setDoc(doc(db, "bookingRequests/b1"), { clientUid: "awa", orgId: "hotel2", status: "pending" });
     await setDoc(doc(db, "leads/l1"), { clientUid: "awa", orgId: "agency1", status: "new", message: "Bonjour" });
   });
@@ -128,22 +133,46 @@ describe("annonces immobilières", () => {
     );
   });
 
-  it("modifier une annonce publiée d'un particulier la renvoie en validation", async () => {
-    const db = as("awa");
-    await assertFails(updateDoc(doc(db, "properties/published1"), { title: "Villa rénovée" }));
-    await assertSucceeds(
-      updateDoc(doc(db, "properties/published1"), { title: "Villa rénovée", status: "pending_review" }),
-    );
-    // En attente de validation : plus modifiable avant la décision de ZAKA.
-    await assertFails(updateDoc(doc(db, "properties/published1"), { title: "Autre", status: "pending_review" }));
+  it("modifier un bien en ligne le renvoie en attente d'approbation, particulier comme agence", async () => {
+    for (const [uid, id] of [["awa", "published1"], ["moussa", "live2"], ["moussa", "offer1"]]) {
+      const db = as(uid);
+      await assertFails(updateDoc(doc(db, `properties/${id}`), { title: "Bien rénové" }));
+      await assertSucceeds(updateDoc(doc(db, `properties/${id}`), { title: "Bien rénové", status: "pending_review" }));
+      // En attente : plus modifiable avant la décision de ZAKA.
+      await assertFails(updateDoc(doc(db, `properties/${id}`), { title: "Autre", status: "pending_review" }));
+      await assertFails(updateDoc(doc(db, `properties/${id}`), { status: "inactive" }));
+    }
   });
 
-  it("une agence modifie son annonce en ligne et la passe en louée, sans pouvoir la republier seule", async () => {
+  it("sous offre, loué, vendu : l'état change sans validation, mais pas le contenu avec", async () => {
     const db = as("moussa");
-    await assertSucceeds(updateDoc(doc(db, "properties/live2"), { title: "Duplex rénové" }));
+    await assertFails(updateDoc(doc(db, "properties/live2"), { title: "Duplex rénové", status: "under_offer" }));
+    await assertSucceeds(updateDoc(doc(db, "properties/live2"), { status: "under_offer" }));
+    await assertFails(updateDoc(doc(db, "properties/live2"), { price: { amount: 1 }, status: "rented" }));
     await assertSucceeds(updateDoc(doc(db, "properties/live2"), { status: "rented" }));
-    await assertFails(updateDoc(doc(db, "properties/live2"), { status: "published" }));
+  });
+
+  it("un bien hors ligne se corrige librement, sans pouvoir revenir en ligne seul", async () => {
+    const db = as("moussa");
+    await assertSucceeds(updateDoc(doc(db, "properties/rented1"), { title: "F4 repeint" }));
+    await assertSucceeds(updateDoc(doc(db, "properties/draft1"), { title: "F3 meublé" }));
+    await assertFails(updateDoc(doc(db, "properties/rented1"), { status: "published" }));
+    await assertFails(updateDoc(doc(db, "properties/rented1"), { status: "under_offer" }));
+    await assertFails(updateDoc(doc(db, "properties/rented1"), { status: "pending_review" }));
     await assertFails(updateDoc(doc(db, "properties/draft1"), { status: "rented" }));
+    await assertSucceeds(updateDoc(doc(db, "properties/live2"), { title: "Duplex retiré", status: "inactive" }));
+  });
+
+  it("les visites sur place ne se lisent que dans l'équipe ZAKA et ne s'écrivent pas depuis l'app", async () => {
+    const visit = "properties/waiting1/inspections/v1";
+    await assertSucceeds(getDoc(doc(as("modo", { role: "moderator" }), visit)));
+    await assertFails(getDoc(doc(as("moussa"), visit)));
+    await assertFails(getDoc(doc(anon(), visit)));
+    await assertFails(updateDoc(doc(as("modo", { role: "moderator" }), visit), { status: "done" }));
+    await assertFails(setDoc(doc(as("moussa"), "properties/live2/inspections/x"), { status: "done", favorable: true }));
+    await assertFails(
+      updateDoc(doc(as("moussa"), "properties/live2"), { inspection: { id: "x", status: "done" }, status: "pending_review" }),
+    );
   });
 
   it("personne ne publie pour une autre organisation", async () => {

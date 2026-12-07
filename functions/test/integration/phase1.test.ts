@@ -1,22 +1,8 @@
-import { initializeApp } from "firebase/app";
-import { connectAuthEmulator, getAuth, signInWithCustomToken } from "firebase/auth";
 import { addDoc, collection, doc, serverTimestamp, updateDoc } from "firebase/firestore";
-import { connectFunctionsEmulator, getFunctions, httpsCallable } from "firebase/functions";
 import { ref, uploadBytes } from "firebase/storage";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import {
-  adminAuth,
-  adminDb,
-  client,
-  closeClients,
-  errorCode,
-  host,
-  projectId,
-  suffix,
-  track,
-  type Client,
-} from "./support";
+import { adminAuth, adminDb, client, closeClients, errorCode, type Client } from "./support";
 
 // Parcours complet de la phase 1 sur les émulateurs (Auth, Firestore, Storage, Functions).
 // Lancer avec : npm run test:integration
@@ -103,29 +89,18 @@ describe("vérification d'un compte pro", () => {
 });
 
 describe("particulier", () => {
-  it("le numéro vérifié est recopié dans le profil, puis l'espace est créé vérifié d'office", async () => {
-    const phone = `+22507${String(suffix).slice(-8)}`;
-    const record = await adminAuth.createUser({ phoneNumber: phone, displayName: "Awa" });
-    const app = track(initializeApp({ projectId, apiKey: "demo-api-key" }, `awa-${suffix}`));
-    const auth = getAuth(app);
-    connectAuthEmulator(auth, `http://${host}:9099`, { disableWarnings: true });
-    const functions = getFunctions(app, "europe-west1");
-    connectFunctionsEmulator(functions, host, 5001);
-    await signInWithCustomToken(auth, await adminAuth.createCustomToken(record.uid));
-
-    await httpsCallable(functions, "syncProfileFromAuth")();
-    const profile = await adminDb.doc(`users/${record.uid}`).get();
-    expect(profile.get("phone")).toBe(phone);
-    expect(profile.get("country")).toBe("CI");
-
-    const { data } = await httpsCallable(functions, "createOrganization")({
+  it("un compte e-mail suffit : l'espace est créé vérifié d'office, un seul par personne", async () => {
+    const awa = await client("awa");
+    const input = {
       type: "individual_owner",
       name: "Awa K.",
-      contact: { phone, city: "Abidjan", country: "CI" },
-    });
-    const org = await adminDb.doc(`organizations/${(data as { orgId: string }).orgId}`).get();
+      contact: { phone: "+2250701020304", city: "Abidjan", country: "CI" },
+    };
+    const { orgId: ownerOrg } = await awa.call("createOrganization", input);
+    const org = await adminDb.doc(`organizations/${ownerOrg}`).get();
     expect(org.get("verification.status")).toBe("verified");
-    expect(org.get("publishingMode")).toBe("review");
+    expect(org.get("contact.phone")).toBe("+2250701020304");
+    expect(await errorCode(awa.call("createOrganization", input))).toBe("functions/already-exists");
   });
 });
 

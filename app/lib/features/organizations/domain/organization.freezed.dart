@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Organization {
 
-@JsonKey(includeToJson: false) String get id; OrgType get type; String get name; String get description; String? get logoUrl; OrgContact get contact; OrgLegal? get legal; Verification get verification; PublishingMode get publishingMode; String? get subscriptionId; String? get createdBy;@TimestampConverter() DateTime? get deletedAt;@TimestampConverter() DateTime? get createdAt;@TimestampConverter() DateTime? get updatedAt;
+@JsonKey(includeToJson: false) String get id; OrgType get type; String get name; String get description; String? get logoUrl; OrgContact get contact; OrgLegal? get legal; Verification get verification; String? get subscriptionId; String? get createdBy;@TimestampConverter() DateTime? get deletedAt;@TimestampConverter() DateTime? get createdAt;@TimestampConverter() DateTime? get updatedAt;
 /// Create a copy of Organization
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $OrganizationCopyWith<Organization> get copyWith => _$OrganizationCopyWithImpl<O
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Organization&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.logoUrl, logoUrl) || other.logoUrl == logoUrl)&&(identical(other.contact, contact) || other.contact == contact)&&(identical(other.legal, legal) || other.legal == legal)&&(identical(other.verification, verification) || other.verification == verification)&&(identical(other.publishingMode, publishingMode) || other.publishingMode == publishingMode)&&(identical(other.subscriptionId, subscriptionId) || other.subscriptionId == subscriptionId)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Organization&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.logoUrl, logoUrl) || other.logoUrl == logoUrl)&&(identical(other.contact, contact) || other.contact == contact)&&(identical(other.legal, legal) || other.legal == legal)&&(identical(other.verification, verification) || other.verification == verification)&&(identical(other.subscriptionId, subscriptionId) || other.subscriptionId == subscriptionId)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,type,name,description,logoUrl,contact,legal,verification,publishingMode,subscriptionId,createdBy,deletedAt,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,type,name,description,logoUrl,contact,legal,verification,subscriptionId,createdBy,deletedAt,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'Organization(id: $id, type: $type, name: $name, description: $description, logoUrl: $logoUrl, contact: $contact, legal: $legal, verification: $verification, publishingMode: $publishingMode, subscriptionId: $subscriptionId, createdBy: $createdBy, deletedAt: $deletedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'Organization(id: $id, type: $type, name: $name, description: $description, logoUrl: $logoUrl, contact: $contact, legal: $legal, verification: $verification, subscriptionId: $subscriptionId, createdBy: $createdBy, deletedAt: $deletedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $OrganizationCopyWith<$Res>  {
   factory $OrganizationCopyWith(Organization value, $Res Function(Organization) _then) = _$OrganizationCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(includeToJson: false) String id, OrgType type, String name, String description, String? logoUrl, OrgContact contact, OrgLegal? legal, Verification verification, PublishingMode publishingMode, String? subscriptionId, String? createdBy,@TimestampConverter() DateTime? deletedAt,@TimestampConverter() DateTime? createdAt,@TimestampConverter() DateTime? updatedAt
+@JsonKey(includeToJson: false) String id, OrgType type, String name, String description, String? logoUrl, OrgContact contact, OrgLegal? legal, Verification verification, String? subscriptionId, String? createdBy,@TimestampConverter() DateTime? deletedAt,@TimestampConverter() DateTime? createdAt,@TimestampConverter() DateTime? updatedAt
 });
 
 
@@ -65,7 +65,7 @@ class _$OrganizationCopyWithImpl<$Res>
 
 /// Create a copy of Organization
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? type = null,Object? name = null,Object? description = null,Object? logoUrl = freezed,Object? contact = null,Object? legal = freezed,Object? verification = null,Object? publishingMode = null,Object? subscriptionId = freezed,Object? createdBy = freezed,Object? deletedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? type = null,Object? name = null,Object? description = null,Object? logoUrl = freezed,Object? contact = null,Object? legal = freezed,Object? verification = null,Object? subscriptionId = freezed,Object? createdBy = freezed,Object? deletedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
@@ -75,8 +75,7 @@ as String,logoUrl: freezed == logoUrl ? _self.logoUrl : logoUrl // ignore: cast_
 as String?,contact: null == contact ? _self.contact : contact // ignore: cast_nullable_to_non_nullable
 as OrgContact,legal: freezed == legal ? _self.legal : legal // ignore: cast_nullable_to_non_nullable
 as OrgLegal?,verification: null == verification ? _self.verification : verification // ignore: cast_nullable_to_non_nullable
-as Verification,publishingMode: null == publishingMode ? _self.publishingMode : publishingMode // ignore: cast_nullable_to_non_nullable
-as PublishingMode,subscriptionId: freezed == subscriptionId ? _self.subscriptionId : subscriptionId // ignore: cast_nullable_to_non_nullable
+as Verification,subscriptionId: freezed == subscriptionId ? _self.subscriptionId : subscriptionId // ignore: cast_nullable_to_non_nullable
 as String?,createdBy: freezed == createdBy ? _self.createdBy : createdBy // ignore: cast_nullable_to_non_nullable
 as String?,deletedAt: freezed == deletedAt ? _self.deletedAt : deletedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
@@ -196,10 +195,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false)  String id,  OrgType type,  String name,  String description,  String? logoUrl,  OrgContact contact,  OrgLegal? legal,  Verification verification,  PublishingMode publishingMode,  String? subscriptionId,  String? createdBy, @TimestampConverter()  DateTime? deletedAt, @TimestampConverter()  DateTime? createdAt, @TimestampConverter()  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false)  String id,  OrgType type,  String name,  String description,  String? logoUrl,  OrgContact contact,  OrgLegal? legal,  Verification verification,  String? subscriptionId,  String? createdBy, @TimestampConverter()  DateTime? deletedAt, @TimestampConverter()  DateTime? createdAt, @TimestampConverter()  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Organization() when $default != null:
-return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_that.contact,_that.legal,_that.verification,_that.publishingMode,_that.subscriptionId,_that.createdBy,_that.deletedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_that.contact,_that.legal,_that.verification,_that.subscriptionId,_that.createdBy,_that.deletedAt,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -217,10 +216,10 @@ return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false)  String id,  OrgType type,  String name,  String description,  String? logoUrl,  OrgContact contact,  OrgLegal? legal,  Verification verification,  PublishingMode publishingMode,  String? subscriptionId,  String? createdBy, @TimestampConverter()  DateTime? deletedAt, @TimestampConverter()  DateTime? createdAt, @TimestampConverter()  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false)  String id,  OrgType type,  String name,  String description,  String? logoUrl,  OrgContact contact,  OrgLegal? legal,  Verification verification,  String? subscriptionId,  String? createdBy, @TimestampConverter()  DateTime? deletedAt, @TimestampConverter()  DateTime? createdAt, @TimestampConverter()  DateTime? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _Organization():
-return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_that.contact,_that.legal,_that.verification,_that.publishingMode,_that.subscriptionId,_that.createdBy,_that.deletedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_that.contact,_that.legal,_that.verification,_that.subscriptionId,_that.createdBy,_that.deletedAt,_that.createdAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -237,10 +236,10 @@ return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeToJson: false)  String id,  OrgType type,  String name,  String description,  String? logoUrl,  OrgContact contact,  OrgLegal? legal,  Verification verification,  PublishingMode publishingMode,  String? subscriptionId,  String? createdBy, @TimestampConverter()  DateTime? deletedAt, @TimestampConverter()  DateTime? createdAt, @TimestampConverter()  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeToJson: false)  String id,  OrgType type,  String name,  String description,  String? logoUrl,  OrgContact contact,  OrgLegal? legal,  Verification verification,  String? subscriptionId,  String? createdBy, @TimestampConverter()  DateTime? deletedAt, @TimestampConverter()  DateTime? createdAt, @TimestampConverter()  DateTime? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _Organization() when $default != null:
-return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_that.contact,_that.legal,_that.verification,_that.publishingMode,_that.subscriptionId,_that.createdBy,_that.deletedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_that.contact,_that.legal,_that.verification,_that.subscriptionId,_that.createdBy,_that.deletedAt,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -252,7 +251,7 @@ return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_
 @JsonSerializable()
 
 class _Organization extends Organization {
-  const _Organization({@JsonKey(includeToJson: false) this.id = '', required this.type, required this.name, this.description = '', this.logoUrl, required this.contact, this.legal, this.verification = const Verification(), this.publishingMode = PublishingMode.direct, this.subscriptionId, this.createdBy, @TimestampConverter() this.deletedAt, @TimestampConverter() this.createdAt, @TimestampConverter() this.updatedAt}): super._();
+  const _Organization({@JsonKey(includeToJson: false) this.id = '', required this.type, required this.name, this.description = '', this.logoUrl, required this.contact, this.legal, this.verification = const Verification(), this.subscriptionId, this.createdBy, @TimestampConverter() this.deletedAt, @TimestampConverter() this.createdAt, @TimestampConverter() this.updatedAt}): super._();
   factory _Organization.fromJson(Map<String, dynamic> json) => _$OrganizationFromJson(json);
 
 @override@JsonKey(includeToJson: false) final  String id;
@@ -263,7 +262,6 @@ class _Organization extends Organization {
 @override final  OrgContact contact;
 @override final  OrgLegal? legal;
 @override@JsonKey() final  Verification verification;
-@override@JsonKey() final  PublishingMode publishingMode;
 @override final  String? subscriptionId;
 @override final  String? createdBy;
 @override@TimestampConverter() final  DateTime? deletedAt;
@@ -283,16 +281,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Organization&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.logoUrl, logoUrl) || other.logoUrl == logoUrl)&&(identical(other.contact, contact) || other.contact == contact)&&(identical(other.legal, legal) || other.legal == legal)&&(identical(other.verification, verification) || other.verification == verification)&&(identical(other.publishingMode, publishingMode) || other.publishingMode == publishingMode)&&(identical(other.subscriptionId, subscriptionId) || other.subscriptionId == subscriptionId)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Organization&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.logoUrl, logoUrl) || other.logoUrl == logoUrl)&&(identical(other.contact, contact) || other.contact == contact)&&(identical(other.legal, legal) || other.legal == legal)&&(identical(other.verification, verification) || other.verification == verification)&&(identical(other.subscriptionId, subscriptionId) || other.subscriptionId == subscriptionId)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,type,name,description,logoUrl,contact,legal,verification,publishingMode,subscriptionId,createdBy,deletedAt,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,type,name,description,logoUrl,contact,legal,verification,subscriptionId,createdBy,deletedAt,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'Organization(id: $id, type: $type, name: $name, description: $description, logoUrl: $logoUrl, contact: $contact, legal: $legal, verification: $verification, publishingMode: $publishingMode, subscriptionId: $subscriptionId, createdBy: $createdBy, deletedAt: $deletedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'Organization(id: $id, type: $type, name: $name, description: $description, logoUrl: $logoUrl, contact: $contact, legal: $legal, verification: $verification, subscriptionId: $subscriptionId, createdBy: $createdBy, deletedAt: $deletedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -303,7 +301,7 @@ abstract mixin class _$OrganizationCopyWith<$Res> implements $OrganizationCopyWi
   factory _$OrganizationCopyWith(_Organization value, $Res Function(_Organization) _then) = __$OrganizationCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(includeToJson: false) String id, OrgType type, String name, String description, String? logoUrl, OrgContact contact, OrgLegal? legal, Verification verification, PublishingMode publishingMode, String? subscriptionId, String? createdBy,@TimestampConverter() DateTime? deletedAt,@TimestampConverter() DateTime? createdAt,@TimestampConverter() DateTime? updatedAt
+@JsonKey(includeToJson: false) String id, OrgType type, String name, String description, String? logoUrl, OrgContact contact, OrgLegal? legal, Verification verification, String? subscriptionId, String? createdBy,@TimestampConverter() DateTime? deletedAt,@TimestampConverter() DateTime? createdAt,@TimestampConverter() DateTime? updatedAt
 });
 
 
@@ -320,7 +318,7 @@ class __$OrganizationCopyWithImpl<$Res>
 
 /// Create a copy of Organization
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? type = null,Object? name = null,Object? description = null,Object? logoUrl = freezed,Object? contact = null,Object? legal = freezed,Object? verification = null,Object? publishingMode = null,Object? subscriptionId = freezed,Object? createdBy = freezed,Object? deletedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? type = null,Object? name = null,Object? description = null,Object? logoUrl = freezed,Object? contact = null,Object? legal = freezed,Object? verification = null,Object? subscriptionId = freezed,Object? createdBy = freezed,Object? deletedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_Organization(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
@@ -330,8 +328,7 @@ as String,logoUrl: freezed == logoUrl ? _self.logoUrl : logoUrl // ignore: cast_
 as String?,contact: null == contact ? _self.contact : contact // ignore: cast_nullable_to_non_nullable
 as OrgContact,legal: freezed == legal ? _self.legal : legal // ignore: cast_nullable_to_non_nullable
 as OrgLegal?,verification: null == verification ? _self.verification : verification // ignore: cast_nullable_to_non_nullable
-as Verification,publishingMode: null == publishingMode ? _self.publishingMode : publishingMode // ignore: cast_nullable_to_non_nullable
-as PublishingMode,subscriptionId: freezed == subscriptionId ? _self.subscriptionId : subscriptionId // ignore: cast_nullable_to_non_nullable
+as Verification,subscriptionId: freezed == subscriptionId ? _self.subscriptionId : subscriptionId // ignore: cast_nullable_to_non_nullable
 as String?,createdBy: freezed == createdBy ? _self.createdBy : createdBy // ignore: cast_nullable_to_non_nullable
 as String?,deletedAt: freezed == deletedAt ? _self.deletedAt : deletedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable

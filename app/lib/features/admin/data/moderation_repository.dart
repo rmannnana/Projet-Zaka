@@ -10,10 +10,56 @@ import '../../account/data/user_repository.dart';
 import '../../auth/data/auth_repository.dart';
 import '../../listings/domain/listing.dart';
 import '../../organizations/data/organization_repository.dart';
+import '../../requests/data/requests_repository.dart' show dayKey;
 import 'admin_repository.dart';
 
 /// Adresse du site public, pour ouvrir une annonce depuis le back-office.
 const publicSiteUrl = String.fromEnvironment('PUBLIC_SITE_URL', defaultValue: 'https://zaka-dev-01.web.app');
+
+/// Visite sur place d'un bien en attente d'approbation
+/// (document `properties/{id}/inspections/{inspectionId}`, réservé à l'équipe ZAKA).
+class Inspection {
+  const Inspection({
+    required this.id,
+    required this.status,
+    this.requestedByName = '',
+    this.requestedAt,
+    this.instructions,
+    this.visitedByName,
+    this.visitedOn,
+    this.favorable,
+    this.report,
+  });
+
+  factory Inspection.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final d = doc.data() ?? const <String, dynamic>{};
+    return Inspection(
+      id: doc.id,
+      status: InspectionStatus.values.asNameMap()[d['status']] ?? InspectionStatus.requested,
+      requestedByName: d['requestedByName'] as String? ?? '',
+      requestedAt: (d['requestedAt'] as Timestamp?)?.toDate(),
+      instructions: d['instructions'] as String?,
+      visitedByName: d['visitedByName'] as String?,
+      visitedOn: DateTime.tryParse(d['visitedOn'] as String? ?? ''),
+      favorable: d['favorable'] as bool?,
+      report: d['report'] as String?,
+    );
+  }
+
+  final String id;
+  final InspectionStatus status;
+  final String requestedByName;
+  final DateTime? requestedAt;
+
+  /// Consigne laissée au collaborateur qui se rend sur place.
+  final String? instructions;
+  final String? visitedByName;
+  final DateTime? visitedOn;
+
+  /// Avis du collaborateur après la visite.
+  final bool? favorable;
+  final String? report;
+}
 
 /// Modération des annonces et dossiers de litige (back-office).
 class ModerationRepository {
@@ -23,7 +69,7 @@ class ModerationRepository {
   final FirebaseFunctions _functions;
   final FirebaseStorage _storage;
 
-  /// Annonces de particuliers en attente de validation, dans l'ordre d'arrivée.
+  /// Biens à louer ou à vendre en attente d'approbation, dans l'ordre d'arrivée.
   Stream<List<Property>> watchPendingListings() => _db
       .collection('properties')
       .where('status', isEqualTo: 'pending_review')
@@ -39,6 +85,39 @@ class ModerationRepository {
         'decision': publish ? 'publish' : 'reject',
         if (note != null && note.trim().isNotEmpty) 'note': note.trim(),
       });
+
+  /// Visites sur place d'un bien, de la plus récente à la plus ancienne.
+  Stream<List<Inspection>> watchInspections(String propertyId) => _db
+      .collection('properties')
+      .doc(propertyId)
+      .collection('inspections')
+      .orderBy('requestedAt', descending: true)
+      .limit(10)
+      .snapshots()
+      .map((s) => s.docs.map(Inspection.fromDoc).toList());
+
+  Future<void> _inspect(String propertyId, String action, [Map<String, dynamic> fields = const {}]) =>
+      _functions.httpsCallable('inspectListing').call<void>({'id': propertyId, 'action': action, ...fields});
+
+  /// Demande une visite sur place avant l'approbation ; [instructions] guide le collaborateur.
+  Future<void> requestInspection(String propertyId, {String? instructions}) => _inspect(propertyId, 'request', {
+    if (instructions != null && instructions.trim().isNotEmpty) 'instructions': instructions.trim(),
+  });
+
+  /// Renonce à la visite demandée (administrateurs).
+  Future<void> cancelInspection(String propertyId) => _inspect(propertyId, 'cancel');
+
+  /// Compte rendu du collaborateur qui s'est rendu sur place.
+  Future<void> reportInspection(
+    String propertyId, {
+    required DateTime visitedOn,
+    required bool favorable,
+    required String report,
+  }) => _inspect(propertyId, 'report', {
+    'visitedOn': dayKey(visitedOn),
+    'favorable': favorable,
+    'report': report.trim(),
+  });
 
   Future<void> moderateListing(ListingKind kind, String id, {required bool suspend, String? note}) =>
       _functions.httpsCallable('moderateListing').call<void>({
@@ -83,15 +162,24 @@ class ModerationRepository {
   Future<int> _count(Query<Map<String, dynamic>> q) async => (await q.count().get()).count ?? 0;
 
   /// Compteurs d'activité du tableau de bord.
-  Future<({int pendingListings, int openBookings, int newLeads, int published})> activity() async {
+  Future<({int pendingListings, int inspectionsToDo, int openBookings, int newLeads, int published})>
+  activity() async {
+    final pending = _db.collection('properties').where('status', isEqualTo: 'pending_review');
     final r = await Future.wait([
-      _count(_db.collection('properties').where('status', isEqualTo: 'pending_review')),
+      _count(pending),
+      _count(pending.where('inspection.status', isEqualTo: 'requested')),
       _count(_db.collection('bookingRequests').where('status', whereIn: ['pending', 'info_requested'])),
       _count(_db.collection('leads').where('status', isEqualTo: 'new')),
       _count(_db.collection('hotels').where('status', isEqualTo: 'published')),
       _count(_db.collection('properties').where('status', isEqualTo: 'published')),
     ]);
-    return (pendingListings: r[0], openBookings: r[1], newLeads: r[2], published: r[3] + r[4]);
+    return (
+      pendingListings: r[0],
+      inspectionsToDo: r[1],
+      openBookings: r[2],
+      newLeads: r[3],
+      published: r[4] + r[5],
+    );
   }
 }
 
@@ -105,6 +193,10 @@ final moderationRepositoryProvider = Provider<ModerationRepository>(
 
 final pendingListingsProvider = StreamProvider.autoDispose<List<Property>>(
   (ref) => ref.watch(moderationRepositoryProvider).watchPendingListings(),
+);
+
+final inspectionsProvider = StreamProvider.autoDispose.family<List<Inspection>, String>(
+  (ref, propertyId) => ref.watch(moderationRepositoryProvider).watchInspections(propertyId),
 );
 
 final disputeExportsProvider = StreamProvider.autoDispose<List<AdminRecord>>(

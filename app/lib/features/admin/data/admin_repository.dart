@@ -154,16 +154,11 @@ class AdminRepository {
     return snap.exists ? fromDoc(snap, UserProfile.fromJson) : null;
   }
 
-  /// Recherche exacte par e-mail ou par téléphone (format international).
+  /// Recherche exacte par e-mail (l'identifiant des comptes).
   Future<List<UserProfile>> searchUsers(String text) async {
-    final value = text.trim();
+    final value = text.trim().toLowerCase();
     if (value.isEmpty) return const [];
-    final field = value.contains('@') ? 'email' : 'phone';
-    final q = await _db
-        .collection('users')
-        .where(field, isEqualTo: field == 'email' ? value.toLowerCase() : value)
-        .limit(20)
-        .get();
+    final q = await _db.collection('users').where('email', isEqualTo: value).limit(20).get();
     return q.docs.map((d) => fromDoc(d, UserProfile.fromJson)).toList();
   }
 

@@ -19,6 +19,10 @@ enum ListingKind {
   /// Segment d'URL : /pro/{orgId}/annonces/{slug}/{id}.
   final String slug;
 
+  /// Un bien à louer ou à vendre n'est mis en ligne qu'après l'approbation de ZAKA ;
+  /// un hôtel ou un programme est publié directement.
+  bool get needsApproval => this == property;
+
   static ListingKind fromSlug(String slug) => values.firstWhere((k) => k.slug == slug);
 }
 
@@ -74,6 +78,21 @@ abstract class Moderation with _$Moderation {
   }) = _Moderation;
 
   factory Moderation.fromJson(Map<String, dynamic> json) => _$ModerationFromJson(json);
+}
+
+/// Visite sur place d'un bien en attente d'approbation.
+enum InspectionStatus { requested, done, cancelled }
+
+/// Visite en cours, telle que la porte l'annonce : son compte rendu reste
+/// réservé à l'équipe ZAKA (`properties/{id}/inspections`).
+@freezed
+abstract class InspectionRef with _$InspectionRef {
+  const factory InspectionRef({
+    @Default('') String id,
+    @Default(InspectionStatus.requested) InspectionStatus status,
+  }) = _InspectionRef;
+
+  factory InspectionRef.fromJson(Map<String, dynamic> json) => _$InspectionRefFromJson(json);
 }
 
 @freezed
@@ -239,6 +258,8 @@ abstract class Property with _$Property {
     @Default(ListingStatus.draft) ListingStatus status,
     @JsonKey(includeToJson: false) @Default(ListingStats()) ListingStats stats,
     @JsonKey(includeToJson: false) Moderation? moderation,
+    @JsonKey(includeToJson: false) InspectionRef? inspection,
+    @JsonKey(includeToJson: false) @TimestampConverter() DateTime? submittedAt,
     @JsonKey(includeToJson: false) @TimestampConverter() DateTime? publishedAt,
     @JsonKey(includeToJson: false) @TimestampConverter() DateTime? createdAt,
     @JsonKey(includeToJson: false) @TimestampConverter() DateTime? updatedAt,
@@ -248,6 +269,10 @@ abstract class Property with _$Property {
 
   String? get cover => photos.isEmpty ? null : photos.first;
   bool get byIndividual => orgType == 'individual_owner';
+
+  /// En attente d'une visite sur place demandée par ZAKA.
+  bool get awaitsInspection =>
+      status == ListingStatus.pendingReview && inspection?.status == InspectionStatus.requested;
 }
 
 /// Document `projects/{projectId}` : programme immobilier d'un promoteur.

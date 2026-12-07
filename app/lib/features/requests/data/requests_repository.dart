@@ -39,6 +39,7 @@ class RequestsRepository {
     required int children,
     required int rooms,
     required String message,
+    String? phone,
   }) async {
     final result = await _functions.httpsCallable('createBookingRequest').call<Map<String, dynamic>>({
       'hotelId': hotelId,
@@ -49,6 +50,7 @@ class RequestsRepository {
       'children': children,
       'rooms': rooms,
       'message': message.trim(),
+      if (phone != null && phone.trim().isNotEmpty) 'phone': phone.trim(),
     });
     return (
       id: result.data['requestId'] as String,

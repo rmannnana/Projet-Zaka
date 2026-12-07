@@ -1,20 +1,16 @@
 import { describe, expect, it } from "vitest";
 
-import { CreateOrganizationInput, initialState } from "../../src/organizations/schema";
-import { countryFromPhone } from "../../src/shared/phone";
+import { CreateOrganizationInput, initialVerificationStatus } from "../../src/organizations/schema";
 
-describe("initialState", () => {
-  it("un particulier est vérifié d'office mais ses annonces sont validées par ZAKA", () => {
-    expect(initialState("individual_owner")).toEqual({
-      verificationStatus: "verified",
-      publishingMode: "review",
-    });
+describe("initialVerificationStatus", () => {
+  it("un particulier est vérifié d'office, sans document", () => {
+    expect(initialVerificationStatus("individual_owner")).toBe("verified");
   });
 
   it.each(["hotel", "agency", "developer"] as const)(
-    "un pro (%s) commence en brouillon et publiera directement",
+    "un pro (%s) commence en brouillon, en attente de ses pièces",
     (type) => {
-      expect(initialState(type)).toEqual({ verificationStatus: "draft", publishingMode: "direct" });
+      expect(initialVerificationStatus(type)).toBe("draft");
     },
   );
 });
@@ -43,17 +39,5 @@ describe("CreateOrganizationInput", () => {
 
   it("refuse un type inconnu", () => {
     expect(CreateOrganizationInput.safeParse({ ...valid, type: "bank" }).success).toBe(false);
-  });
-});
-
-describe("countryFromPhone", () => {
-  it.each([
-    ["+22670123456", "BF"],
-    ["+2250701020304", "CI"],
-    ["+221771234567", "SN"],
-    ["+33612345678", null],
-    [null, null],
-  ])("%s -> %s", (phone, country) => {
-    expect(countryFromPhone(phone)).toBe(country);
   });
 });

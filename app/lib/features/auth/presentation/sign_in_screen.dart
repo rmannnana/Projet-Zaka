@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,13 +7,8 @@ import '../../../app/theme.dart';
 import '../../../core/widgets/listing_widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/auth_repository.dart';
-import 'phone_form.dart';
 
-enum _Method { phone, email }
-
-/// Connexion et inscription : téléphone (SMS), e-mail ou Google.
-/// Le téléphone est proposé en premier : c'est l'identifiant le plus répandu
-/// dans la zone UEMOA.
+/// Connexion et inscription : e-mail avec mot de passe, ou compte Google.
 class SignInScreen extends ConsumerStatefulWidget {
   const SignInScreen({super.key, this.redirectTo, this.signUp = false});
 
@@ -27,7 +23,6 @@ class SignInScreen extends ConsumerStatefulWidget {
 }
 
 class _SignInScreenState extends ConsumerState<SignInScreen> {
-  _Method _method = _Method.phone;
   bool _googleBusy = false;
   String? _googleError;
 
@@ -85,28 +80,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 style: theme.textTheme.bodyMedium?.copyWith(color: ZakaPalette.of(context).muted),
               ),
               const SizedBox(height: 24),
-              SegmentedButton<_Method>(
-                segments: [
-                  ButtonSegment(
-                    value: _Method.phone,
-                    icon: const Icon(Icons.phone_android),
-                    label: Text(l10n.methodPhone),
-                  ),
-                  ButtonSegment(
-                    value: _Method.email,
-                    icon: const Icon(Icons.mail_outline),
-                    label: Text(l10n.methodEmail),
-                  ),
-                ],
-                selected: {_method},
-                onSelectionChanged: (s) => setState(() => _method = s.first),
-              ),
-              const SizedBox(height: 24),
-              switch (_method) {
-                _Method.phone => PhoneVerificationForm(onVerified: _done),
-                _Method.email => _EmailForm(onDone: _done, signUp: widget.signUp),
-              },
-              const SizedBox(height: 24),
+              _EmailForm(onDone: _done, signUp: widget.signUp),
+              const SizedBox(height: 16),
               Row(
                 children: [
                   const Expanded(child: Divider()),
@@ -148,6 +123,7 @@ class _EmailForm extends ConsumerStatefulWidget {
 
 class _EmailFormState extends ConsumerState<_EmailForm> {
   final _formKey = GlobalKey<FormState>();
+  final _emailKey = GlobalKey<FormFieldState<String>>();
   final _name = TextEditingController();
   final _email = TextEditingController();
   final _password = TextEditingController();
@@ -188,6 +164,32 @@ class _EmailFormState extends ConsumerState<_EmailForm> {
     }
   }
 
+  /// Envoie le lien pour choisir un nouveau mot de passe à l'adresse saisie.
+  Future<void> _resetPassword() async {
+    if (!_emailKey.currentState!.validate()) return;
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await ref.read(authRepositoryProvider).sendPasswordReset(_email.text);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.passwordResetSent)));
+    } on FirebaseAuthException catch (e) {
+      // Même message qu'en cas de succès : on ne révèle pas si un compte existe.
+      if (e.code == 'user-not-found') {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.passwordResetSent)));
+      } else if (mounted) {
+        setState(() => _error = authErrorMessage(e));
+      }
+    } catch (e) {
+      if (mounted) setState(() => _error = authErrorMessage(e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -207,6 +209,7 @@ class _EmailFormState extends ConsumerState<_EmailForm> {
             const SizedBox(height: 12),
           ],
           TextFormField(
+            key: _emailKey,
             controller: _email,
             decoration: InputDecoration(labelText: l10n.email),
             keyboardType: TextInputType.emailAddress,
@@ -222,6 +225,14 @@ class _EmailFormState extends ConsumerState<_EmailForm> {
             validator: (v) => (v == null || v.length < 8) ? l10n.passwordTooShort : null,
             onFieldSubmitted: (_) => _submit(),
           ),
+          if (!_signUp)
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: _busy ? null : _resetPassword,
+                child: Text(l10n.forgotPassword),
+              ),
+            ),
           if (_error != null) ...[
             const SizedBox(height: 12),
             Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),

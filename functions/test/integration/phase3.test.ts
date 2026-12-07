@@ -34,6 +34,7 @@ let hotelier: Client;
 let traveller: Client;
 let owner: Client;
 let modo: Client;
+let boss: Client;
 let hotelOrg: string;
 let hotelId: string;
 let bookingId: string;
@@ -51,6 +52,7 @@ beforeAll(async () => {
   traveller = await client("voyageur3");
   owner = await client("particulier3");
   modo = await client("modo3", { claims: { role: "moderator" } });
+  boss = await client("boss3", { claims: { role: "admin" } });
 
   // Plan Gratuit limité à 1 annonce, commission hôtelière de 10 %.
   await adminDb.doc("subscriptionPlans/free").set({
@@ -75,7 +77,6 @@ beforeAll(async () => {
     type: "hotel",
     name: "Hôtel Laafi",
     verification: { status: "verified" },
-    publishingMode: "direct",
   });
 }, 120_000);
 
@@ -230,15 +231,16 @@ describe("demande de réservation", () => {
   });
 });
 
-describe("immobilier : annonce de particulier et demande de visite", () => {
+describe("immobilier : approbation d'un bien, visite sur place et demande de visite", () => {
   let ownerOrg: string;
+  const review = (c: Client, decision: string, note?: string) =>
+    c.call("reviewListing", { kind: "property", id: propertyId, decision, ...(note ? { note } : {}) });
 
-  it("l'annonce d'un particulier passe par la validation ZAKA, motif obligatoire en cas de refus", async () => {
+  it("un bien attend l'approbation d'un administrateur, motif obligatoire en cas de refus", async () => {
     ownerOrg = await verifiedOrg(owner, {
       type: "individual_owner",
       name: "Awa K.",
       verification: { status: "verified" },
-      publishingMode: "review",
     });
     const ref = await addDoc(collection(owner.db, "properties"), {
       orgId: ownerOrg,
@@ -255,20 +257,72 @@ describe("immobilier : annonce de particulier et demande de visite", () => {
     expect(await owner.call("publishListing", { kind: "property", id: propertyId })).toEqual({
       status: "pending_review",
     });
-    expect(
-      await errorCode(modo.call("reviewListing", { kind: "property", id: propertyId, decision: "reject" })),
-    ).toBe("functions/invalid-argument");
-    await modo.call("reviewListing", {
-      kind: "property",
-      id: propertyId,
-      decision: "reject",
-      note: "Ajoutez des photos de l'intérieur.",
-    });
+    // Un modérateur prépare la décision mais ne la prend pas.
+    expect(await errorCode(review(modo, "publish"))).toBe("functions/permission-denied");
+    expect(await errorCode(review(boss, "reject"))).toBe("functions/invalid-argument");
+    await review(boss, "reject", "Ajoutez des photos de l'intérieur.");
     expect(await notificationTitles(owner.uid)).toContain("Annonce refusée");
+    expect((await adminDb.doc(`properties/${propertyId}`).get()).get("status")).toBe("rejected");
+  });
+
+  it("visite sur place demandée : pas d'approbation avant le compte rendu du collaborateur", async () => {
+    await owner.call("publishListing", { kind: "property", id: propertyId });
+    expect(
+      await modo.call("inspectListing", { id: propertyId, action: "request", instructions: "Vérifier l'adresse." }),
+    ).toEqual({ inspection: "requested" });
+    expect(await notificationTitles(owner.uid)).toContain("Visite de vérification");
+    expect(await errorCode(review(boss, "publish"))).toBe("functions/failed-precondition");
+    expect(await errorCode(modo.call("inspectListing", { id: propertyId, action: "cancel" }))).toBe(
+      "functions/failed-precondition",
+    );
+    expect(
+      await errorCode(
+        modo.call("inspectListing", {
+          id: propertyId,
+          action: "report",
+          visitedOn: dayString(3),
+          favorable: true,
+          report: "Villa conforme aux photos.",
+        }),
+      ),
+    ).toBe("functions/invalid-argument");
+
+    await modo.call("inspectListing", {
+      id: propertyId,
+      action: "report",
+      visitedOn: dayString(0),
+      favorable: true,
+      report: "Villa conforme aux photos, propriétaire présent sur place.",
+    });
+    const visits = await adminDb.collection(`properties/${propertyId}/inspections`).get();
+    expect(visits.docs.map((d) => [d.get("status"), d.get("favorable"), d.get("visitedBy")])).toEqual([
+      ["done", true, modo.uid],
+    ]);
+
+    await review(boss, "publish");
+    const published = await adminDb.doc(`properties/${propertyId}`).get();
+    expect(published.get("status")).toBe("published");
+    expect(published.get("inspection")).toBeUndefined();
+    expect(await notificationTitles(owner.uid)).toContain("Annonce publiée");
+  });
+
+  it("modifier le bien en ligne le renvoie en attente, à la fin de la file de validation", async () => {
+    const ref = adminDb.doc(`properties/${propertyId}`);
+    const submitted = (await ref.get()).get("submittedAt").toMillis();
+    await updateDoc(doc(owner.db, `properties/${propertyId}`), {
+      title: "Villa 4 pièces rénovée à Ouaga 2000",
+      status: "pending_review",
+    });
+    await eventually(() => ref.get(), (s) => s.get("submittedAt").toMillis() > submitted);
+    // Refus avant une visite demandée : la visite est annulée avec lui.
+    await boss.call("inspectListing", { id: propertyId, action: "request" });
+    await review(boss, "reject", "Photos à refaire.");
+    const visits = await ref.collection("inspections").get();
+    expect(visits.docs.map((d) => d.get("status")).sort()).toEqual(["cancelled", "done"]);
 
     await owner.call("publishListing", { kind: "property", id: propertyId });
-    await modo.call("reviewListing", { kind: "property", id: propertyId, decision: "publish" });
-    expect((await adminDb.doc(`properties/${propertyId}`).get()).get("status")).toBe("published");
+    await review(boss, "publish");
+    expect((await ref.get()).get("status")).toBe("published");
   });
 
   it("un visiteur demande une visite ; le propriétaire la programme et le visiteur est prévenu", async () => {

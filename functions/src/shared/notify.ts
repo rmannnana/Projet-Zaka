@@ -1,6 +1,7 @@
 import { FieldValue, type Transaction, type WriteBatch } from "firebase-admin/firestore";
 
 import { db } from "./config";
+import type { StaffRole } from "./constants";
 
 export interface Notification {
   title: string;
@@ -34,8 +35,9 @@ export async function memberUids(orgId: string, role?: "owner" | "editor"): Prom
   return snap.docs.map((d) => d.id);
 }
 
-/** Membres de l'équipe ZAKA (admins et modérateurs). */
-export async function staffUids(): Promise<string[]> {
-  const snap = await db.collection("users").where("staffRole", "in", ["admin", "moderator"]).select().get();
+/** Membres de l'équipe ZAKA : admins et modérateurs, ou seulement ceux du [role] donné. */
+export async function staffUids(role?: StaffRole): Promise<string[]> {
+  const roles: StaffRole[] = role ? [role] : ["admin", "moderator"];
+  const snap = await db.collection("users").where("staffRole", "in", roles).select().get();
   return snap.docs.map((d) => d.id);
 }

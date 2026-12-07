@@ -13,38 +13,6 @@ import '../../requests/data/requests_repository.dart';
 import '../data/account_requests_repository.dart';
 import '../data/user_repository.dart';
 
-class _VerifiedPill extends StatelessWidget {
-  const _VerifiedPill({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = ZakaPalette.of(context);
-    return DecoratedBox(
-      decoration: BoxDecoration(color: palette.mint, borderRadius: BorderRadius.circular(20)),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.verified, size: 14, color: palette.onMint),
-            const SizedBox(width: 4),
-            Flexible(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: palette.onMint, fontSize: 12, fontWeight: FontWeight.w700),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class _Stat extends StatelessWidget {
   const _Stat({required this.value, required this.label, required this.onTap});
 
@@ -199,17 +167,6 @@ class AccountScreen extends ConsumerWidget {
                               Text(name.isEmpty ? l10n.accountNoName : name, style: theme.textTheme.titleMedium),
                               if (user.email != null)
                                 Text(user.email!, style: theme.textTheme.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                              const SizedBox(height: 6),
-                              if (user.phoneNumber != null)
-                                _VerifiedPill(label: '${l10n.accountPhoneVerified} · ${user.phoneNumber}')
-                              else
-                                InkWell(
-                                  onTap: () => context.push('/compte/telephone'),
-                                  child: Text(
-                                    l10n.accountAddPhone,
-                                    style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w700),
-                                  ),
-                                ),
                             ],
                           ),
                         ),

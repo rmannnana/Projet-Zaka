@@ -4,7 +4,7 @@ import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { writeAudit } from "../shared/audit";
 import { db } from "../shared/config";
 import { parseInput, requireAuth } from "../shared/guards";
-import { CreateOrganizationInput, initialState } from "./schema";
+import { CreateOrganizationInput, initialVerificationStatus } from "./schema";
 
 /** Crée une organisation dont l'appelant devient propriétaire (owner). */
 export const createOrganization = onCall(async (request) => {
@@ -12,13 +12,6 @@ export const createOrganization = onCall(async (request) => {
   const input = parseInput(CreateOrganizationInput, request.data);
 
   if (input.type === "individual_owner") {
-    // Seule garantie demandée à un particulier : un numéro vérifié par SMS.
-    if (!request.auth?.token.phone_number) {
-      throw new HttpsError(
-        "failed-precondition",
-        "Un numéro de téléphone vérifié est nécessaire pour publier en tant que particulier.",
-      );
-    }
     const existing = await db
       .collection("organizations")
       .where("createdBy", "==", uid)
@@ -30,7 +23,7 @@ export const createOrganization = onCall(async (request) => {
     }
   }
 
-  const { verificationStatus, publishingMode } = initialState(input.type);
+  const verificationStatus = initialVerificationStatus(input.type);
   const orgRef = db.collection("organizations").doc();
   const org = {
     type: input.type,
@@ -39,7 +32,6 @@ export const createOrganization = onCall(async (request) => {
     contact: input.contact,
     ...(input.legal ? { legal: input.legal } : {}),
     verification: { status: verificationStatus, documents: {} },
-    publishingMode,
     createdBy: uid,
     createdAt: FieldValue.serverTimestamp(),
     updatedAt: FieldValue.serverTimestamp(),
@@ -62,7 +54,7 @@ export const createOrganization = onCall(async (request) => {
     actorUid: uid,
     action: "organization.create",
     targetRef: orgRef.path,
-    after: { type: input.type, name: input.name, verificationStatus, publishingMode },
+    after: { type: input.type, name: input.name, verificationStatus },
   });
   await batch.commit();
 

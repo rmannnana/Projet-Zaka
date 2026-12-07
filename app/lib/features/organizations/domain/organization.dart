@@ -20,7 +20,6 @@ abstract class Organization with _$Organization {
     required OrgContact contact,
     OrgLegal? legal,
     @Default(Verification()) Verification verification,
-    @Default(PublishingMode.direct) PublishingMode publishingMode,
     String? subscriptionId,
     String? createdBy,
     @TimestampConverter() DateTime? deletedAt,
@@ -31,9 +30,6 @@ abstract class Organization with _$Organization {
   factory Organization.fromJson(Map<String, dynamic> json) => _$OrganizationFromJson(json);
 
   bool get isVerified => verification.status == VerificationStatus.verified;
-
-  /// Les annonces d'un particulier passent par la validation ZAKA.
-  bool get requiresListingReview => publishingMode == PublishingMode.review;
 
   bool get canPublishHotels => type == OrgType.hotel;
   bool get canPublishProjects => type == OrgType.developer;
@@ -60,8 +56,7 @@ enum OrgType {
 @JsonEnum(fieldRename: FieldRename.snake)
 enum VerificationStatus { draft, pending, verified, rejected, suspended }
 
-@JsonEnum(fieldRename: FieldRename.snake)
-enum PublishingMode { direct, review }
+
 
 @freezed
 abstract class OrgContact with _$OrgContact {

@@ -2,10 +2,9 @@ import { FieldValue } from "firebase-admin/firestore";
 import * as functionsV1 from "firebase-functions/v1";
 
 import { DEFAULT_COUNTRY, REGION, db } from "../shared/config";
-import { countryFromPhone } from "../shared/phone";
 
 /**
- * Crée le document `users/{uid}` à chaque inscription (e-mail, téléphone ou Google).
+ * Crée le document `users/{uid}` à chaque inscription (e-mail ou Google).
  * Les règles Firestore interdisent au client de le créer lui-même.
  *
  * Le déclencheur peut s'exécuter après une première action de l'utilisateur
@@ -24,9 +23,8 @@ export const onUserCreated = functionsV1
         {
           displayName: user.displayName ?? "",
           email: user.email ?? null,
-          phone: user.phoneNumber ?? null,
           photoUrl: user.photoURL ?? null,
-          country: countryFromPhone(user.phoneNumber) ?? DEFAULT_COUNTRY,
+          country: DEFAULT_COUNTRY,
           locale: "fr",
           ...(existing.get("orgIds") ? {} : { orgIds: [] }),
           ...(existing.get("fcmTokens") ? {} : { fcmTokens: [] }),

@@ -17,6 +17,7 @@ class PhotosEditor extends ConsumerStatefulWidget {
     required this.listingId,
     required this.photos,
     required this.onChanged,
+    this.confirm,
   });
 
   final String orgId;
@@ -26,6 +27,10 @@ class PhotosEditor extends ConsumerStatefulWidget {
   /// Nouvelle liste (la première photo sert de couverture).
   final Future<void> Function(List<String> photos) onChanged;
 
+  /// Appelé avant toute modification ; renvoie false pour y renoncer
+  /// (ex. bien en ligne, qui repasserait en attente d'approbation).
+  final Future<bool> Function()? confirm;
+
   @override
   ConsumerState<PhotosEditor> createState() => _PhotosEditorState();
 }
@@ -33,9 +38,12 @@ class PhotosEditor extends ConsumerStatefulWidget {
 class _PhotosEditorState extends ConsumerState<PhotosEditor> {
   bool _uploading = false;
 
+  Future<bool> _confirmed() async => widget.confirm == null || await widget.confirm!();
+
   Future<void> _add() async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
+    if (!await _confirmed()) return;
     setState(() => _uploading = true);
     try {
       final urls = await ref
@@ -52,11 +60,15 @@ class _PhotosEditorState extends ConsumerState<PhotosEditor> {
   }
 
   Future<void> _remove(String url) async {
+    if (!await _confirmed()) return;
     await widget.onChanged([...widget.photos]..remove(url));
     await ref.read(listingsRepositoryProvider).deletePhoto(url);
   }
 
-  Future<void> _makeCover(String url) => widget.onChanged([url, ...widget.photos.where((p) => p != url)]);
+  Future<void> _makeCover(String url) async {
+    if (!await _confirmed()) return;
+    await widget.onChanged([url, ...widget.photos.where((p) => p != url)]);
+  }
 
   @override
   Widget build(BuildContext context) {

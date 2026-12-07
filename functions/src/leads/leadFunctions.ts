@@ -67,7 +67,7 @@ export const createLead = onCall(async (request) => {
   const token = request.auth!.token;
   const clientSnapshot = {
     name: p.displayName || token.name || "Client ZAKA",
-    phone: input.phone || p.phone || token.phone_number || null,
+    phone: input.phone || p.phone || null,
     email: p.email ?? token.email ?? null,
   };
   const title = target.get("title") ?? "Annonce";

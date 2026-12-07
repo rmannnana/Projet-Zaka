@@ -109,58 +109,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cancel => 'Annuler';
 
   @override
-  String get methodPhone => 'Téléphone';
-
-  @override
-  String get methodEmail => 'E-mail';
-
-  @override
   String get continueWithGoogle => 'Continuer avec Google';
 
   @override
-  String get phoneNumber => 'Numéro de téléphone';
+  String get forgotPassword => 'Mot de passe oublié ?';
 
   @override
-  String get phoneSendCode => 'Recevoir le code par SMS';
-
-  @override
-  String get phoneSmsNotice =>
-      'Un SMS contenant un code à 6 chiffres vous sera envoyé. Numéros de la zone UEMOA uniquement.';
-
-  @override
-  String phoneInvalidForCountry(String country) {
-    return 'Ce numéro ne correspond pas au pays choisi ($country).';
-  }
-
-  @override
-  String phoneCodeSentTo(String phone) {
-    return 'Code envoyé au $phone.';
-  }
-
-  @override
-  String get phoneCode => 'Code à 6 chiffres';
-
-  @override
-  String get phoneVerify => 'Valider';
-
-  @override
-  String get phoneChangeNumber => 'Changer de numéro';
-
-  @override
-  String get phoneVerified => 'Numéro vérifié';
-
-  @override
-  String get verifyPhoneTitle => 'Vérifier mon numéro';
-
-  @override
-  String get verifyPhoneIntro =>
-      'Un numéro vérifié est nécessaire pour publier une annonce en tant que particulier. Il permet aussi aux pros et aux clients de vous joindre.';
-
-  @override
-  String get accountAddPhone => 'Ajouter un numéro de téléphone';
-
-  @override
-  String get accountPhoneVerified => 'Numéro vérifié';
+  String get passwordResetSent =>
+      'Si un compte existe avec cette adresse, vous allez recevoir un e-mail pour choisir un nouveau mot de passe.';
 
   @override
   String get accountEditName => 'Modifier mon nom';
@@ -197,7 +153,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get proIndividualIntro =>
-      'En tant que particulier, vous publiez vos biens sans document officiel. Chaque annonce est vérifiée par ZAKA avant sa mise en ligne.';
+      'En tant que particulier, vous publiez vos biens sans document officiel. Chaque annonce est approuvée par ZAKA avant sa mise en ligne.';
 
   @override
   String get proBusinessIntro =>
@@ -232,7 +188,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get orgTypeIndividualHelp =>
-      'Louez ou vendez votre propre bien. Numéro de téléphone vérifié requis.';
+      'Louez ou vendez votre propre bien, sans document officiel.';
 
   @override
   String get orgName => 'Nom de l\'entreprise';
@@ -307,8 +263,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre compte est vérifié : vos annonces sont publiées directement.';
 
   @override
-  String get statusVerifiedIndividualHelp =>
-      'Vous pouvez publier. Chaque annonce est vérifiée par ZAKA avant sa mise en ligne.';
+  String get statusVerifiedReviewHelp =>
+      'Votre compte est vérifié. Chaque bien à louer ou à vendre est approuvé par ZAKA avant sa mise en ligne.';
 
   @override
   String statusRejectedHelp(String note) {
@@ -1212,6 +1168,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'annonceur pourra vous rappeler à ce numéro.';
 
   @override
+  String get bookingPhoneHelp =>
+      'Facultatif : l\'hôtel pourra vous joindre à ce numéro.';
+
+  @override
   String get leadMessageRequired => 'Écrivez un message à l\'annonceur.';
 
   @override
@@ -1415,7 +1375,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get listingsReviewedByZaka =>
-      'Vos annonces sont vérifiées par ZAKA avant d\'être publiées, généralement sous 24 h.';
+      'Chaque bien à louer ou à vendre est approuvé par ZAKA avant sa mise en ligne. Une visite sur place peut être nécessaire.';
+
+  @override
+  String get inspectionPlanned => 'Visite sur place prévue';
+
+  @override
+  String get inspectionPlannedHint =>
+      'Un collaborateur ZAKA vous contactera pour vérifier ce bien sur place.';
 
   @override
   String listingsOnline(int online, int max) {
@@ -1486,13 +1453,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get publish => 'Publier';
 
   @override
-  String get sendForReview => 'Envoyer à la validation';
+  String get sendForReview => 'Envoyer pour approbation';
 
   @override
   String get publishedNow => 'Annonce en ligne.';
 
   @override
-  String get sentForReview => 'Annonce envoyée à ZAKA pour validation.';
+  String get sentForReview =>
+      'Annonce envoyée à ZAKA : elle sera en ligne après approbation.';
 
   @override
   String get takeOffline => 'Retirer de la ligne';
@@ -1531,7 +1499,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get listingDraft => 'Brouillon';
 
   @override
-  String get listingPendingReview => 'En validation';
+  String get listingPendingReview => 'En attente d\'approbation';
 
   @override
   String get listingPublished => 'En ligne';
@@ -1561,14 +1529,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get listingSuspended => 'Suspendue';
 
   @override
-  String get waitingForReview => 'En cours de validation par ZAKA';
+  String get waitingForReview => 'En attente d\'approbation par ZAKA';
 
   @override
-  String get reviewAgainTitle => 'Nouvelle validation';
+  String get reviewAgainTitle => 'Nouvelle approbation';
 
   @override
   String get reviewAgainBody =>
-      'Votre annonce est en ligne : après modification, elle sera de nouveau vérifiée par ZAKA avant d\'être republiée.';
+      'Votre annonce est en ligne : après modification, elle sera retirée du site jusqu\'à sa nouvelle approbation par ZAKA.';
 
   @override
   String get tabInfo => 'Infos';
@@ -2039,7 +2007,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accountRequiredHint =>
-      'C\'est gratuit et rapide : votre numéro de téléphone suffit.';
+      'C\'est gratuit et rapide : une adresse e-mail ou votre compte Google suffit.';
 
   @override
   String get accountReasonBook =>
@@ -2077,7 +2045,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get signUpTagline =>
-      'Gratuit, avec votre numéro de téléphone, votre e-mail ou votre compte Google.';
+      'Gratuit, avec votre adresse e-mail ou votre compte Google.';
 
   @override
   String get accountGuestTitle => 'Vous visitez ZAKA';

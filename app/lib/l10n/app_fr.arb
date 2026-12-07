@@ -39,36 +39,9 @@
   "or": "ou",
   "save": "Enregistrer",
   "cancel": "Annuler",
-  "methodPhone": "Téléphone",
-  "methodEmail": "E-mail",
   "continueWithGoogle": "Continuer avec Google",
-  "phoneNumber": "Numéro de téléphone",
-  "phoneSendCode": "Recevoir le code par SMS",
-  "phoneSmsNotice": "Un SMS contenant un code à 6 chiffres vous sera envoyé. Numéros de la zone UEMOA uniquement.",
-  "phoneInvalidForCountry": "Ce numéro ne correspond pas au pays choisi ({country}).",
-  "@phoneInvalidForCountry": {
-    "placeholders": {
-      "country": {
-        "type": "String"
-      }
-    }
-  },
-  "phoneCodeSentTo": "Code envoyé au {phone}.",
-  "@phoneCodeSentTo": {
-    "placeholders": {
-      "phone": {
-        "type": "String"
-      }
-    }
-  },
-  "phoneCode": "Code à 6 chiffres",
-  "phoneVerify": "Valider",
-  "phoneChangeNumber": "Changer de numéro",
-  "phoneVerified": "Numéro vérifié",
-  "verifyPhoneTitle": "Vérifier mon numéro",
-  "verifyPhoneIntro": "Un numéro vérifié est nécessaire pour publier une annonce en tant que particulier. Il permet aussi aux pros et aux clients de vous joindre.",
-  "accountAddPhone": "Ajouter un numéro de téléphone",
-  "accountPhoneVerified": "Numéro vérifié",
+  "forgotPassword": "Mot de passe oublié ?",
+  "passwordResetSent": "Si un compte existe avec cette adresse, vous allez recevoir un e-mail pour choisir un nouveau mot de passe.",
   "accountEditName": "Modifier mon nom",
   "accountNoName": "Ajoutez votre nom",
   "proSpaces": "Espaces pro",
@@ -84,7 +57,7 @@
   "proCreate": "Publier sur ZAKA",
   "proEmpty": "Vous n'avez pas encore d'espace pour publier. Créez-en un pour proposer vos biens ou votre hôtel.",
   "proChooseType": "Vous êtes :",
-  "proIndividualIntro": "En tant que particulier, vous publiez vos biens sans document officiel. Chaque annonce est vérifiée par ZAKA avant sa mise en ligne.",
+  "proIndividualIntro": "En tant que particulier, vous publiez vos biens sans document officiel. Chaque annonce est approuvée par ZAKA avant sa mise en ligne.",
   "proBusinessIntro": "Créez le profil public de votre entreprise. Vous enverrez ensuite votre dossier de vérification (IFU, RCCM, justificatif de résidence).",
   "proCreateSubmit": "Créer l'espace",
   "orgTypeHotel": "Hôtel",
@@ -94,7 +67,7 @@
   "orgTypeHotelHelp": "Publiez vos chambres et recevez des demandes de réservation.",
   "orgTypeAgencyHelp": "Publiez des biens à louer ou à vendre pour vos clients.",
   "orgTypeDeveloperHelp": "Présentez vos programmes immobiliers et leurs lots.",
-  "orgTypeIndividualHelp": "Louez ou vendez votre propre bien. Numéro de téléphone vérifié requis.",
+  "orgTypeIndividualHelp": "Louez ou vendez votre propre bien, sans document officiel.",
   "orgName": "Nom de l'entreprise",
   "orgPublicName": "Nom affiché sur vos annonces",
   "orgPublicNameHelp": "Par exemple votre prénom et l'initiale de votre nom.",
@@ -124,7 +97,7 @@
     }
   },
   "statusVerifiedHelp": "Votre compte est vérifié : vos annonces sont publiées directement.",
-  "statusVerifiedIndividualHelp": "Vous pouvez publier. Chaque annonce est vérifiée par ZAKA avant sa mise en ligne.",
+  "statusVerifiedReviewHelp": "Votre compte est vérifié. Chaque bien à louer ou à vendre est approuvé par ZAKA avant sa mise en ligne.",
   "statusRejectedHelp": "Votre dossier n'a pas été validé. Motif : {note}",
   "@statusRejectedHelp": {
     "placeholders": {
@@ -702,6 +675,7 @@
     }
   },
   "contactPhoneHelp": "L'annonceur pourra vous rappeler à ce numéro.",
+  "bookingPhoneHelp": "Facultatif : l'hôtel pourra vous joindre à ce numéro.",
   "leadMessageRequired": "Écrivez un message à l'annonceur.",
   "leadSent": "Demande envoyée. L'annonceur vous répondra dans votre espace Demandes.",
   "leadNew": "Nouvelle",
@@ -790,7 +764,9 @@
   "noListingYet": "Aucune annonce pour le moment",
   "noListingYetHint": "Créez votre première annonce : elle reste en brouillon jusqu'à sa publication.",
   "listingsNeedVerification": "Vous pourrez publier dès que votre compte sera vérifié.",
-  "listingsReviewedByZaka": "Vos annonces sont vérifiées par ZAKA avant d'être publiées, généralement sous 24 h.",
+  "listingsReviewedByZaka": "Chaque bien à louer ou à vendre est approuvé par ZAKA avant sa mise en ligne. Une visite sur place peut être nécessaire.",
+  "inspectionPlanned": "Visite sur place prévue",
+  "inspectionPlannedHint": "Un collaborateur ZAKA vous contactera pour vérifier ce bien sur place.",
   "listingsOnline": "{online} / {max} annonces en ligne",
   "@listingsOnline": {
     "placeholders": {
@@ -869,9 +845,9 @@
     }
   },
   "publish": "Publier",
-  "sendForReview": "Envoyer à la validation",
+  "sendForReview": "Envoyer pour approbation",
   "publishedNow": "Annonce en ligne.",
-  "sentForReview": "Annonce envoyée à ZAKA pour validation.",
+  "sentForReview": "Annonce envoyée à ZAKA : elle sera en ligne après approbation.",
   "takeOffline": "Retirer de la ligne",
   "takenOffline": "Annonce retirée.",
   "feature": "Mettre à la une",
@@ -884,7 +860,7 @@
   "markDelivered": "Programme livré",
   "seePublicListing": "Voir l'annonce",
   "listingDraft": "Brouillon",
-  "listingPendingReview": "En validation",
+  "listingPendingReview": "En attente d'approbation",
   "listingPublished": "En ligne",
   "listingRejected": "Refusée",
   "listingUnderOffer": "Sous offre",
@@ -894,9 +870,9 @@
   "listingInProgress": "Travaux en cours",
   "listingDelivered": "Livré",
   "listingSuspended": "Suspendue",
-  "waitingForReview": "En cours de validation par ZAKA",
-  "reviewAgainTitle": "Nouvelle validation",
-  "reviewAgainBody": "Votre annonce est en ligne : après modification, elle sera de nouveau vérifiée par ZAKA avant d'être republiée.",
+  "waitingForReview": "En attente d'approbation par ZAKA",
+  "reviewAgainTitle": "Nouvelle approbation",
+  "reviewAgainBody": "Votre annonce est en ligne : après modification, elle sera retirée du site jusqu'à sa nouvelle approbation par ZAKA.",
   "tabInfo": "Infos",
   "tabPhotos": "Photos",
   "tabOffers": "Offres",
@@ -1120,7 +1096,7 @@
   "clientLabel": "Client",
   "planInUse": "Plan en cours",
   "accountRequiredTitle": "Créez votre compte",
-  "accountRequiredHint": "C'est gratuit et rapide : votre numéro de téléphone suffit.",
+  "accountRequiredHint": "C'est gratuit et rapide : une adresse e-mail ou votre compte Google suffit.",
   "accountReasonBook": "Un compte est nécessaire pour envoyer une demande de réservation et suivre la réponse de l'hôtel.",
   "accountReasonContact": "Un compte est nécessaire pour contacter l'annonceur ou demander une visite.",
   "accountReasonFavorite": "Un compte est nécessaire pour enregistrer vos annonces préférées et les retrouver sur tous vos appareils.",
@@ -1130,7 +1106,7 @@
   "accountReasonPro": "Un compte est nécessaire pour publier vos annonces : hôtel, agence, promoteur ou particulier.",
   "haveAccountSignIn": "J'ai déjà un compte",
   "signUpWelcome": "Créez votre compte ZAKA",
-  "signUpTagline": "Gratuit, avec votre numéro de téléphone, votre e-mail ou votre compte Google.",
+  "signUpTagline": "Gratuit, avec votre adresse e-mail ou votre compte Google.",
   "accountGuestTitle": "Vous visitez ZAKA",
   "accountGuestBody": "Parcourez librement les hôtels et les biens. Créez un compte pour réserver, contacter les annonceurs et garder vos favoris."
 }

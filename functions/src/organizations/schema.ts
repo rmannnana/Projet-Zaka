@@ -27,14 +27,13 @@ export const CreateOrganizationInput = z.object({
 export type CreateOrganizationInput = z.infer<typeof CreateOrganizationInput>;
 
 /**
- * Statut initial selon le type de publieur (décisions du 20/11/2026) :
+ * Statut initial du compte selon le type de publieur :
  * - pro (hôtel, agence, promoteur) : brouillon, en attente des pièces IFU,
- *   RCCM et justificatif de résidence ; publication directe une fois vérifié ;
- * - particulier : aucun document, vérifié d'office, mais chaque annonce est
- *   validée par ZAKA (mode "review").
+ *   RCCM et justificatif de résidence ;
+ * - particulier : aucun document, vérifié d'office.
+ * Dans tous les cas, chaque bien à louer ou à vendre est approuvé par ZAKA
+ * avant sa mise en ligne (voir listings/status.ts).
  */
-export function initialState(type: OrgType) {
-  return type === "individual_owner"
-    ? { verificationStatus: "verified", publishingMode: "review" }
-    : { verificationStatus: "draft", publishingMode: "direct" };
+export function initialVerificationStatus(type: OrgType): "verified" | "draft" {
+  return type === "individual_owner" ? "verified" : "draft";
 }

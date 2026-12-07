@@ -10,7 +10,6 @@ void main() {
       'name': 'Awa Ouédraogo',
       'contact': {'phone': '+22670000000', 'city': 'ouagadougou'},
       'verification': {'status': 'verified'},
-      'publishingMode': 'review',
       'createdAt': Timestamp.fromDate(DateTime.utc(2026, 11, 20)),
     });
 
@@ -18,7 +17,7 @@ void main() {
     expect(org.type, OrgType.individualOwner);
     expect(org.type.requiresDocuments, isFalse);
     expect(org.isVerified, isTrue);
-    expect(org.requiresListingReview, isTrue);
+    expect(org.canPublishProperties, isTrue);
     expect(org.canPublishHotels, isFalse);
     expect(org.contact.country, 'BF');
     expect(org.createdAt?.toUtc(), DateTime.utc(2026, 11, 20));
@@ -36,6 +35,5 @@ void main() {
     expect(json.containsKey('id'), isFalse);
     expect(json['type'], 'hotel');
     expect((json['verification'] as Map)['status'], 'draft');
-    expect(json['publishingMode'], 'direct');
   });
 }

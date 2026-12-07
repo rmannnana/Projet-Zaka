@@ -81,9 +81,17 @@ class AdminDashboardScreen extends ConsumerWidget {
                   ),
                   _tile(
                     context,
-                    'Annonces de particuliers à valider',
+                    'Biens à approuver',
                     activity?.pendingListings,
                     Icons.fact_check_outlined,
+                    '/annonces',
+                    Tone.peach,
+                  ),
+                  _tile(
+                    context,
+                    'Visites sur place à faire',
+                    activity?.inspectionsToDo,
+                    Icons.directions_walk,
                     '/annonces',
                     Tone.peach,
                   ),

@@ -21,8 +21,9 @@ Faso.
 2. QUELLES DONNÉES COLLECTONS-NOUS ?
 
 2.1. Pour tous les utilisateurs disposant d'un compte :
-- nom, prénom, numéro de téléphone, adresse e-mail, photo de profil
-  (facultative), pays ;
+- nom, prénom, adresse e-mail, photo de profil (facultative), pays ;
+- votre numéro de téléphone, seulement si vous l'indiquez pour être
+  rappelé par un partenaire ;
 - identifiants de connexion (nous ne voyons jamais votre mot de
   passe).
 
@@ -39,7 +40,10 @@ Faso.
 - les informations de l'entreprise (nom, IFU, RCCM, représentant,
   coordonnées) ;
 - les copies de l'IFU, du RCCM et du justificatif de résidence ;
-- les annonces publiées et les statistiques associées.
+- les annonces publiées et les statistiques associées ;
+- pour tout partenaire, particulier compris : le compte rendu des
+  visites de vérification effectuées sur place par ZAKA avant
+  l'approbation d'un bien.
 
 2.4. Données techniques :
 - type d'appareil, version de l'application, données de connexion,

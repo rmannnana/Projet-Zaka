@@ -6,6 +6,7 @@ import '../../../app/theme.dart';
 import '../../../core/money.dart';
 import '../../../core/widgets/listing_widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../account/data/user_repository.dart';
 import '../../auth/presentation/account_gate.dart';
 import '../../listings/domain/listing.dart';
 import '../../listings/presentation/listing_labels.dart';
@@ -63,12 +64,14 @@ class _BookingSheetState extends ConsumerState<_BookingSheet> {
   int _children = 0;
   int _rooms = 1;
   final _message = TextEditingController();
+  late final _phone = TextEditingController(text: ref.read(currentUserProfileProvider).value?.phone ?? '');
   bool _sending = false;
   String? _error;
 
   @override
   void dispose() {
     _message.dispose();
+    _phone.dispose();
     super.dispose();
   }
 
@@ -107,6 +110,7 @@ class _BookingSheetState extends ConsumerState<_BookingSheet> {
             children: _children,
             rooms: _rooms,
             message: _message.text,
+            phone: _phone.text,
           );
       if (!mounted) return;
       final router = GoRouter.of(context);
@@ -199,6 +203,17 @@ class _BookingSheetState extends ConsumerState<_BookingSheet> {
                   maxLines: 3,
                   maxLength: 1000,
                   decoration: InputDecoration(labelText: l10n.messageToHotel, hintText: l10n.messageToHotelHint),
+                ),
+                const SizedBox(height: 4),
+                TextField(
+                  controller: _phone,
+                  keyboardType: TextInputType.phone,
+                  maxLength: 20,
+                  decoration: InputDecoration(
+                    labelText: l10n.contactPhone,
+                    helperText: l10n.bookingPhoneHelp,
+                    counterText: '',
+                  ),
                 ),
                 if (total != null)
                   Card.filled(

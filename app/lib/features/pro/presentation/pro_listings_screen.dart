@@ -26,6 +26,7 @@ class _Row {
     required this.stats,
     this.subtitle,
     this.reason,
+    this.awaitsInspection = false,
   });
 
   final ListingKind kind;
@@ -37,6 +38,9 @@ class _Row {
   final ListingStats stats;
   final String? subtitle;
   final String? reason;
+
+  /// Bien en attente d'une visite sur place de ZAKA.
+  final bool awaitsInspection;
 
   /// Compte dans la limite d'annonces du plan (comme côté serveur).
   bool get counted => status.isPublic || status == ListingStatus.pendingReview;
@@ -83,6 +87,7 @@ class ProListingsScreen extends ConsumerWidget {
             stats: p.stats,
             subtitle: p.price.amount > 0 ? p.priceLabel(l10n) : null,
             reason: p.moderation?.reason,
+            awaitsInspection: p.awaitsInspection,
           ),
       if (org.canPublishProjects)
         for (final p in ref.watch(orgProjectsProvider(orgId)).value ?? const <Project>[])
@@ -122,7 +127,7 @@ class ProListingsScreen extends ConsumerWidget {
               NoticeCard(text: l10n.listingsNeedVerification, tone: Tone.peach),
               const SizedBox(height: 12),
             ],
-            if (org.requiresListingReview) ...[
+            if (org.canPublishProperties) ...[
               NoticeCard(text: l10n.listingsReviewedByZaka, icon: Icons.fact_check_outlined),
               const SizedBox(height: 12),
             ],
@@ -139,7 +144,7 @@ class ProListingsScreen extends ConsumerWidget {
                 title: l10n.noListingYet,
                 body: org.isVerified ? l10n.noListingYetHint : null,
               ),
-            for (final r in rows) _ListingTile(orgId: orgId, org: org, row: r),
+            for (final r in rows) _ListingTile(orgId: orgId, row: r),
           ],
         ),
       ),
@@ -193,10 +198,9 @@ class ProListingsScreen extends ConsumerWidget {
 }
 
 class _ListingTile extends ConsumerWidget {
-  const _ListingTile({required this.orgId, required this.org, required this.row});
+  const _ListingTile({required this.orgId, required this.row});
 
   final String orgId;
-  final Organization org;
   final _Row row;
 
   Future<void> _run(BuildContext context, Future<String?> Function() action) async {
@@ -225,7 +229,7 @@ class _ListingTile extends ConsumerWidget {
     final actions = <(String, Future<String?> Function())>[
       if (r.status.canPublish)
         (
-          org.requiresListingReview ? l10n.sendForReview : l10n.publish,
+          r.kind.needsApproval ? l10n.sendForReview : l10n.publish,
           () async {
             final status = await repo.publish(r.kind, r.id);
             return status == ListingStatus.pendingReview ? l10n.sentForReview : l10n.publishedNow;
@@ -347,9 +351,15 @@ class _ListingTile extends ConsumerWidget {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         StatusPill(r.status.label(l10n), r.status.color(scheme)),
+                        if (r.awaitsInspection) StatusPill(l10n.inspectionPlanned, scheme.primary),
                         if (r.featured) StatusPill(l10n.featured, palette.onPeach),
                       ],
                     ),
+                    if (r.awaitsInspection)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(l10n.inspectionPlannedHint, style: TextStyle(color: palette.muted, fontSize: 12.5)),
+                      ),
                     const SizedBox(height: 8),
                     Row(
                       children: [
