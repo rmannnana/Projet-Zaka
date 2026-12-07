@@ -111,7 +111,7 @@ flutter gen-l10n
 
 | Élément | Où |
 |---|---|
-| Couleurs (bleu marine `#102A4C`, doré `#E6AD5E`, teintes des catégories) et thème Material | `app/lib/app/theme.dart` (`ZakaColors`, `ZakaPalette`) |
+| Couleurs (bleu `#1565E8`, doré `#E6AD5E`, teintes des catégories) et thème Material | `app/lib/app/theme.dart` (`ZakaColors`, `ZakaPalette`) |
 | Police **Plus Jakarta Sans** (licence SIL OFL) | `app/assets/fonts/` |
 | Logo dans l'app (noir sur transparent, recoloré à l'affichage par `ZakaLogo`) | `app/assets/brand/` |
 | Sources de l'icône et de l'écran de démarrage | `app/branding/` (logo d'origine : `logo_source.jpg`) |

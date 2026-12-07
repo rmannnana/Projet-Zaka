@@ -1,15 +1,15 @@
 # Icône de l'app, générée par : dart run flutter_launcher_icons
-# Sources dans branding/ (logo ZAKA en blanc sur le bleu marine de la marque).
+# Sources dans branding/ (logo ZAKA en blanc sur le bleu de la marque).
 flutter_launcher_icons:
   image_path: "branding/launcher_icon.png"
   android: true
   min_sdk_android: 23
-  adaptive_icon_background: "#102A4C"
+  adaptive_icon_background: "#1565E8"
   adaptive_icon_foreground: "branding/launcher_foreground.png"
   adaptive_icon_monochrome: "branding/launcher_foreground.png"
   ios: false
   web:
     generate: true
     image_path: "branding/launcher_icon.png"
-    background_color: "#102A4C"
-    theme_color: "#102A4C"
+    background_color: "#1565E8"
+    theme_color: "#1565E8"

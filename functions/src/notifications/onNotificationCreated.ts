@@ -17,9 +17,9 @@ export function mailFor(n: { title: string; body: string; link?: string | null }
     text: `${n.body}\n\nOuvrir ZAKA : ${url}\n\nCet e-mail vous est envoyé automatiquement par ZAKA.`,
     html:
       `<div style="font-family:Arial,sans-serif;max-width:560px">` +
-      `<h2 style="color:#1F4EA1">${escapeHtml(n.title)}</h2>` +
+      `<h2 style="color:#1565E8">${escapeHtml(n.title)}</h2>` +
       `<p>${escapeHtml(n.body)}</p>` +
-      `<p><a href="${escapeHtml(url)}" style="background:#1F4EA1;color:#fff;padding:10px 16px;` +
+      `<p><a href="${escapeHtml(url)}" style="background:#1565E8;color:#fff;padding:10px 16px;` +
       `border-radius:6px;text-decoration:none">Ouvrir ZAKA</a></p>` +
       `<p style="color:#777;font-size:12px">Cet e-mail vous est envoyé automatiquement par ZAKA.</p></div>`,
   };

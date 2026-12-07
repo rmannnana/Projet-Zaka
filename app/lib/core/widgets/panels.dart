@@ -71,7 +71,7 @@ class InitialsAvatar extends StatelessWidget {
   }
 }
 
-/// Bandeau bleu marine dégradé avec le logo en filigrane (en-tête d'espace pro, plan en cours).
+/// Bandeau bleu dégradé avec le logo en filigrane (en-tête d'espace pro, plan en cours).
 class BrandCard extends StatelessWidget {
   const BrandCard({super.key, required this.child, this.padding = const EdgeInsets.all(20), this.onTap});
 
@@ -114,7 +114,7 @@ class BrandCard extends StatelessWidget {
   );
 }
 
-/// Pastille sur fond bleu marine (statut dans un [BrandCard]).
+/// Pastille sur fond bleu (statut dans un [BrandCard]).
 class OnBrandPill extends StatelessWidget {
   const OnBrandPill(this.label, {super.key, this.icon, this.gold = false});
 

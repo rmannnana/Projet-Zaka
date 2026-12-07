@@ -305,7 +305,7 @@ class _Categories extends StatelessWidget {
   }
 }
 
-/// Bannière d'invitation aux professionnels, dans le bleu marine de la marque.
+/// Bannière d'invitation aux professionnels, dans le bleu de la marque.
 class _ProBanner extends ConsumerWidget {
   const _ProBanner();
 

@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 
-/// Couleurs de marque ZAKA : bleu marine, doré, fonds clairs et teintes douces.
+/// Couleurs de marque ZAKA : bleu vif, doré, fonds clairs et teintes douces.
 abstract final class ZakaColors {
-  static const brand = Color(0xFF102A4C);
-  static const brandDark = Color(0xFF0A1D36);
+  static const brand = Color(0xFF1565E8);
+
+  /// Bleu profond : menu du back-office, texte sur fond bleu pâle.
+  static const brandDark = Color(0xFF0B3FA8);
 
   /// Fin des dégradés de marque (bannières, en-têtes).
-  static const brandLight = Color(0xFF1F4475);
+  static const brandLight = Color(0xFF2979F2);
   static const accent = Color(0xFFE6AD5E);
   static const heart = Color(0xFFEA3A47);
   static const ink = Color(0xFF141B2A);
@@ -67,18 +69,18 @@ class ZakaPalette extends ThemeExtension<ZakaPalette> {
     onGold: Color(0xFF2B1D05),
     heart: ZakaColors.heart,
     muted: Color(0xFF667085),
-    line: Color(0xFFE4E7EC),
-    shadow: Color(0x140B1A33),
+    line: Color(0xFFE1E8F2),
+    shadow: Color(0x140B2A66),
     peach: Color(0xFFFBEFE0),
     onPeach: Color(0xFFB0721A),
     sage: Color(0xFFEAF4EC),
     onSage: Color(0xFF2E7D4F),
     lavender: Color(0xFFF0EDFB),
     onLavender: Color(0xFF5B4BB7),
-    mint: Color(0xFFE7EDF6),
-    onMint: Color(0xFF1B3B6B),
-    sky: Color(0xFFE8F1FB),
-    onSky: Color(0xFF2563A6),
+    mint: Color(0xFFE3EEFF),
+    onMint: Color(0xFF0F51C4),
+    sky: Color(0xFFE6F1FE),
+    onSky: Color(0xFF1565E8),
   );
 
   static const dark = ZakaPalette(
@@ -94,10 +96,10 @@ class ZakaPalette extends ThemeExtension<ZakaPalette> {
     onSage: Color(0xFF8FD8A8),
     lavender: Color(0xFF2A2640),
     onLavender: Color(0xFFC3B8FF),
-    mint: Color(0xFF1A2740),
-    onMint: Color(0xFFA9C2EC),
-    sky: Color(0xFF1B2A3B),
-    onSky: Color(0xFF9CC5F5),
+    mint: Color(0xFF14294D),
+    onMint: Color(0xFF9DC0FF),
+    sky: Color(0xFF152B45),
+    onSky: Color(0xFF8FC2FF),
   );
 
   static ZakaPalette of(BuildContext context) => Theme.of(context).extension<ZakaPalette>() ?? light;
@@ -150,31 +152,31 @@ abstract final class ZakaTheme {
       return base.copyWith(
         primary: ZakaColors.brand,
         onPrimary: Colors.white,
-        primaryContainer: const Color(0xFFE3EAF5),
-        onPrimaryContainer: ZakaColors.brand,
+        primaryContainer: const Color(0xFFE1ECFE),
+        onPrimaryContainer: ZakaColors.brandDark,
         secondary: ZakaColors.accent,
         onSecondary: const Color(0xFF2B1D05),
         secondaryContainer: const Color(0xFFFBEFE0),
         onSecondaryContainer: const Color(0xFF6B4A12),
-        surface: const Color(0xFFF6F7F9),
+        surface: const Color(0xFFF5F8FD),
         onSurface: ZakaColors.ink,
         onSurfaceVariant: const Color(0xFF5D6779),
         surfaceContainerLowest: Colors.white,
         surfaceContainerLow: Colors.white,
-        surfaceContainer: const Color(0xFFF0F2F5),
-        surfaceContainerHigh: const Color(0xFFECEEF2),
-        surfaceContainerHighest: const Color(0xFFE5E8ED),
+        surfaceContainer: const Color(0xFFEEF3FA),
+        surfaceContainerHigh: const Color(0xFFE9EFF8),
+        surfaceContainerHighest: const Color(0xFFE2E9F4),
         outline: const Color(0xFF8A93A3),
-        outlineVariant: const Color(0xFFE2E5EA),
+        outlineVariant: const Color(0xFFE1E8F2),
         error: const Color(0xFFC93A3A),
         surfaceTint: Colors.transparent,
       );
     }
     return base.copyWith(
-      primary: const Color(0xFFA9C2EC),
-      onPrimary: ZakaColors.brandDark,
-      primaryContainer: const Color(0xFF1E3A63),
-      onPrimaryContainer: const Color(0xFFD7E3F8),
+      primary: const Color(0xFF8AB4FF),
+      onPrimary: const Color(0xFF06225C),
+      primaryContainer: const Color(0xFF123A85),
+      onPrimaryContainer: const Color(0xFFD8E5FF),
       secondary: const Color(0xFFF0C07A),
       onSecondary: const Color(0xFF2B1D05),
       secondaryContainer: const Color(0xFF3A2E1E),

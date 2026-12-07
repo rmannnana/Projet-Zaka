@@ -1,10 +1,10 @@
 # Écran de démarrage, généré par : dart run flutter_native_splash:create
 flutter_native_splash:
-  color: "#102A4C"
+  color: "#1565E8"
   image: branding/splash_mark.png
   android_12:
-    color: "#102A4C"
+    color: "#1565E8"
     image: branding/splash_android12.png
-    icon_background_color: "#102A4C"
+    icon_background_color: "#1565E8"
   web: true
   ios: false

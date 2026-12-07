@@ -134,7 +134,7 @@ class _PlanCard extends StatelessWidget {
 
   final SubscriptionPlan plan;
 
-  /// Plan en cours : bandeau bleu marine.
+  /// Plan en cours : bandeau bleu.
   final bool highlighted;
   final String? footer;
 
