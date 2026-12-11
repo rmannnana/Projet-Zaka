@@ -126,7 +126,7 @@ Un seul projet, `zaka-dev-01`, qui deviendra la production (pas de staging ni de
 
 | Flavor | Projet Firebase | Identifiant Android |
 |---|---|---|
-| `dev` | `demo-zaka` (émulateurs, par défaut) ou `zaka-dev-01` (`--dart-define=USE_EMULATORS=false`) | `com.zaka.app.dev` |
+| `dev` | `demo-zaka` (émulateurs, par défaut) ou `zaka-dev-01` (`--dart-define=USE_EMULATORS=false`) | `com.zaka.zaka` |
 
 Lancer l'app web en local sur `zaka-dev-01` plutôt que sur les émulateurs :
 
@@ -179,8 +179,8 @@ firebase deploy --only hosting -P dev
 
 Depuis `app/`. L'APK utilise zaka-dev-01, mais sans les marques du mode dev :
 l'option `ENV_MARKS=false` retire le bandeau « DEV », le nom « ZAKA Dev » et le suffixe
-« -dev » de la version. L'identifiant reste `com.zaka.app.dev` : il doit correspondre au
-`google-services.json` du flavor dev.
+« -dev » de la version. L'identifiant est `com.zaka.zaka`, celui du Play Store (les APK
+d'avant le 11/12/2026 portent l'ancien identifiant `com.zaka.app.dev` et s'installent à part).
 
 ```powershell
 cd app
@@ -188,12 +188,32 @@ flutter build apk --release --flavor dev --dart-define-from-file=config/dev.json
 ```
 
 Le fichier est `app/build/app/outputs/flutter-apk/app-dev-release.apk` : renommez-le
-(`ZAKA-<version>.apk`) avant de l'envoyer. Il est signé avec la clé de debug en attendant la clé
-du Play Store. À l'installation, Android demande d'autoriser les sources inconnues et Play Protect
+(`ZAKA-<version>.apk`) avant de l'envoyer. Il est signé avec la clé d'envoi Play Store si
+`app/android/key.properties` existe, sinon avec la clé de debug. À l'installation, Android demande d'autoriser les sources inconnues et Play Protect
 peut afficher un avertissement. Les paiements restent simulés (bandeau « Mode test » au paiement).
 
 Sans `ENV_MARKS=false` (les `flutter run` et les sites web de dev), les marques restent visibles
 pour ne pas confondre les environnements.
+
+### AAB pour le Play Store
+
+1. **Clé d'envoi (une seule fois)** : `powershell -ExecutionPolicy Bypass -File app\android\creer-cle-envoi.ps1`.
+   Le script demande un mot de passe, crée la clé dans `%USERPROFILE%\zaka-cles\zaka-upload.jks` et
+   écrit `app/android/key.properties` (ignoré par git). Sauvegardez la clé et le mot de passe dans
+   un coffre.
+2. **Compiler** depuis `app/` (augmenter le `+N` de `version` dans `pubspec.yaml` à chaque envoi) :
+
+   ```powershell
+   flutter build appbundle --release --flavor dev --dart-define-from-file=config/dev.json --dart-define=ENV_MARKS=false
+   ```
+
+   Le fichier est `app/build/app/outputs/bundle/devRelease/app-dev-release.aab`. Vérifier qu'il est
+   signé avec la clé d'envoi et non la clé de debug : `keytool -printcert -jarfile <fichier.aab>`
+   doit afficher `CN=ZAKA`.
+3. **Play Console** : activer la signature d'application par Google Play, envoyer l'AAB, puis
+   copier les empreintes SHA-1 et SHA-256 de la *clé de signature d'application* (Play Console →
+   Intégrité de l'application) et de la clé d'envoi dans Firebase (*Paramètres du projet → app
+   Android `com.zaka.zaka`*), sinon la connexion Google échoue sur les téléchargements du Play Store.
 
 Catalogues et rôle du premier admin sur un vrai projet : voir le mode d'emploi
 en tête de `functions/scripts/seed-catalog.mjs` et `functions/scripts/set-role.mjs`.

@@ -12,7 +12,7 @@ import 'flavor.dart';
 ///
 /// Pour régénérer `firebase_options_dev.dart`, lancer depuis `app/` :
 ///   `flutterfire configure --project=zaka-dev-01 --platforms=android,web
-///    --android-package-name=com.zaka.app.dev --out=lib/app/firebase_options_dev.dart
+///    --android-package-name=com.zaka.zaka --out=lib/app/firebase_options_dev.dart
 ///    --android-out=android/app/src/dev/google-services.json`
 FirebaseOptions firebaseOptionsFor(Flavor flavor) =>
     flavor.useEmulators ? _demo : dev.DefaultFirebaseOptions.currentPlatform;

@@ -1,4 +1,6 @@
+import java.io.FileInputStream
 import java.util.Base64
+import java.util.Properties
 
 plugins {
     id("com.android.application")
@@ -24,6 +26,15 @@ val dartDefines: Map<String, String> =
 // Le bandeau « DEV » est retiré côté Dart par la même option (lib/app/flavor.dart).
 val envMarks = dartDefines["ENV_MARKS"] != "false"
 
+// Clé d'envoi Play Store (upload key) : android/key.properties, hors dépôt, créé par
+// android/creer-cle-envoi.ps1. Sans ce fichier, la version release est signée avec la clé
+// de debug : elle s'installe en APK, mais le Play Store la refuse.
+val keyProperties = Properties().apply {
+    val file = rootProject.file("key.properties")
+    if (file.exists()) FileInputStream(file).use { load(it) }
+}
+val hasUploadKey = !keyProperties.isEmpty
+
 android {
     namespace = "com.zaka.zaka"
     compileSdk = flutter.compileSdkVersion
@@ -35,7 +46,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.zaka.app"
+        // Identifiant définitif une fois l'app publiée sur le Play Store.
+        applicationId = "com.zaka.zaka"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -54,21 +66,29 @@ android {
     // Lancer avec : flutter run --flavor dev --dart-define=FLAVOR=dev
     flavorDimensions += "env"
     productFlavors {
-        // L'identifiant (.dev) ne change pas avec ENV_MARKS : il doit
-        // correspondre au google-services.json.
+        // Pas de suffixe : com.zaka.zaka, en dev comme sur le Play Store.
         create("dev") {
             dimension = "env"
-            applicationIdSuffix = ".dev"
             if (envMarks) versionNameSuffix = "-dev"
             resValue("string", "app_name", if (envMarks) "ZAKA Dev" else "ZAKA")
         }
     }
 
+    signingConfigs {
+        if (hasUploadKey) {
+            create("upload") {
+                keyAlias = keyProperties.getProperty("keyAlias")
+                keyPassword = keyProperties.getProperty("keyPassword")
+                storeFile = file(keyProperties.getProperty("storeFile"))
+                storePassword = keyProperties.getProperty("storePassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // À remplacer par la clé de signature Play (voir docs/MISE_EN_PLACE.md, section 3.2).
-            // Clé de debug en attendant, pour que `flutter run --release` fonctionne.
-            signingConfig = signingConfigs.getByName("debug")
+            // Clé d'envoi Play Store si android/key.properties existe, sinon clé de debug.
+            signingConfig = signingConfigs.getByName(if (hasUploadKey) "upload" else "debug")
         }
     }
 }

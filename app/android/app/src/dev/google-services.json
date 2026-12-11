@@ -41,6 +41,43 @@
           ]
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:462273565549:android:d3a33a41916202c4d3c064",
+        "android_client_info": {
+          "package_name": "com.zaka.zaka"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "462273565549-hbn86aeluks5oa8335b99dt3k9ghjh1j.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.zaka.zaka",
+            "certificate_hash": "ac0b485cec3d6dbc5a200d0723c8ffb41b544955"
+          }
+        },
+        {
+          "client_id": "462273565549-mvhu3mf4l25he289ilv009c5mq7v44tn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBqg_NOZwxfXi0WrL5jg8HMSj7TWrjqsRY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "462273565549-mvhu3mf4l25he289ilv009c5mq7v44tn.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
     }
   ],
   "configuration_version": "1"

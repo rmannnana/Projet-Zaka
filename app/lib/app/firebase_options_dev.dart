@@ -61,7 +61,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyBqg_NOZwxfXi0WrL5jg8HMSj7TWrjqsRY',
-    appId: '1:462273565549:android:5ac2e1c4bd7a074cd3c064',
+    appId: '1:462273565549:android:d3a33a41916202c4d3c064',
     messagingSenderId: '462273565549',
     projectId: 'zaka-dev-01',
     storageBucket: 'zaka-dev-01.firebasestorage.app',

@@ -44,7 +44,7 @@ Décision du 11/12/2026 : un seul projet Firebase, même base de données, qui d
 | Service | Réglages à faire |
 |---|---|
 | ☑ (dev) **Authentication** | Activer **E-mail/mot de passe et Google uniquement**. Le fournisseur Téléphone reste désactivé (plus de connexion par SMS) : le désactiver là où il avait été activé, dont `zaka-dev-01`. Dans *Paramètres → Domaines autorisés*, ajouter les domaines des deux sites web |
-| ◐ **Empreintes Android** | Fait pour la clé de debug en dev (`firebase apps:android:sha:create`). Ajouter les empreintes **SHA-1 et SHA-256** de chaque clé de signature (debug, upload, et clé Google Play App Signing) dans les paramètres de l'app Android. Indispensable pour la connexion avec Google |
+| ◐ **Empreintes Android** | App Android `com.zaka.zaka` : fait pour la clé de debug (`firebase apps:android:sha:create`). Ajouter les empreintes **SHA-1 et SHA-256** de chaque clé de signature (debug, upload, et clé Google Play App Signing) dans les paramètres de l'app Android. Indispensable pour la connexion avec Google |
 | ☑ **Firestore** | Déployer `firestore.rules` et `firestore.indexes.json` depuis le dépôt (jamais à la main dans la console) |
 | ☑ **Storage** | Déployer `storage.rules`. Dossiers : `public/` (photos d'annonces) et `private/verification/` (IFU, RCCM, justificatifs). Les règles vérifient dans Firestore que l'on est membre de l'espace : donner au compte de service de Storage le rôle *Firebase Rules Firestore Service Agent*, sinon tout envoi de photo ou de pièce est refusé (« Action non autorisée ») : `gcloud projects add-iam-policy-binding <projet> --member=serviceAccount:service-<numéro du projet>@gcp-sa-firebasestorage.iam.gserviceaccount.com --role=roles/firebaserules.firestoreServiceAgent` (fait sur `zaka-dev-01` le 11/12/2026) |
 | ☑ **Cloud Functions** | Déployées depuis le dossier `functions/` |
@@ -104,10 +104,10 @@ zaka/
 ### 3.2 Projet Flutter (`app/`)
 
 - ☑ `flutter create --org com.zaka --platforms android,web app`
-- ☑ Un seul **flavor** Android, `dev` (identifiant `com.zaka.app.dev`), relié à `zaka-dev-01`
+- ☑ Un seul **flavor** Android, `dev`, relié à `zaka-dev-01`. Identifiant **`com.zaka.zaka`** (définitif une fois publié ; l'ancienne app `com.zaka.app.dev` reste enregistrée dans Firebase pour les APK déjà partagés)
 - ☑ `flutterfire configure` fait (commande dans `lib/app/firebase_options.dart`) : `firebase_options_dev.dart` et `android/app/src/dev/google-services.json`
 - ☑ Deux points d'entrée : `lib/main.dart` (app publique) et `lib/main_admin.dart` (admin, build web avec `-t lib/main_admin.dart`)
-- ☐ Créer la **clé de signature Android** (upload key) et la conserver hors du dépôt, dans un coffre partagé
+- ◐ Créer la **clé d'envoi Android** (upload key) avec `app/android/creer-cle-envoi.ps1` et la conserver hors du dépôt, dans un coffre partagé. Gradle la lit dans `app/android/key.properties` (procédure AAB dans le README)
 
 **Paquets principaux**
 
