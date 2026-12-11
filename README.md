@@ -29,8 +29,8 @@ docs/         Cahier des charges, plan, documents
 
 ## Démarrer en local (sans compte Firebase)
 
-Tant que les projets `zaka-dev`, `zaka-staging` et `zaka-prod` n'existent pas, tout tourne sur les
-**émulateurs Firebase** avec le projet de démonstration `demo-zaka`.
+Par défaut, l'app tourne sur les **émulateurs Firebase** avec le projet de démonstration
+`demo-zaka`, sans toucher au vrai projet `zaka-dev-01`.
 
 ```bash
 # 1. Installer et compiler les Cloud Functions
@@ -120,15 +120,13 @@ dart run flutter_launcher_icons
 dart run flutter_native_splash:create
 ```
 
-## Environnements
+## Projet Firebase
+
+Un seul projet, `zaka-dev-01`, qui deviendra la production (pas de staging ni de prod séparés).
 
 | Flavor | Projet Firebase | Identifiant Android |
 |---|---|---|
 | `dev` | `demo-zaka` (émulateurs, par défaut) ou `zaka-dev-01` (`--dart-define=USE_EMULATORS=false`) | `com.zaka.app.dev` |
-| `staging` | `zaka-staging` (pas encore configuré) | `com.zaka.app.staging` |
-| `prod` | `zaka-prod-8c5c8` (pas encore configuré) | `com.zaka.app` |
-
-Brancher un vrai projet : voir `app/lib/app/firebase_options.dart`.
 
 Lancer l'app web en local sur `zaka-dev-01` plutôt que sur les émulateurs :
 

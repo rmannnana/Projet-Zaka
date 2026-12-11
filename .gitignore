@@ -18,5 +18,3 @@ Thumbs.db
 
 # Variables non secrètes des Cloud Functions, par projet (les secrets vont dans Secret Manager).
 !functions/.env.zaka-dev-01
-!functions/.env.zaka-staging
-!functions/.env.zaka-prod-8c5c8

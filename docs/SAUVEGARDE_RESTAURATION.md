@@ -1,7 +1,7 @@
 # ZAKA — Sauvegarde et restauration
 
-> Procédure exigée par le cahier des charges. À appliquer sur chaque projet (`zaka-dev-01`,
-> `zaka-staging`, `zaka-prod-8c5c8`), en priorité sur la production.
+> Procédure exigée par le cahier des charges. ZAKA n'a qu'un projet Firebase, `zaka-dev-01`,
+> qui deviendra la production.
 > Les commandes se lancent depuis n'importe quel dossier, avec `gcloud` connecté à un compte
 > propriétaire du projet.
 
@@ -17,15 +17,11 @@
 Les règles de sécurité et les index ne se sauvegardent pas à part : ils viennent du dépôt
 (`firebase/firestore.rules`, `firebase/storage.rules`, `firebase/firestore.indexes.json`).
 
-## 2. Mise en place (une fois par projet)
+## 2. Mise en place (une seule fois)
 
-| Projet | État |
-|---|---|
-| `zaka-dev-01` | ✅ En place depuis le 25/11/2026 |
-| `zaka-staging` | ☐ À faire après activation de la facturation |
-| `zaka-prod-8c5c8` | ☐ À faire avant l'ouverture au public |
+En place sur `zaka-dev-01` depuis le 25/11/2026.
 
-Remplacer `PROJET` par l'identifiant du projet (ex. `zaka-prod-8c5c8`). Commandes à lancer
+Remplacer `PROJET` par `zaka-dev-01`. Commandes à lancer
 depuis la racine du dépôt (le fichier `docs/storage-lifecycle.json` y est référencé).
 
 ```powershell
@@ -92,13 +88,13 @@ Revenir au dernier commit sain puis redéployer depuis la racine du dépôt :
 
 ```powershell
 git checkout <commit-sain>
-firebase deploy --only firestore,storage,functions -P prod
+firebase deploy --only firestore,storage,functions -P dev
 ```
 
 ## 4. Exercice de restauration
 
-Une fois par trimestre, sur `zaka-staging` : restaurer la dernière sauvegarde dans une base
-temporaire, vérifier quelques documents (un compte pro, une réservation, une commission),
+Une fois par trimestre, sur `zaka-dev-01` : restaurer la dernière sauvegarde dans une base
+temporaire (un autre identifiant de base que `(default)`, jamais par-dessus la base en service), vérifier quelques documents (un compte pro, une réservation, une commission),
 puis supprimer la base temporaire. Noter la date et le résultat ci-dessous.
 
 | Date | Projet | Sauvegarde utilisée | Résultat | Par |

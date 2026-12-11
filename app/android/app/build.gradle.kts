@@ -49,28 +49,18 @@ android {
         resValues = true
     }
 
-    // Un flavor par projet Firebase : zaka-dev-01, zaka-staging, zaka-prod-8c5c8.
-    // Le google-services.json de chaque flavor va dans src/<flavor>/.
+    // Un seul flavor, pour l'unique projet Firebase zaka-dev-01 (futur projet de production).
+    // Son google-services.json est dans src/dev/.
     // Lancer avec : flutter run --flavor dev --dart-define=FLAVOR=dev
     flavorDimensions += "env"
     productFlavors {
-        // L'identifiant (.dev, .staging) ne change pas avec ENV_MARKS : il doit
-        // correspondre au google-services.json du flavor.
+        // L'identifiant (.dev) ne change pas avec ENV_MARKS : il doit
+        // correspondre au google-services.json.
         create("dev") {
             dimension = "env"
             applicationIdSuffix = ".dev"
             if (envMarks) versionNameSuffix = "-dev"
             resValue("string", "app_name", if (envMarks) "ZAKA Dev" else "ZAKA")
-        }
-        create("staging") {
-            dimension = "env"
-            applicationIdSuffix = ".staging"
-            if (envMarks) versionNameSuffix = "-staging"
-            resValue("string", "app_name", if (envMarks) "ZAKA Test" else "ZAKA")
-        }
-        create("prod") {
-            dimension = "env"
-            resValue("string", "app_name", "ZAKA")
         }
     }
 

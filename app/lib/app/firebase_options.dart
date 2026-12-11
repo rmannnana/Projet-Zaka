@@ -4,25 +4,18 @@ import 'package:flutter/foundation.dart';
 import 'firebase_options_dev.dart' as dev;
 import 'flavor.dart';
 
-/// Options Firebase par environnement.
+/// Options Firebase.
 ///
-/// - dev avec émulateurs (par défaut) : projet local `demo-zaka`, sans compte Google ;
-/// - dev sur le vrai projet (`--dart-define=USE_EMULATORS=false`) : `zaka-dev-01` ;
-/// - staging (`zaka-staging`) et prod (`zaka-prod-8c5c8`) : pas encore configurés.
+/// - avec les émulateurs (par défaut) : projet local `demo-zaka`, sans compte Google ;
+/// - sur le vrai projet (`--dart-define=USE_EMULATORS=false`) : `zaka-dev-01`, le seul projet
+///   Firebase de ZAKA (il deviendra la production).
 ///
-/// Pour configurer un environnement, lancer depuis `app/` :
-///   `flutterfire configure --project=ID --platforms=android,web
-///    --android-package-name=com.zaka.app[.ENV] --out=lib/app/firebase_options_ENV.dart
-///    --android-out=android/app/src/ENV/google-services.json`
-/// puis brancher le fichier généré ci-dessous.
-FirebaseOptions firebaseOptionsFor(Flavor flavor) {
-  if (flavor.useEmulators) return _demo;
-  if (flavor == Flavor.dev) return dev.DefaultFirebaseOptions.currentPlatform;
-  throw UnsupportedError(
-    'Projet Firebase "${flavor.name}" non configuré. '
-    'Voir lib/app/firebase_options.dart.',
-  );
-}
+/// Pour régénérer `firebase_options_dev.dart`, lancer depuis `app/` :
+///   `flutterfire configure --project=zaka-dev-01 --platforms=android,web
+///    --android-package-name=com.zaka.app.dev --out=lib/app/firebase_options_dev.dart
+///    --android-out=android/app/src/dev/google-services.json`
+FirebaseOptions firebaseOptionsFor(Flavor flavor) =>
+    flavor.useEmulators ? _demo : dev.DefaultFirebaseOptions.currentPlatform;
 
 /// Valeurs factices acceptées par les émulateurs (projet "demo-*").
 FirebaseOptions get _demo => FirebaseOptions(

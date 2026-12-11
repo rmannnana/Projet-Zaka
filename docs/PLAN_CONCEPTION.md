@@ -78,7 +78,7 @@ Il n'y a **pas de serveur classique** à maintenir : le « serveur » est consti
 
 ### Environnements
 
-Trois projets Firebase : `zaka-dev`, `zaka-staging`, `zaka-prod`. Dans Flutter, ils correspondent aux flavors `dev`, `staging` et `prod`.
+Un seul projet Firebase, `zaka-dev-01` (flavor Flutter `dev`) : il sert aux tests et deviendra la production. Les données de test, peu nombreuses, seront retrouvées et supprimées avant l'ouverture au public.
 
 ### Structure du code Flutter (par fonctionnalité)
 

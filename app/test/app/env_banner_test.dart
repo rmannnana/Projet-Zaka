@@ -18,9 +18,4 @@ void main() {
     await tester.pumpWidget(app(Flavor.dev));
     expect(find.byType(Banner), envMarks ? findsOneWidget : findsNothing);
   });
-
-  testWidgets('jamais de bandeau en production', (tester) async {
-    await tester.pumpWidget(app(Flavor.prod));
-    expect(find.byType(Banner), findsNothing);
-  });
 }

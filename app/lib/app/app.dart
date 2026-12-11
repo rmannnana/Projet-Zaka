@@ -40,8 +40,8 @@ class ZakaApp extends ConsumerWidget {
   }
 }
 
-/// Bandeau « DEV » ou « STAGING » pour ne jamais confondre les environnements.
-/// Absent en production et dans l'APK à partager (`ENV_MARKS=false`).
+/// Bandeau « DEV » pendant le développement.
+/// Absent dans l'APK à partager (`ENV_MARKS=false`).
 class EnvBanner extends StatelessWidget {
   const EnvBanner({super.key, required this.flavor, required this.child});
 
@@ -54,7 +54,7 @@ class EnvBanner extends StatelessWidget {
       : Banner(
           message: flavor.name.toUpperCase(),
           location: BannerLocation.topEnd,
-          color: flavor == Flavor.dev ? Colors.red.shade700 : Colors.orange.shade800,
+          color: Colors.red.shade700,
           child: child,
         );
 }
