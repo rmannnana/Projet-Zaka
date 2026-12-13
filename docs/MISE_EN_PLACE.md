@@ -16,7 +16,7 @@ Ouvrir ces comptes au nom de **la structure ZAKA**, avec une adresse e-mail part
 | ☐ 1 | **Compte Google de la structure** + **Organisation Google Cloud** (via Google Workspace ou Cloud Identity gratuit) | Posséder les projets GCP/Firebase indépendamment des comptes personnels | Gratuit (Cloud Identity Free) |
 | ☐ 2 | **Compte de facturation Google Cloud** | Obligatoire pour le plan Blaze (Cloud Functions, sauvegardes, Secret Manager) | Paiement à l'usage, très faible au début |
 | ☐ 3 | **Organisation GitHub** `zaka-…` | Dépôt de code, CI/CD (GitHub Actions) | Gratuit |
-| ☐ 4 | **Google Play Console** | Publier l'app Android | 25 USD une fois |
+| ◐ 4 | **Google Play Console** | Publier l'app Android (compte actif, app ZAKA créée le 13/12/2026) | 25 USD une fois |
 | ☐ 5 | **Nom de domaine** (par exemple `zaka.africa` ou `zaka.<pays>`) | Site web, e-mails, liens profonds | ~10 à 50 USD / an |
 | ☐ 6 | **Brevo** (ou SendGrid) | Envoi des e-mails transactionnels | Gratuit jusqu'à 300 e-mails / jour |
 | ☐ 7 | **CinetPay** : compte marchand + accès **sandbox** | Paiements. Au MVP, seul le sandbox sert à préparer l'intégration | Commission par transaction (phase 6) |
@@ -44,7 +44,7 @@ Décision du 11/12/2026 : un seul projet Firebase, même base de données, qui d
 | Service | Réglages à faire |
 |---|---|
 | ☑ (dev) **Authentication** | Activer **E-mail/mot de passe et Google uniquement**. Le fournisseur Téléphone reste désactivé (plus de connexion par SMS) : le désactiver là où il avait été activé, dont `zaka-dev-01`. Dans *Paramètres → Domaines autorisés*, ajouter les domaines des deux sites web |
-| ◐ **Empreintes Android** | App Android `com.zaka.zaka` : fait pour la clé de debug (`firebase apps:android:sha:create`). Ajouter les empreintes **SHA-1 et SHA-256** de chaque clé de signature (debug, upload, et clé Google Play App Signing) dans les paramètres de l'app Android. Indispensable pour la connexion avec Google |
+| ☑ **Empreintes Android** | App Android `com.zaka.zaka` : empreintes **SHA-1 et SHA-256** enregistrées pour la clé de debug, la clé d'envoi et les trois clés de signature de Google Play (classique, post-quantique et précédente) le 13/12/2026. À compléter avec `firebase apps:android:sha:create` si une clé change |
 | ☑ **Firestore** | Déployer `firestore.rules` et `firestore.indexes.json` depuis le dépôt (jamais à la main dans la console) |
 | ☑ **Storage** | Déployer `storage.rules`. Dossiers : `public/` (photos d'annonces) et `private/verification/` (IFU, RCCM, justificatifs). Les règles vérifient dans Firestore que l'on est membre de l'espace : donner au compte de service de Storage le rôle *Firebase Rules Firestore Service Agent*, sinon tout envoi de photo ou de pièce est refusé (« Action non autorisée ») : `gcloud projects add-iam-policy-binding <projet> --member=serviceAccount:service-<numéro du projet>@gcp-sa-firebasestorage.iam.gserviceaccount.com --role=roles/firebaserules.firestoreServiceAgent` (fait sur `zaka-dev-01` le 11/12/2026) |
 | ☑ **Cloud Functions** | Déployées depuis le dossier `functions/` |
@@ -107,7 +107,7 @@ zaka/
 - ☑ Un seul **flavor** Android, `dev`, relié à `zaka-dev-01`. Identifiant **`com.zaka.zaka`** (définitif une fois publié ; l'ancienne app `com.zaka.app.dev` reste enregistrée dans Firebase pour les APK déjà partagés)
 - ☑ `flutterfire configure` fait (commande dans `lib/app/firebase_options.dart`) : `firebase_options_dev.dart` et `android/app/src/dev/google-services.json`
 - ☑ Deux points d'entrée : `lib/main.dart` (app publique) et `lib/main_admin.dart` (admin, build web avec `-t lib/main_admin.dart`)
-- ◐ Créer la **clé d'envoi Android** (upload key) avec `app/android/creer-cle-envoi.ps1` et la conserver hors du dépôt, dans un coffre partagé. Gradle la lit dans `app/android/key.properties` (procédure AAB dans le README)
+- ◐ **Clé d'envoi Android** (upload key) créée le 13/12/2026 avec `app/android/creer-cle-envoi.ps1`. Reste à la sauvegarder, avec son mot de passe, dans un coffre partagé hors du dépôt. Gradle la lit dans `app/android/key.properties` (procédure AAB dans le README)
 
 **Paquets principaux**
 

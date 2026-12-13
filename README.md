@@ -210,10 +210,10 @@ pour ne pas confondre les environnements.
    Le fichier est `app/build/app/outputs/bundle/devRelease/app-dev-release.aab`. Vérifier qu'il est
    signé avec la clé d'envoi et non la clé de debug : `keytool -printcert -jarfile <fichier.aab>`
    doit afficher `CN=ZAKA`.
-3. **Play Console** : activer la signature d'application par Google Play, envoyer l'AAB, puis
-   copier les empreintes SHA-1 et SHA-256 de la *clé de signature d'application* (Play Console →
-   Intégrité de l'application) et de la clé d'envoi dans Firebase (*Paramètres du projet → app
-   Android `com.zaka.zaka`*), sinon la connexion Google échoue sur les téléchargements du Play Store.
+3. **Play Console** : l'app ZAKA (`com.zaka.zaka`) est créée depuis le 13/12/2026, il reste à y envoyer
+   l'AAB. Les empreintes SHA-1 et SHA-256 de la clé d'envoi et des clés de signature de Google
+   (Play Console → *Protégé avec Play → Signature d'application*) sont enregistrées dans Firebase.
+   Si Google ou vous changez de clé, ajoutez les nouvelles avec `firebase apps:android:sha:create`.
 
 Catalogues et rôle du premier admin sur un vrai projet : voir le mode d'emploi
 en tête de `functions/scripts/seed-catalog.mjs` et `functions/scripts/set-role.mjs`.
