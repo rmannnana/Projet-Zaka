@@ -1405,7 +1405,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeProBody.
   ///
   /// In fr, this message translates to:
-  /// **'Publiez vos chambres et vos biens sur ZAKA et recevez des demandes de clients vérifiés.'**
+  /// **'Publiez vos chambres et vos biens sur ZAKA et recevez des demandes de clients.'**
   String get homeProBody;
 
   /// No description provided for @homeProAction.

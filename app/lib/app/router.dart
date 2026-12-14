@@ -40,6 +40,13 @@ import '../features/organizations/presentation/verification_screen.dart';
 
 final _rootKey = GlobalKey<NavigatorState>();
 
+/// Pages réservées aux membres : espace pro, une demande, un paiement, les notifications.
+/// Compare des segments entiers : `/programme/…` se consulte sans compte, contrairement à `/pro/…`.
+bool needsAccount(String path) {
+  const private = ['/pro', '/reservations', '/contacts', '/paiement', '/compte/notifications'];
+  return private.any((p) => path == p || path.startsWith('$p/'));
+}
+
 /// Routes de l'app publique (clients et espaces pros).
 final publicRouterProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier(0);
@@ -54,11 +61,8 @@ final publicRouterProvider = Provider<GoRouter>((ref) {
     // (espace pro, une demande, un paiement) renvoient vers la connexion. Les onglets
     // Demandes et Favoris invitent eux-mêmes le visiteur à créer un compte.
     redirect: (context, state) {
-      final path = state.matchedLocation;
-      const private = ['/pro', '/reservations', '/contacts', '/paiement'];
-      final needsAuth = private.any(path.startsWith) || path == '/compte/notifications';
       final auth = ref.read(authStateProvider);
-      if (!needsAuth || auth.isLoading || auth.value != null) return null;
+      if (!needsAccount(state.matchedLocation) || auth.isLoading || auth.value != null) return null;
       return '/connexion?retour=${Uri.encodeComponent(state.uri.toString())}';
     },
     routes: [

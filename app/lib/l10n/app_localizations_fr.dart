@@ -757,7 +757,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeProBody =>
-      'Publiez vos chambres et vos biens sur ZAKA et recevez des demandes de clients vérifiés.';
+      'Publiez vos chambres et vos biens sur ZAKA et recevez des demandes de clients.';
 
   @override
   String get homeProAction => 'Publier sur ZAKA';
