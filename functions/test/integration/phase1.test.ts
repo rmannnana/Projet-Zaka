@@ -172,6 +172,33 @@ describe("membres et rôles", () => {
     expect((await adminDb.collection("staffInvites").where("email", "==", email).get()).empty).toBe(true);
   });
 
+  it("recherche d'une adresse : compte existant, adresse inconnue, rôle en attente", async () => {
+    const lea = await client("lea");
+    expect(await boss.call("findStaffCandidate", { email: ` ${lea.email.toUpperCase()} ` })).toMatchObject({
+      exists: true,
+      emailVerified: false,
+      role: "none",
+      isSelf: false,
+      pendingRole: null,
+    });
+    await boss.call("setUserRole", { email: lea.email, role: "moderator" });
+    expect(await boss.call("findStaffCandidate", { email: lea.email })).toMatchObject({
+      role: "none",
+      pendingRole: "moderator",
+    });
+    expect(await boss.call("findStaffCandidate", { email: boss.email })).toMatchObject({ role: "admin", isSelf: true });
+    expect(await boss.call("findStaffCandidate", { email: `inconnu-${suffix}@exemple.bf` })).toEqual({
+      exists: false,
+      pendingRole: null,
+    });
+    // Ni un modérateur ni un client ne peuvent savoir qui est inscrit.
+    for (const other of [modo, lea]) {
+      expect(await errorCode(other.call("findStaffCandidate", { email: boss.email }))).toBe(
+        "functions/permission-denied",
+      );
+    }
+  });
+
   it("un rôle en attente s'annule, et personne d'autre ne l'obtient", async () => {
     const email = `annule-${suffix}@exemple.bf`;
     await boss.call("setUserRole", { email, role: "admin" });

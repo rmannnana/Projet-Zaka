@@ -9,11 +9,25 @@ import 'package:zaka/features/auth/data/auth_repository.dart';
 import 'package:zaka/l10n/app_localizations.dart';
 
 class _FakeAdminRepository extends Fake implements AdminRepository {
-  _FakeAdminRepository({this.grant = RoleGrant.granted, this.access = StaffAccess.none});
+  _FakeAdminRepository({
+    this.grant = RoleGrant.granted,
+    this.access = StaffAccess.none,
+    this.candidate = const StaffCandidate(exists: true, displayName: 'Moussa T.', emailVerified: true),
+  });
 
   final RoleGrant grant;
   final StaffAccess access;
+
+  /// `null` : la vérification de l'adresse échoue.
+  final StaffCandidate? candidate;
   final calls = <(String, String)>[];
+  final lookups = <String>[];
+
+  @override
+  Future<StaffCandidate> findCandidate(String email) async {
+    lookups.add(email);
+    return candidate ?? (throw Exception('hors ligne'));
+  }
 
   @override
   Future<RoleGrant> grantRole(String email, String role) async {
@@ -85,6 +99,83 @@ void main() {
     await tester.pumpAndSettle();
     expect(repo.calls, [('moussa@exemple.bf', 'admin')]);
     expect(find.text('Rôle en attente'), findsOneWidget);
+  });
+
+  testWidgets('le compte est vérifié pendant la saisie, une fois par adresse', (tester) async {
+    final repo = _FakeAdminRepository();
+    await tester.pumpWidget(app(repo, const TeamScreen()));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextFormField), 'mou');
+    await tester.pump(const Duration(seconds: 1));
+    expect(repo.lookups, isEmpty);
+
+    await tester.enterText(find.byType(TextFormField), 'moussa@exemple.b');
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.enterText(find.byType(TextFormField), 'moussa@exemple.bf');
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pumpAndSettle();
+    expect(repo.lookups, ['moussa@exemple.bf']);
+    expect(find.text('Compte trouvé : Moussa T.'), findsOneWidget);
+    expect(find.textContaining('actif tout de suite'), findsOneWidget);
+    expect(repo.calls, isEmpty);
+
+    // Adresse modifiée : le résultat précédent ne reste pas affiché.
+    await tester.enterText(find.byType(TextFormField), 'moussa@exemple.bfa');
+    await tester.pump();
+    expect(find.text('Compte trouvé : Moussa T.'), findsNothing);
+  });
+
+  testWidgets('adresse inconnue : signalée, puis confirmée avant de mettre le rôle en attente', (tester) async {
+    final repo = _FakeAdminRepository(grant: RoleGrant.pending, candidate: const StaffCandidate(exists: false));
+    await tester.pumpWidget(app(repo, const TeamScreen()));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField), 'mousa@exemple.bf');
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pumpAndSettle();
+    expect(find.text('Aucun compte avec cette adresse'), findsOneWidget);
+
+    await tester.tap(find.text('Accorder le rôle'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Annuler'));
+    await tester.pumpAndSettle();
+    expect(repo.calls, isEmpty);
+
+    await tester.tap(find.text('Accorder le rôle'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mettre le rôle en attente'));
+    await tester.pumpAndSettle();
+    expect(repo.calls, [('mousa@exemple.bf', 'moderator')]);
+  });
+
+  testWidgets('rôle déjà donné ou propre compte : expliqué, rien n\'est envoyé', (tester) async {
+    for (final (candidate, message) in const [
+      (StaffCandidate(exists: true, emailVerified: true, role: 'moderator'), 'Cette personne est déjà modérateur.'),
+      (StaffCandidate(exists: true, role: 'admin', isSelf: true), 'Vous ne pouvez pas modifier votre propre rôle.'),
+    ]) {
+      final repo = _FakeAdminRepository(candidate: candidate);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(app(repo, const TeamScreen()));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField), 'awa@exemple.bf');
+      await tester.tap(find.text('Accorder le rôle'));
+      await tester.pumpAndSettle();
+      expect(find.text(message), findsOneWidget);
+      expect(repo.calls, isEmpty);
+    }
+  });
+
+  testWidgets('vérification impossible : le rôle peut quand même être donné', (tester) async {
+    final repo = _FakeAdminRepository(candidate: null);
+    await tester.pumpWidget(app(repo, const TeamScreen()));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField), 'moussa@exemple.bf');
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pumpAndSettle();
+    expect(find.text('Vérification impossible'), findsOneWidget);
+    await tester.tap(find.text('Accorder le rôle'));
+    await tester.pumpAndSettle();
+    expect(repo.calls, [('moussa@exemple.bf', 'moderator')]);
   });
 
   testWidgets('une adresse mal saisie n\'est pas envoyée', (tester) async {

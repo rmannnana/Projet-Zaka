@@ -502,6 +502,7 @@ Le détail des champs figure dans la version précédente du plan et sera repris
 | `moderateListing` | Callable (modérateur) | Suspend (motif obligatoire) ou rétablit une annonce, dans son état précédent |
 | `setFeatured` / `recordView` | Callable | Mise à la une dans la limite du plan ; compteur de vues des fiches |
 | `setUserRole` | Callable (admin) | Donne ou retire un rôle (custom claim), par compte ou par adresse e-mail. Adresse sans compte ou non confirmée : le rôle est mis en attente |
+| `findStaffCandidate` | Callable (admin) | Dit si une adresse e-mail correspond à un compte (nom, adresse confirmée, rôle actuel ou en attente), avant de donner un rôle |
 | `claimStaffInvite` | Callable | Appelée par le back-office : donne à la personne connectée le rôle qui l'attend, si son adresse est confirmée |
 | `createBookingRequest` | Callable | Valide les dates et la capacité, calcule l'estimation, fixe `expiresAt` à +48 h, notifie l'hôtel |
 | `updateBookingStatus` | Callable | Vérifie la transition et les droits, notifie le client, écrit l'audit |

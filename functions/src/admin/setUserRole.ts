@@ -11,15 +11,26 @@ import { parseInput, requireAdmin, requireAuth } from "../shared/guards";
 import { notifyUser } from "../shared/notify";
 import { inviteRef } from "./staffInvites";
 
+const emailInput = z.string().trim().toLowerCase().pipe(z.email());
+
 export const SetUserRoleInput = z
   .object({
     uid: z.string().min(1).optional(),
-    email: z.string().trim().toLowerCase().pipe(z.email()).optional(),
+    email: emailInput.optional(),
     role: z.enum(["admin", "moderator", "none"]),
   })
   .refine((v) => (v.uid === undefined) !== (v.email === undefined), {
     message: "Indiquer soit l'identifiant, soit l'adresse e-mail.",
   });
+
+/** Compte portant cet identifiant ou cette adresse, ou `null` s'il n'existe pas. */
+function findUser(key: { uid: string } | { email: string }): Promise<UserRecord | null> {
+  const auth = getAuth();
+  return ("uid" in key ? auth.getUser(key.uid) : auth.getUserByEmail(key.email)).catch((e: { code?: string }) => {
+    if (e.code === "auth/user-not-found") return null;
+    throw e;
+  });
+}
 
 const roleOf = (user: UserRecord) => (user.customClaims?.role as string | undefined) ?? "none";
 
@@ -55,6 +66,30 @@ async function applyRole(user: UserRecord, role: StaffRole | "none", actorUid: s
 }
 
 /**
+ * Dit à un admin si une adresse e-mail correspond à un compte, avant qu'il
+ * donne un rôle. Réservé aux admins : ailleurs, une telle réponse permettrait
+ * de savoir qui est inscrit sur ZAKA.
+ */
+export const findStaffCandidate = onCall(async (request) => {
+  const adminUid = requireAdmin(request);
+  const { email } = parseInput(z.object({ email: emailInput }), request.data);
+
+  const [user, invite] = await Promise.all([findUser({ email }), inviteRef(email).get()]);
+  const pendingRole = (invite.get("role") as StaffRole | undefined) ?? null;
+  if (!user) return { exists: false, pendingRole };
+
+  const profile = await db.collection("users").doc(user.uid).get();
+  return {
+    exists: true,
+    displayName: (profile.get("displayName") as string | undefined) || user.displayName || "",
+    emailVerified: user.emailVerified,
+    role: roleOf(user),
+    isSelf: user.uid === adminUid,
+    pendingRole,
+  };
+});
+
+/**
  * Donne ou retire un rôle staff (custom claim `role`), à partir d'un compte
  * (`uid`) ou d'une adresse e-mail. Réservé aux admins. Un admin ne peut pas
  * modifier son propre rôle, pour éviter de se bloquer.
@@ -68,13 +103,7 @@ export const setUserRole = onCall(async (request) => {
   const adminUid = requireAdmin(request);
   const { uid, email, role } = parseInput(SetUserRoleInput, request.data);
 
-  const auth = getAuth();
-  const user = await (uid !== undefined ? auth.getUser(uid) : auth.getUserByEmail(email!)).catch(
-    (e: { code?: string }) => {
-      if (e.code === "auth/user-not-found") return null;
-      throw e;
-    },
-  );
+  const user = await findUser(uid !== undefined ? { uid } : { email: email! });
   if (!user && uid !== undefined) throw new HttpsError("not-found", "Utilisateur introuvable.");
   if (user?.uid === adminUid) {
     throw new HttpsError("failed-precondition", "Vous ne pouvez pas modifier votre propre rôle.");

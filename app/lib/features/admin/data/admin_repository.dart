@@ -33,6 +33,40 @@ enum OrgDecision { verify, reject, suspend, reinstate }
 /// pas encore de compte, ou n'a pas confirmé son adresse ; le rôle l'attend.
 enum RoleGrant { granted, pending }
 
+/// Ce que ZAKA sait d'une adresse e-mail, avant de lui donner un rôle.
+class StaffCandidate {
+  const StaffCandidate({
+    required this.exists,
+    this.displayName = '',
+    this.emailVerified = false,
+    this.role = 'none',
+    this.isSelf = false,
+    this.pendingRole,
+  });
+
+  factory StaffCandidate.fromMap(Map<String, dynamic> m) => StaffCandidate(
+    exists: m['exists'] == true,
+    displayName: m['displayName'] as String? ?? '',
+    emailVerified: m['emailVerified'] == true,
+    role: m['role'] as String? ?? 'none',
+    isSelf: m['isSelf'] == true,
+    pendingRole: m['pendingRole'] as String?,
+  );
+
+  final bool exists;
+  final String displayName;
+  final bool emailVerified;
+
+  /// Rôle actuel (`admin`, `moderator` ou `none`).
+  final String role;
+
+  /// Adresse de la personne connectée, qui ne peut pas changer son propre rôle.
+  final bool isSelf;
+
+  /// Rôle déjà en attente pour cette adresse.
+  final String? pendingRole;
+}
+
 /// Réponse du serveur à une personne connectée sans rôle.
 enum StaffAccess { granted, unverified, none }
 
@@ -169,6 +203,12 @@ class AdminRepository {
 
   Future<void> setRole(String uid, String role) =>
       _functions.httpsCallable('setUserRole').call<void>({'uid': uid, 'role': role});
+
+  /// Cherche le compte qui correspond à une adresse e-mail.
+  Future<StaffCandidate> findCandidate(String email) async {
+    final result = await _functions.httpsCallable('findStaffCandidate').call<Map<String, dynamic>>({'email': email});
+    return StaffCandidate.fromMap(result.data);
+  }
 
   /// Donne un rôle à partir d'une adresse e-mail, que la personne ait déjà un
   /// compte ou non.

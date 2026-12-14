@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -59,34 +61,82 @@ class GrantRoleCard extends ConsumerStatefulWidget {
 }
 
 class _GrantRoleCardState extends ConsumerState<GrantRoleCard> {
+  static final _emailFormat = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
+
   final _formKey = GlobalKey<FormState>();
   final _email = TextEditingController();
   String _role = 'moderator';
   bool _busy = false;
 
+  /// Vérification de l'adresse, lancée quand la saisie marque une pause.
+  Timer? _pause;
+  String _checked = '';
+  Future<StaffCandidate?>? _check;
+
   /// Dernière attribution réussie : adresse, rôle et effet.
   (String, String, RoleGrant)? _done;
 
+  String get _address => _email.text.trim().toLowerCase();
+
   @override
   void dispose() {
+    _pause?.cancel();
     _email.dispose();
     super.dispose();
   }
 
+  void _onEmailChanged(String _) {
+    final email = _address;
+    if (email == _checked) return;
+    _pause?.cancel();
+    setState(() {
+      _checked = '';
+      _check = null;
+      _done = null;
+    });
+    if (_emailFormat.hasMatch(email)) {
+      _pause = Timer(const Duration(milliseconds: 500), () => setState(() => _startCheck(email)));
+    }
+  }
+
+  /// `null` si la vérification échoue : elle informe, elle ne bloque pas.
+  void _startCheck(String email) {
+    _pause?.cancel();
+    _checked = email;
+    _check = ref
+        .read(adminRepositoryProvider)
+        .findCandidate(email)
+        .then<StaffCandidate?>((c) => c, onError: (_) => null);
+  }
+
   Future<void> _submit() async {
     if (_busy || !_formKey.currentState!.validate()) return;
-    final email = _email.text.trim().toLowerCase();
-    if (_role == 'admin' && !await _confirmAdmin(context, email)) return;
-    if (!mounted) return;
+    final email = _address;
+    final role = _role;
     setState(() {
       _busy = true;
       _done = null;
+      if (_checked != email) _startCheck(email);
     });
+    final candidate = await _check;
+    if (!mounted) return;
+    setState(() => _busy = false);
+    // L'encadré sous l'adresse explique déjà pourquoi il n'y a rien à faire.
+    if (candidate != null && (candidate.isSelf || candidate.role == role)) return;
+    if (candidate != null && !candidate.exists) {
+      if (!await _confirmUnknown(context, email, role)) return;
+    } else if (role == 'admin') {
+      if (!await _confirmAdmin(context, email)) return;
+    }
+    if (!mounted) return;
+    setState(() => _busy = true);
     try {
-      final grant = await ref.read(adminRepositoryProvider).grantRole(email, _role);
+      final grant = await ref.read(adminRepositoryProvider).grantRole(email, role);
       if (!mounted) return;
       setState(() {
-        _done = (email, _role, grant);
+        _done = (email, role, grant);
+        _checked = '';
+        _check = null;
         // Ne pas laisser « Administrateur » coché pour la personne suivante.
         _role = 'moderator';
       });
@@ -112,11 +162,31 @@ class _GrantRoleCardState extends ConsumerState<GrantRoleCard> {
             keyboardType: TextInputType.emailAddress,
             autocorrect: false,
             decoration: const InputDecoration(labelText: 'Adresse e-mail', prefixIcon: Icon(Icons.mail_outline)),
-            validator: (v) =>
-                RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch((v ?? '').trim()) ? null : 'Adresse e-mail invalide.',
+            validator: (v) => _emailFormat.hasMatch((v ?? '').trim()) ? null : 'Adresse e-mail invalide.',
+            onChanged: _onEmailChanged,
             onFieldSubmitted: (_) => _submit(),
           ),
         ),
+        if (_check != null) ...[
+          const SizedBox(height: 10),
+          FutureBuilder<StaffCandidate?>(
+            // Sans cette clé, le résultat de l'adresse précédente resterait affiché.
+            key: ValueKey(_checked),
+            future: _check,
+            builder: (context, snap) => snap.connectionState == ConnectionState.done
+                ? _CandidateCard(email: _checked, role: _role, candidate: snap.data)
+                : const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 8),
+                    child: Row(
+                      children: [
+                        SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)),
+                        SizedBox(width: 12),
+                        Expanded(child: Text("Vérification de l'adresse…")),
+                      ],
+                    ),
+                  ),
+          ),
+        ],
         const SizedBox(height: 8),
         RadioGroup<String>(
           groupValue: _role,
@@ -150,6 +220,70 @@ class _GrantRoleCardState extends ConsumerState<GrantRoleCard> {
           _GrantResult(email: email, role: role, grant: grant),
         ],
       ],
+    );
+  }
+}
+
+/// Résultat de la vérification, affiché sous l'adresse avant d'accorder le rôle.
+class _CandidateCard extends StatelessWidget {
+  const _CandidateCard({required this.email, required this.role, required this.candidate});
+
+  final String email;
+
+  /// Rôle choisi dans le formulaire.
+  final String role;
+  final StaffCandidate? candidate;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = candidate;
+    if (c == null) {
+      return const NoticeCard(
+        tone: Tone.neutral,
+        title: 'Vérification impossible',
+        text: 'Contrôlez votre connexion. Vous pouvez quand même accorder le rôle.',
+      );
+    }
+    final pending = c.pendingRole == null
+        ? ''
+        : ' Rôle déjà en attente : ${_roleLabels[c.pendingRole]!.toLowerCase()}.';
+    if (!c.exists) {
+      return NoticeCard(
+        tone: Tone.peach,
+        icon: Icons.person_off_outlined,
+        title: 'Aucun compte avec cette adresse',
+        text:
+            "L'adresse $email n'est pas inscrite sur ZAKA. Vérifiez l'orthographe. Si elle est juste, "
+            "le rôle attendra la première connexion de la personne.$pending",
+      );
+    }
+    final name = c.displayName.isEmpty ? email : c.displayName;
+    if (c.isSelf) {
+      return NoticeCard(
+        tone: Tone.neutral,
+        icon: Icons.person_outline,
+        title: "$name : c'est votre compte",
+        text: 'Vous ne pouvez pas modifier votre propre rôle.',
+      );
+    }
+    final current = c.role == 'none' ? '' : ' Rôle actuel : ${_roleLabels[c.role]!.toLowerCase()}.';
+    if (c.role == role) {
+      return NoticeCard(
+        tone: Tone.neutral,
+        icon: Icons.person_outline,
+        title: 'Compte trouvé : $name',
+        text: 'Cette personne est déjà ${_roleLabels[role]!.toLowerCase()}.',
+      );
+    }
+    // Comme sur le serveur : un rôle existant se change sans nouvelle confirmation.
+    final immediate = c.emailVerified || c.role != 'none';
+    return NoticeCard(
+      tone: immediate ? Tone.sage : Tone.peach,
+      icon: immediate ? Icons.check_circle_outline : Icons.mark_email_unread_outlined,
+      title: 'Compte trouvé : $name',
+      text: immediate
+          ? 'Le rôle sera actif tout de suite.$current'
+          : "Cette personne n'a pas encore confirmé son adresse e-mail : le rôle attendra qu'elle le fasse.$pending",
     );
   }
 }
@@ -223,6 +357,15 @@ Future<bool> _confirmAdmin(BuildContext context, String who) => _confirm(
   title: 'Donner tous les droits ?',
   text: "$who pourra tout faire dans l'administration, y compris retirer les autres administrateurs.",
   action: 'Nommer administrateur',
+);
+
+Future<bool> _confirmUnknown(BuildContext context, String email, String role) => _confirm(
+  context,
+  title: 'Aucun compte avec cette adresse',
+  text:
+      '$email\n\nVérifiez bien chaque lettre : la personne qui se connectera avec cette adresse sera '
+      "${_roleLabels[role]!.toLowerCase()}${role == 'admin' ? ", avec tous les droits dans l'administration" : ''}.",
+  action: 'Mettre le rôle en attente',
 );
 
 class _UserRoleTile extends ConsumerStatefulWidget {
