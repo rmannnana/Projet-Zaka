@@ -112,6 +112,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get continueWithGoogle => 'Continuer avec Google';
 
   @override
+  String get signUpTerms =>
+      'En créant un compte, par e-mail ou avec Google, vous acceptez les conditions d\'utilisation et la politique de confidentialité de ZAKA.';
+
+  @override
   String get forgotPassword => 'Mot de passe oublié ?';
 
   @override

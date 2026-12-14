@@ -292,6 +292,12 @@ abstract class AppLocalizations {
   /// **'Continuer avec Google'**
   String get continueWithGoogle;
 
+  /// No description provided for @signUpTerms.
+  ///
+  /// In fr, this message translates to:
+  /// **'En créant un compte, par e-mail ou avec Google, vous acceptez les conditions d\'utilisation et la politique de confidentialité de ZAKA.'**
+  String get signUpTerms;
+
   /// No description provided for @forgotPassword.
   ///
   /// In fr, this message translates to:

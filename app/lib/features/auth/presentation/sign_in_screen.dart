@@ -10,13 +10,16 @@ import '../data/auth_repository.dart';
 
 /// Connexion et inscription : e-mail avec mot de passe, ou compte Google.
 class SignInScreen extends ConsumerStatefulWidget {
-  const SignInScreen({super.key, this.redirectTo, this.signUp = false});
+  const SignInScreen({super.key, this.redirectTo, this.signUp = false, this.showTerms = true});
 
   /// Page à ouvrir une fois connecté. Sans elle, on revient à la page précédente.
   final String? redirectTo;
 
   /// Ouvre sur la création de compte (visiteur qui veut réserver, contacter…).
   final bool signUp;
+
+  /// Rappel des conditions et de la confidentialité (inutile dans le back-office).
+  final bool showTerms;
 
   @override
   ConsumerState<SignInScreen> createState() => _SignInScreenState();
@@ -102,6 +105,17 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               if (_googleError != null) ...[
                 const SizedBox(height: 8),
                 Text(_googleError!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              ],
+              if (widget.showTerms) ...[
+                const SizedBox(height: 20),
+                Text(l10n.signUpTerms, textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  children: [
+                    TextButton(onPressed: () => context.push('/cgu'), child: Text(l10n.legalTerms)),
+                    TextButton(onPressed: () => context.push('/confidentialite'), child: Text(l10n.legalPrivacy)),
+                  ],
+                ),
               ],
             ],
           ),

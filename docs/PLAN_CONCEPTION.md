@@ -160,7 +160,7 @@ erDiagram
 > - `Money` = `{ amount: int, currency: "XOF" }`
 > - Toutes les dates sont des `Timestamp`
 > - Chaque document a `createdAt` et `updatedAt`
-> - Les champs marqués 🔒 sont écrits uniquement par les Cloud Functions
+> - Les champs marqués « (protégé) » sont écrits uniquement par les Cloud Functions
 
 ### 4.1 Comptes et organisations
 
@@ -170,10 +170,10 @@ erDiagram
 | displayName, email, phone, photoUrl | string | `phone` : numéro de contact facultatif, jamais vérifié |
 | country | string | code pays UEMOA (`BF` par défaut, `CI`, `SN`…) |
 | locale | string | `fr` |
-| orgIds | string[] | 🔒 organisations dont l'utilisateur est membre |
+| orgIds | string[] | (protégé) organisations dont l'utilisateur est membre |
 | fcmTokens | string[] | appareils pour les notifications push |
-| status | enum | `active` · `suspended` 🔒 |
-| staffRole | string? | 🔒 copie lisible du custom claim (`admin` · `moderator`), pour lister l'équipe |
+| status | enum | `active` · `suspended` (protégé) |
+| staffRole | string? | (protégé) copie lisible du custom claim (`admin` · `moderator`), pour lister l'équipe |
 
 - `users/{uid}/favorites/{targetId}` → `{ targetType: hotel|property|project, addedAt }`
 - `users/{uid}/notifications/{id}` → `{ title, body, link, read }`
@@ -185,11 +185,11 @@ erDiagram
 | name, description, logoUrl | string | |
 | contact | map | téléphone, e-mail, adresse, ville, pays |
 | legal | map | `{ ifuNumber, rccmNumber, representativeName }` |
-| verification.status | enum | 🔒 `draft` · `pending` · `verified` · `rejected` · `suspended` |
+| verification.status | enum | (protégé) `draft` · `pending` · `verified` · `rejected` · `suspended` |
 | verification.documents | map | `{ ifu, rccm, proofOfAddress }` : chemins Storage privés (vide pour un particulier) |
-| verification.submittedAt / reviewedBy / reviewedAt / note | | 🔒 |
-| createdBy | string | 🔒 uid du créateur |
-| subscriptionId | string? | 🔒 abonnement en cours |
+| verification.submittedAt / reviewedBy / reviewedAt / note | | (protégé) |
+| createdBy | string | (protégé) uid du créateur |
+| subscriptionId | string? | (protégé) abonnement en cours |
 
 - `organizations/{orgId}/members/{uid}` → `{ role: owner|editor, addedAt }`
 
@@ -211,7 +211,7 @@ erDiagram
 | active | bool | |
 | updatedBy | string | admin auteur du changement (aussi tracé dans `auditLogs`) |
 
-**`commissions/{id}`** 🔒 : le registre des commissions dues
+**`commissions/{id}`** (protégé) : le registre des commissions dues
 | Champ | Type | Note |
 |---|---|---|
 | orgId | string | |
@@ -232,7 +232,7 @@ erDiagram
 
 Un plan **« Gratuit »** (identifiant `free`, créé par `npm run seed-billing`) s'applique à tout compte sans abonnement payant en cours : il reste à 0 FCFA, actif et ouvert à tous.
 
-**`subscriptions/{id}`** 🔒 → `{ orgId, orgName, planId, planSnapshot, status: active|expired|cancelled, currentPeriodStart, currentPeriodEnd, lastPaymentId, renewalReminderSentAt, replacedBy }`
+**`subscriptions/{id}`** (protégé) → `{ orgId, orgName, planId, planSnapshot, status: active|expired|cancelled, currentPeriodStart, currentPeriodEnd, lastPaymentId, renewalReminderSentAt, replacedBy }`
 
 Règles des abonnements (phase 2) :
 - seul un **propriétaire** d'un compte **vérifié** souscrit, à un plan qui correspond à son type de compte ;
@@ -245,7 +245,7 @@ Règles des commissions (phase 2) :
 - la date de fin d'une règle est exclue ; le pourcentage est arrondi au franc près ;
 - registre : `due` → `invoiced` → `paid`, ou `waived` (offerte, avec motif). `paid` et `waived` sont définitifs ; une facture peut être annulée (`invoiced` → `due`).
 
-**`payments/{id}`** 🔒
+**`payments/{id}`** (protégé)
 | Champ | Type | Note |
 |---|---|---|
 | provider | enum | `simulation` (MVP) · `cinetpay` (phase 6) |
@@ -272,9 +272,9 @@ En mode simulation, l'app affiche un écran de paiement factice avec un bandeau 
 | amenities | string[] | codes du catalogue (wifi, piscine…) |
 | stars | int? | |
 | rules | map | heures d'arrivée et de départ, animaux, politique d'annulation **de l'hôtel** |
-| minPricePerNight | Money | 🔒 dénormalisé depuis les chambres, sert aux filtres |
-| featured | bool | 🔒 mise en avant selon l'abonnement |
-| status | enum | `draft` · `published` · `inactive` · `suspended` (le dernier est 🔒, posé par l'admin) |
+| minPricePerNight | Money | (protégé) dénormalisé depuis les chambres, sert aux filtres |
+| featured | bool | (protégé) mise en avant selon l'abonnement |
+| status | enum | `draft` · `published` · `inactive` · `suspended` (le dernier est protégé, posé par l'admin) |
 
 **`hotels/{hotelId}/roomTypes/{roomTypeId}`**
 | Champ | Type |
@@ -303,10 +303,10 @@ En mode simulation, l'app affiche un écran de paiement factice avec un bandeau 
 | adults, children, rooms | int | |
 | estimatedTotal | Money | estimation affichée au client |
 | message | string | |
-| status | enum | voir le cycle de vie ci-dessous 🔒 |
-| expiresAt | Timestamp | 🔒 `createdAt + 48 h` |
-| paymentStatus | enum | 🔒 `unpaid` · `paid_simulated` · `paid` |
-| statusHistory | array | 🔒 `{ status, by, at, note }` |
+| status | enum | voir le cycle de vie ci-dessous (protégé) |
+| expiresAt | Timestamp | (protégé) `createdAt + 48 h` |
+| paymentStatus | enum | (protégé) `unpaid` · `paid_simulated` · `paid` |
+| statusHistory | array | (protégé) `{ status, by, at, note }` |
 
 - `bookingRequests/{id}/messages/{msgId}` → `{ fromUid, text, at }` : échanges de précisions entre le client et l'hôtel.
 
@@ -338,11 +338,11 @@ Une fois la demande `accepted`, le client peut payer en ligne (simulé au MVP) o
 | conditions | map | caution, avance de loyer, frais d'agence… |
 | photos | string[] | |
 | projectId?, unitId? | string | si le bien est un lot d'un programme |
-| featured | bool | 🔒 |
+| featured | bool | (protégé) |
 | status | enum | `draft` · `pending_review` · `published` · `rejected` · `under_offer` · `rented` · `sold` · `inactive` · `suspended` |
-| moderation | map | 🔒 `{ reviewedBy, reviewedAt, reason }` : décision d'approbation ou de refus |
-| inspection | map? | 🔒 `{ id, status }` : visite sur place demandée (`requested`) ou faite (`done`) ; effacé à la décision |
-| submittedAt | timestamp | 🔒 date d'envoi pour approbation |
+| moderation | map | (protégé) `{ reviewedBy, reviewedAt, reason }` : décision d'approbation ou de refus |
+| inspection | map? | (protégé) `{ id, status }` : visite sur place demandée (`requested`) ou faite (`done`) ; effacé à la décision |
+| submittedAt | timestamp | (protégé) date d'envoi pour approbation |
 
 **Cycle d'un bien à louer ou à vendre** (tous les publieurs)
 ```
@@ -392,9 +392,9 @@ Un administrateur approuve ou refuse. Tant que le bien est en attente, l'équipe
 |---|---|
 | `reports/{id}` | Signalements : `{ targetType, targetId, reporterUid, reason, status: open|resolved|dismissed }` |
 | `catalog/cities`, `catalog/amenities`, `catalog/propertyTypes` | Listes de référence gérées par l'admin (villes des 8 pays UEMOA, Burkina Faso en tête) |
-| `deletionRequests/{id}` | Demandes de suppression de données : `{ uid, requestedAt, status: pending|done|refused, processedBy, processedAt, note }` 🔒 pour tout sauf la création |
-| `auditLogs/{id}` | 🔒 `{ actorUid, action, targetRef, before, after, at }` pour les opérations sensibles, y compris chaque modification de commission ou d'abonnement |
-| `disputeExports/{id}` | 🔒 trace des exports de dossier faits pour un litige : `{ requestedBy, targetRef, reason, fileUrl, at }` |
+| `deletionRequests/{id}` | Demandes de suppression de données : `{ uid, requestedAt, status: pending|done|refused, processedBy, processedAt, note }` (protégé) pour tout sauf la création |
+| `auditLogs/{id}` | (protégé) `{ actorUid, action, targetRef, before, after, at }` pour les opérations sensibles, y compris chaque modification de commission ou d'abonnement |
+| `disputeExports/{id}` | (protégé) trace des exports de dossier faits pour un litige : `{ requestedBy, targetRef, reason, fileUrl, at }` |
 | `config/app` | Version minimale de l'app, messages d'information, durée d'expiration des demandes (`bookingExpiryHours: 48`) |
 
 ### 4.6 Modules en stand-by (réservés, non développés)
@@ -426,62 +426,62 @@ Le détail des champs figure dans la version précédente du plan et sera repris
 ### 5.1 Visiteur / Client
 | Fonctionnalité | MVP |
 |---|:-:|
-| Inscription et connexion (e-mail et mot de passe, Google) | ✅ |
-| Recherche d'hôtels : ville, dates, personnes, prix, équipements | ✅ |
-| Recherche de biens : location/vente, type, ville/quartier, budget, pièces | ✅ |
-| Fiches détaillées (hôtel, bien, programme) avec galerie et carte | ✅ |
-| Demande de réservation hôtel, avec le délai de réponse de 48 h affiché | ✅ |
-| Paiement en ligne d'une réservation acceptée (**simulé**) | ✅ |
-| Demande de contact, de visite ou d'information sur un bien | ✅ |
-| Suivi des demandes et messagerie avec le pro | ✅ |
-| Favoris | ✅ |
-| Notifications push et e-mail | ✅ |
-| Signaler une annonce | ✅ |
-| Supprimer son compte et demander l'effacement de ses données personnelles (exigé aussi par Google Play) | ✅ |
+| Inscription et connexion (e-mail et mot de passe, Google) | Fait |
+| Recherche d'hôtels : ville, dates, personnes, prix, équipements | Fait |
+| Recherche de biens : location/vente, type, ville/quartier, budget, pièces | Fait |
+| Fiches détaillées (hôtel, bien, programme) avec galerie et carte | Fait |
+| Demande de réservation hôtel, avec le délai de réponse de 48 h affiché | Fait |
+| Paiement en ligne d'une réservation acceptée (**simulé**) | Fait |
+| Demande de contact, de visite ou d'information sur un bien | Fait |
+| Suivi des demandes et messagerie avec le pro | Fait |
+| Favoris | Fait |
+| Notifications push et e-mail | Fait |
+| Signaler une annonce | Fait |
+| Supprimer son compte et demander l'effacement de ses données personnelles (exigé aussi par Google Play) | Fait |
 | Paiement réel via CinetPay | Phase 6 |
 
 ### 5.2 Espace Hôtel
 | Fonctionnalité | MVP |
 |---|:-:|
-| Créer le compte pro et déposer IFU, RCCM et justificatif de résidence | ✅ |
-| Gérer les membres (owner, editor) | ✅ |
-| Fiche hôtel : infos, photos, équipements, règles | ✅ |
-| Types de chambres : prix, capacité, photos, activer/désactiver | ✅ |
-| Offres spéciales | ✅ |
-| Calendrier des disponibilités déclarées | ✅ |
-| Recevoir les demandes : accepter, refuser, demander des précisions (avec un rappel avant l'expiration à 48 h) | ✅ |
-| Choisir un abonnement (paiement **simulé**) | ✅ |
-| Voir ses commissions dues | ✅ |
-| Historique et statistiques de base (vues, demandes, taux d'acceptation) | ✅ |
+| Créer le compte pro et déposer IFU, RCCM et justificatif de résidence | Fait |
+| Gérer les membres (owner, editor) | Fait |
+| Fiche hôtel : infos, photos, équipements, règles | Fait |
+| Types de chambres : prix, capacité, photos, activer/désactiver | Fait |
+| Offres spéciales | Fait |
+| Calendrier des disponibilités déclarées | Fait |
+| Recevoir les demandes : accepter, refuser, demander des précisions (avec un rappel avant l'expiration à 48 h) | Fait |
+| Choisir un abonnement (paiement **simulé**) | Fait |
+| Voir ses commissions dues | Fait |
+| Historique et statistiques de base (vues, demandes, taux d'acceptation) | Fait |
 
 ### 5.3 Espace Immobilier (propriétaire, agence, promoteur)
 | Fonctionnalité | MVP |
 |---|:-:|
-| Agence ou promoteur : compte pro et vérification (IFU, RCCM, justificatif de résidence) | ✅ |
-| Particulier : inscription sans document | ✅ |
-| Publier, modifier et changer le statut des biens (loué, vendu…) | ✅ |
-| Biens à louer ou à vendre : suivre l'approbation de ses annonces (en attente, visite sur place prévue, publiée, refusée avec motif) | ✅ |
-| Programmes immobiliers et leurs lots (promoteur) | ✅ |
-| Gérer les demandes de contact et de visite | ✅ |
-| Choisir un abonnement (paiement **simulé**) | ✅ |
-| Statistiques de base par annonce | ✅ |
+| Agence ou promoteur : compte pro et vérification (IFU, RCCM, justificatif de résidence) | Fait |
+| Particulier : inscription sans document | Fait |
+| Publier, modifier et changer le statut des biens (loué, vendu…) | Fait |
+| Biens à louer ou à vendre : suivre l'approbation de ses annonces (en attente, visite sur place prévue, publiée, refusée avec motif) | Fait |
+| Programmes immobiliers et leurs lots (promoteur) | Fait |
+| Gérer les demandes de contact et de visite | Fait |
+| Choisir un abonnement (paiement **simulé**) | Fait |
+| Statistiques de base par annonce | Fait |
 | Achat échelonné, investissement participatif | Stand-by |
 
 ### 5.4 Administration ZAKA (Flutter Web, site séparé)
 | Fonctionnalité | MVP |
 |---|:-:|
-| File de vérification des comptes pros : consulter les pièces, valider, refuser avec motif, suspendre | ✅ |
-| **File d'approbation des biens à louer ou à vendre** : demander une visite sur place et consigner le compte rendu (collaborateurs), approuver ou refuser avec motif (administrateurs) | ✅ |
-| Traitement des demandes de suppression de données | ✅ |
-| Traitement des signalements, suspension d'annonces | ✅ |
-| Gestion des utilisateurs et des rôles | ✅ |
-| **Commissions** : créer et modifier les règles (taux par défaut et par partenaire, dates de validité) | ✅ |
-| **Abonnements** : créer et modifier les plans, voir les abonnements actifs | ✅ |
-| Registre des commissions dues par partenaire | ✅ |
-| **Export du dossier d'une demande** (historique, messages, dates) pour un litige | ✅ |
-| Catalogues : villes, équipements, types de biens | ✅ |
-| Tableau de bord : comptes, annonces, demandes, commissions | ✅ |
-| Journal d'activité (audit) | ✅ |
+| File de vérification des comptes pros : consulter les pièces, valider, refuser avec motif, suspendre | Fait |
+| **File d'approbation des biens à louer ou à vendre** : demander une visite sur place et consigner le compte rendu (collaborateurs), approuver ou refuser avec motif (administrateurs) | Fait |
+| Traitement des demandes de suppression de données | Fait |
+| Traitement des signalements, suspension d'annonces | Fait |
+| Gestion des utilisateurs et des rôles | Fait |
+| **Commissions** : créer et modifier les règles (taux par défaut et par partenaire, dates de validité) | Fait |
+| **Abonnements** : créer et modifier les plans, voir les abonnements actifs | Fait |
+| Registre des commissions dues par partenaire | Fait |
+| **Export du dossier d'une demande** (historique, messages, dates) pour un litige | Fait |
+| Catalogues : villes, équipements, types de biens | Fait |
+| Tableau de bord : comptes, annonces, demandes, commissions | Fait |
+| Journal d'activité (audit) | Fait |
 
 ---
 
@@ -544,12 +544,12 @@ Le détail des champs figure dans la version précédente du plan et sera repris
 
 | Phase | Contenu | Livrable |
 |---|---|---|
-| **0. Setup** ✅ (déployée sur `zaka-dev-01`) | Comptes et projets ([MISE_EN_PLACE.md](MISE_EN_PLACE.md)), flavors, CI, structure du code, design system, i18n | App vide déployée en dev |
-| **1. Socle** ✅ (déployée sur `zaka-dev-01`) | Auth, profils, organisations, vérification pro (IFU, RCCM, justificatif), comptes particuliers, rôles, catalogues, admin de base, signalements, suppression de compte. *La file de validation des annonces de particuliers arrive avec les annonces (phase 4)* | Un pro peut créer son compte et se faire valider |
-| **2. Facturation (simulée)** ✅ (déployée sur `zaka-dev-01`) | Plans d'abonnement et règles de commission éditables dans l'admin, paiement simulé, registre des commissions | L'admin pilote les tarifs sans développeur |
-| **3. Hôtellerie** ✅ (déployée sur `zaka-dev-01`) | Fiche hôtel, chambres, offres, disponibilités, recherche, demandes avec expiration à 48 h, paiement simulé, notifications | Parcours de réservation complet |
-| **4. Immobilier** ✅ (déployée sur `zaka-dev-01`) | Biens, programmes et lots, recherche, leads, visites, espace pro, approbation des biens à louer ou à vendre (avec visite sur place) | Parcours immobilier complet |
-| **5. Lancement MVP** ◐ (partie code faite : CGU dans l'app, push, App Check prêt, procédure de sauvegarde) | Tests utilisateurs, sécurité, sauvegardes, statistiques, mise en ligne des CGU et de la politique de confidentialité, publication sur les stores et le web | **Lancement MVP** (focus Burkina Faso) |
+| **0. Setup** : fait (déployée sur `zaka-dev-01`) | Comptes et projets ([MISE_EN_PLACE.md](MISE_EN_PLACE.md)), flavors, CI, structure du code, design system, i18n | App vide déployée en dev |
+| **1. Socle** : fait (déployée sur `zaka-dev-01`) | Auth, profils, organisations, vérification pro (IFU, RCCM, justificatif), comptes particuliers, rôles, catalogues, admin de base, signalements, suppression de compte. *La file de validation des annonces de particuliers arrive avec les annonces (phase 4)* | Un pro peut créer son compte et se faire valider |
+| **2. Facturation (simulée)** : fait (déployée sur `zaka-dev-01`) | Plans d'abonnement et règles de commission éditables dans l'admin, paiement simulé, registre des commissions | L'admin pilote les tarifs sans développeur |
+| **3. Hôtellerie** : fait (déployée sur `zaka-dev-01`) | Fiche hôtel, chambres, offres, disponibilités, recherche, demandes avec expiration à 48 h, paiement simulé, notifications | Parcours de réservation complet |
+| **4. Immobilier** : fait (déployée sur `zaka-dev-01`) | Biens, programmes et lots, recherche, leads, visites, espace pro, approbation des biens à louer ou à vendre (avec visite sur place) | Parcours immobilier complet |
+| **5. Lancement MVP** : en cours (partie code faite : CGU dans l'app, push, App Check prêt, procédure de sauvegarde) | Tests utilisateurs, sécurité, sauvegardes, statistiques, mise en ligne des CGU et de la politique de confidentialité, publication sur les stores et le web | **Lancement MVP** (focus Burkina Faso) |
 | **6. Paiements réels** | Intégration CinetPay (Mobile Money + carte), webhooks, rapprochement | Paiement réel activé par Remote Config |
 | **Stand-by** | Achat échelonné, investissement participatif | À relancer après validation juridique |
 

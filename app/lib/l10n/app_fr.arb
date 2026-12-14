@@ -40,6 +40,7 @@
   "save": "Enregistrer",
   "cancel": "Annuler",
   "continueWithGoogle": "Continuer avec Google",
+  "signUpTerms": "En créant un compte, par e-mail ou avec Google, vous acceptez les conditions d'utilisation et la politique de confidentialité de ZAKA.",
   "forgotPassword": "Mot de passe oublié ?",
   "passwordResetSent": "Si un compte existe avec cette adresse, vous allez recevoir un e-mail pour choisir un nouveau mot de passe.",
   "accountEditName": "Modifier mon nom",

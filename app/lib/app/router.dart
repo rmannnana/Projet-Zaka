@@ -307,7 +307,7 @@ final adminRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/journal', builder: (_, _) => const AuditScreen()),
         ],
       ),
-      GoRoute(path: '/connexion', builder: (_, _) => const SignInScreen(redirectTo: '/')),
+      GoRoute(path: '/connexion', builder: (_, _) => const SignInScreen(redirectTo: '/', showTerms: false)),
       GoRoute(path: '/interdit', builder: (_, _) => const AdminForbiddenScreen()),
       GoRoute(
         path: '/chargement',
