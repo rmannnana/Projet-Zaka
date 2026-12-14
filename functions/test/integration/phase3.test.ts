@@ -42,7 +42,7 @@ let propertyId: string;
 
 async function verifiedOrg(c: Client, data: object) {
   const ref = adminDb.collection("organizations").doc();
-  await ref.set({ contact: { phone: "+22670000009", city: "Ouagadougou", country: "BF" }, ...data });
+  await ref.set({ contact: { city: "Ouagadougou", country: "BF" }, ...data });
   await ref.collection("members").doc(c.uid).set({ role: "owner" });
   return ref.id;
 }

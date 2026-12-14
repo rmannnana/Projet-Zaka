@@ -4,6 +4,7 @@ import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { writeAudit } from "../shared/audit";
 import { db } from "../shared/config";
 import { parseInput, requireAuth } from "../shared/guards";
+import { orgPrivateRef, splitContact } from "./privateDetails";
 import { CreateOrganizationInput, initialVerificationStatus } from "./schema";
 
 /** Crée une organisation dont l'appelant devient propriétaire (owner). */
@@ -24,14 +25,14 @@ export const createOrganization = onCall(async (request) => {
   }
 
   const verificationStatus = initialVerificationStatus(input.type);
+  const contact = splitContact(input.contact);
   const orgRef = db.collection("organizations").doc();
   const org = {
     type: input.type,
     name: input.name,
     description: input.description,
-    contact: input.contact,
-    ...(input.legal ? { legal: input.legal } : {}),
-    verification: { status: verificationStatus, documents: {} },
+    contact: contact.public,
+    verification: { status: verificationStatus },
     createdBy: uid,
     createdAt: FieldValue.serverTimestamp(),
     updatedAt: FieldValue.serverTimestamp(),
@@ -39,6 +40,12 @@ export const createOrganization = onCall(async (request) => {
 
   const batch = db.batch();
   batch.set(orgRef, org);
+  batch.set(orgPrivateRef(orgRef.id), {
+    contact: contact.private,
+    ...(input.legal ? { legal: input.legal } : {}),
+    verification: { documents: {} },
+    updatedAt: FieldValue.serverTimestamp(),
+  });
   batch.set(orgRef.collection("members").doc(uid), {
     role: "owner",
     displayName: request.auth?.token.name ?? null,

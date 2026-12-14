@@ -223,10 +223,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get contactEmail => 'E-mail de contact (facultatif)';
 
   @override
+  String get contactPrivacy =>
+      'Le téléphone, l\'e-mail et l\'adresse ne sont jamais publiés : seules votre équipe et l\'équipe ZAKA les voient.';
+
+  @override
   String get orgNotFound => 'Espace introuvable.';
 
   @override
-  String get orgEditProfile => 'Profil public';
+  String get orgEditProfile => 'Profil de l\'espace';
 
   @override
   String get orgMembers => 'Membres';

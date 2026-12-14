@@ -104,12 +104,9 @@ class OrgReviewScreen extends ConsumerWidget {
       data: (org) {
         if (org == null) return const Center(child: Text('Compte introuvable.'));
         final v = org.verification;
-        final legal = org.legal ?? const OrgLegal();
-        final docs = {
-          DocumentKind.ifu: v.documents.ifu,
-          DocumentKind.rccm: v.documents.rccm,
-          DocumentKind.proofOfAddress: v.documents.proofOfAddress,
-        };
+        final details = ref.watch(orgDetailsProvider(orgId)).value ?? const OrgDetails();
+        final legal = details.legal;
+        final docs = {for (final kind in DocumentKind.values) kind: details.review.documents.path(kind)};
 
         return ListView(
           padding: const EdgeInsets.all(20),
@@ -152,16 +149,16 @@ class OrgReviewScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            if (v.note != null) ...[
-              NoticeCard(title: 'Dernier motif', text: v.note!, icon: Icons.comment_outlined, tone: Tone.peach),
+            if (details.review.note != null) ...[
+              NoticeCard(title: 'Dernier motif', text: details.review.note!, icon: Icons.comment_outlined, tone: Tone.peach),
               const SizedBox(height: 12),
             ],
             _Section('Profil', [
               _Field('Type', org.type.label(l10n)),
               _Field('Ville', '${org.contact.city} (${org.contact.country})'),
-              _Field('Adresse', org.contact.address),
-              _Field('Téléphone', org.contact.phone),
-              _Field('E-mail', org.contact.email),
+              _Field('Adresse', details.contact.address),
+              _Field('Téléphone', details.contact.phone),
+              _Field('E-mail', details.contact.email),
               _Field('Présentation', org.description),
               _Field('Créé le', org.createdAt == null ? null : _date.format(org.createdAt!)),
             ]),

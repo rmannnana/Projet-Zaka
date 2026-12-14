@@ -22,7 +22,7 @@ val dartDefines: Map<String, String> =
         ?.associate { it[0] to it[1] }
         ?: emptyMap()
 
-// APK à partager (--dart-define=ENV_MARKS=false) : nom « ZAKA » et version sans suffixe.
+// ENV_MARKS=false (config/dev.json) : nom « ZAKA » et version sans suffixe.
 // Le bandeau « DEV » est retiré côté Dart par la même option (lib/app/flavor.dart).
 val envMarks = dartDefines["ENV_MARKS"] != "false"
 

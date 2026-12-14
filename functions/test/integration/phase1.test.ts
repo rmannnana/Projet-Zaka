@@ -2,7 +2,7 @@ import { addDoc, collection, doc, serverTimestamp, updateDoc } from "firebase/fi
 import { ref, uploadBytes } from "firebase/storage";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { adminAuth, adminDb, client, closeClients, errorCode, type Client } from "./support";
+import { adminAuth, adminDb, client, closeClients, errorCode, suffix, type Client } from "./support";
 
 // Parcours complet de la phase 1 sur les émulateurs (Auth, Firestore, Storage, Functions).
 // Lancer avec : npm run test:integration
@@ -44,6 +44,7 @@ describe("vérification d'un compte pro", () => {
     orgId = result.orgId as string;
     const org = await adminDb.doc(`organizations/${orgId}`).get();
     expect(org.get("verification.status")).toBe("draft");
+    expect(org.get("contact")).toEqual({ city: "Ouagadougou", country: "BF" });
   });
 
   it("le dossier est refusé tant que les données légales manquent", async () => {
@@ -54,7 +55,7 @@ describe("vérification d'un compte pro", () => {
   });
 
   it("un dossier complet passe en attente et les pièces sont verrouillées", async () => {
-    await updateDoc(doc(ali.db, `organizations/${orgId}`), {
+    await updateDoc(doc(ali.db, `organizations/${orgId}/private/details`), {
       legal: { ifuNumber: "00012345A", rccmNumber: "BF-OUA-2026-B-1234", representativeName: "Ali Ouédraogo" },
     });
     const documents = await uploadDossier(ali, orgId);
@@ -80,6 +81,15 @@ describe("vérification d'un compte pro", () => {
     await ali.call("submitOrgVerification", { orgId, documents });
     expect(await modo.call("reviewOrg", { orgId, decision: "verify" })).toEqual({ status: "verified" });
 
+    // Rien de privé dans le document public ; pièces et décision dans la partie privée.
+    const org = (await adminDb.doc(`organizations/${orgId}`).get()).data()!;
+    expect(org.legal).toBeUndefined();
+    expect(Object.keys(org.verification).sort()).toEqual(["status", "submittedAt"]);
+    const details = (await adminDb.doc(`organizations/${orgId}/private/details`).get()).data()!;
+    expect(details.contact).toEqual({ phone: "+22670000000" });
+    expect(details.legal.ifuNumber).toBe("00012345A");
+    expect(details.verification).toMatchObject({ documents, reviewedBy: modo.uid, note: null });
+
     const audit = await adminDb.collection("auditLogs").where("targetRef", "==", `organizations/${orgId}`).get();
     const actions = audit.docs.map((d) => d.get("action"));
     expect(actions).toEqual(
@@ -99,7 +109,9 @@ describe("particulier", () => {
     const { orgId: ownerOrg } = await awa.call("createOrganization", input);
     const org = await adminDb.doc(`organizations/${ownerOrg}`).get();
     expect(org.get("verification.status")).toBe("verified");
-    expect(org.get("contact.phone")).toBe("+2250701020304");
+    expect(org.get("contact.phone")).toBeUndefined();
+    const details = await adminDb.doc(`organizations/${ownerOrg}/private/details`).get();
+    expect(details.get("contact.phone")).toBe("+2250701020304");
     expect(await errorCode(awa.call("createOrganization", input))).toBe("functions/already-exists");
   });
 });
@@ -124,6 +136,51 @@ describe("membres et rôles", () => {
     await boss.call("setUserRole", { uid: modo.uid, role: "moderator" });
     expect((await adminAuth.getUser(modo.uid)).customClaims).toEqual({ role: "moderator" });
   });
+
+  it("par e-mail : le rôle est immédiat si l'adresse est confirmée", async () => {
+    const zoe = await client("zoe");
+    await adminAuth.updateUser(zoe.uid, { emailVerified: true });
+    expect(await boss.call("setUserRole", { email: zoe.email.toUpperCase(), role: "admin" })).toEqual({
+      role: "admin",
+      status: "granted",
+    });
+    expect((await adminAuth.getUser(zoe.uid)).customClaims).toEqual({ role: "admin" });
+    expect((await adminDb.doc(`users/${zoe.uid}`).get()).get("staffRole")).toBe("admin");
+    // Déjà connectée : le back-office apprend le rôle et renouvelle le jeton.
+    expect(await zoe.call("claimStaffInvite")).toEqual({ status: "granted", role: "admin" });
+    expect(await errorCode(boss.call("setUserRole", { email: boss.email, role: "none" }))).toBe(
+      "functions/failed-precondition",
+    );
+  });
+
+  it("par e-mail : sans adresse confirmée, le rôle attend et n'est pas donné", async () => {
+    const email = `invite-${suffix}@exemple.bf`;
+    expect(await boss.call("setUserRole", { email, role: "moderator" })).toEqual({
+      role: "moderator",
+      status: "pending",
+      hasAccount: false,
+    });
+    // Quelqu'un s'inscrit avec cette adresse sans la confirmer : aucun droit.
+    const invited = await client("invite");
+    expect(invited.email).toBe(email);
+    expect(await invited.call("claimStaffInvite")).toEqual({ status: "unverified" });
+    expect((await adminAuth.getUser(invited.uid)).customClaims?.role).toBeUndefined();
+
+    await adminAuth.updateUser(invited.uid, { emailVerified: true });
+    expect(await invited.call("claimStaffInvite")).toEqual({ status: "granted", role: "moderator" });
+    expect((await adminAuth.getUser(invited.uid)).customClaims).toEqual({ role: "moderator" });
+    expect((await adminDb.collection("staffInvites").where("email", "==", email).get()).empty).toBe(true);
+  });
+
+  it("un rôle en attente s'annule, et personne d'autre ne l'obtient", async () => {
+    const email = `annule-${suffix}@exemple.bf`;
+    await boss.call("setUserRole", { email, role: "admin" });
+    expect(await boss.call("setUserRole", { email, role: "none" })).toMatchObject({ status: "cancelled" });
+    const cancelled = await client("annule");
+    await adminAuth.updateUser(cancelled.uid, { emailVerified: true });
+    expect(await cancelled.call("claimStaffInvite")).toEqual({ status: "none" });
+    expect(await errorCode(cancelled.call("setUserRole", { email, role: "admin" }))).toBe("functions/permission-denied");
+  });
 });
 
 describe("effacement des données personnelles", () => {
@@ -139,6 +196,14 @@ describe("effacement des données personnelles", () => {
   });
 
   it("efface le profil et le compte, et retire la personne du compte pro", async () => {
+    const own = (await moussa.call("createOrganization", {
+      type: "individual_owner",
+      name: "Moussa",
+      contact: { phone: "+22670000003", address: "Zone du Bois", city: "Ouagadougou" },
+    })).orgId as string;
+    await adminDb.collection("mail").add({ to: moussa.email, message: { subject: "Bonjour", text: "x" } });
+    await adminDb.collection("mail").add({ to: ali.email, message: { subject: "Bonjour", text: "x" } });
+
     const req = await addDoc(collection(moussa.db, "deletionRequests"), {
       uid: moussa.uid,
       status: "pending",
@@ -149,6 +214,10 @@ describe("effacement des données personnelles", () => {
     });
 
     expect((await adminDb.doc(`users/${moussa.uid}`).get()).exists).toBe(false);
+    expect((await adminDb.collection("mail").where("to", "==", moussa.email).get()).empty).toBe(true);
+    expect((await adminDb.collection("mail").where("to", "==", ali.email).get()).empty).toBe(false);
+    expect((await adminDb.doc(`organizations/${own}/private/details`).get()).get("contact")).toEqual({});
+    expect((await adminDb.doc(`organizations/${own}`).get()).get("contact")).toEqual({ country: "BF" });
     expect((await adminDb.doc(`organizations/${orgId}/members/${moussa.uid}`).get()).exists).toBe(false);
     expect(await errorCode(adminAuth.getUser(moussa.uid))).toBe("auth/user-not-found");
     expect((await adminDb.doc(`deletionRequests/${req.id}`).get()).get("status")).toBe("done");

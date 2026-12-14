@@ -4,17 +4,21 @@ import '../../../core/phone.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/organization.dart';
 
-/// Valeurs du formulaire de profil public d'un espace publieur.
+/// Valeurs du formulaire de profil d'un espace publieur.
 class OrgProfileValues {
   const OrgProfileValues({
     required this.name,
     required this.description,
     required this.contact,
+    required this.privateContact,
   });
 
   final String name;
   final String description;
   final OrgContact contact;
+
+  /// Téléphone, e-mail et adresse : jamais affichés au public.
+  final OrgPrivateContact privateContact;
 }
 
 /// Formulaire commun à la création et à la modification d'un espace.
@@ -42,10 +46,10 @@ class _OrgProfileFormState extends State<OrgProfileForm> {
   final _formKey = GlobalKey<FormState>();
   late final _name = TextEditingController(text: widget.initial.name);
   late final _description = TextEditingController(text: widget.initial.description);
-  late final _phone = TextEditingController(text: widget.initial.contact.phone);
-  late final _email = TextEditingController(text: widget.initial.contact.email);
+  late final _phone = TextEditingController(text: widget.initial.privateContact.phone);
+  late final _email = TextEditingController(text: widget.initial.privateContact.email);
   late final _city = TextEditingController(text: widget.initial.contact.city);
-  late final _address = TextEditingController(text: widget.initial.contact.address);
+  late final _address = TextEditingController(text: widget.initial.privateContact.address);
   late String _country = countryByCode(widget.initial.contact.country).code;
   bool _busy = false;
   String? _error;
@@ -69,12 +73,11 @@ class _OrgProfileFormState extends State<OrgProfileForm> {
       OrgProfileValues(
         name: _name.text.trim(),
         description: _description.text.trim(),
-        contact: OrgContact(
+        contact: OrgContact(city: _city.text.trim(), country: _country),
+        privateContact: OrgPrivateContact(
           phone: phone,
           email: _email.text.trim().isEmpty ? null : _email.text.trim(),
           address: _address.text.trim().isEmpty ? null : _address.text.trim(),
-          city: _city.text.trim(),
-          country: _country,
         ),
       ),
     );
@@ -153,6 +156,8 @@ class _OrgProfileFormState extends State<OrgProfileForm> {
             validator: (v) =>
                 (v != null && v.trim().isNotEmpty && !v.contains('@')) ? l10n.invalidEmail : null,
           ),
+          const SizedBox(height: 10),
+          Text(l10n.contactPrivacy, style: Theme.of(context).textTheme.bodySmall),
           if (_error != null) ...[
             const SizedBox(height: 12),
             Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),

@@ -105,12 +105,8 @@ class _ProfileStep extends ConsumerWidget {
           initial: OrgProfileValues(
             name: isIndividual ? (profile?.displayName ?? user?.displayName ?? '') : '',
             description: '',
-            contact: OrgContact(
-              phone: profile?.phone ?? '',
-              email: user?.email,
-              city: '',
-              country: profile?.country ?? 'BF',
-            ),
+            contact: OrgContact(country: profile?.country ?? 'BF'),
+            privateContact: OrgPrivateContact(phone: profile?.phone ?? '', email: user?.email),
           ),
           onSubmit: (values) async {
             try {
@@ -121,9 +117,9 @@ class _ProfileStep extends ConsumerWidget {
                       type: type,
                       name: values.name,
                       description: values.description,
-                      phone: values.contact.phone,
-                      email: values.contact.email,
-                      address: values.contact.address,
+                      phone: values.privateContact.phone,
+                      email: values.privateContact.email,
+                      address: values.privateContact.address,
                       city: values.contact.city,
                       country: values.contact.country,
                     ),

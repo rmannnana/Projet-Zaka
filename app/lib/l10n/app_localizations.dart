@@ -478,6 +478,12 @@ abstract class AppLocalizations {
   /// **'E-mail de contact (facultatif)'**
   String get contactEmail;
 
+  /// No description provided for @contactPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le téléphone, l\'e-mail et l\'adresse ne sont jamais publiés : seules votre équipe et l\'équipe ZAKA les voient.'**
+  String get contactPrivacy;
+
   /// No description provided for @orgNotFound.
   ///
   /// In fr, this message translates to:
@@ -487,7 +493,7 @@ abstract class AppLocalizations {
   /// No description provided for @orgEditProfile.
   ///
   /// In fr, this message translates to:
-  /// **'Profil public'**
+  /// **'Profil de l\'espace'**
   String get orgEditProfile;
 
   /// No description provided for @orgMembers.

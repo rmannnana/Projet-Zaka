@@ -3,7 +3,7 @@ import { onDocumentCreated } from "firebase-functions/v2/firestore";
 
 import { clientLink, hotelLink } from "../bookings/bookingFunctions";
 import { clientLeadLink, proLeadLink } from "../leads/leadFunctions";
-import { adminUrl } from "../shared/appConfig";
+import { adminLink } from "../shared/appConfig";
 import { db } from "../shared/config";
 import { excerpt } from "../shared/format";
 import { memberUids, notifyUser, staffUids } from "../shared/notify";
@@ -90,7 +90,7 @@ export const onReportCreated = onDocumentCreated("reports/{reportId}", async (ev
     notifyUser(batch, uid, {
       title: "Nouveau signalement",
       body: `${report.targetType} ${report.targetId} : ${report.reason}`,
-      link: `${adminUrl()}/signalements`,
+      link: adminLink("/signalements"),
     });
   }
   await batch.commit();

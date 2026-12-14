@@ -1,7 +1,7 @@
 import { FieldValue } from "firebase-admin/firestore";
 import { onDocumentUpdated, onDocumentWritten } from "firebase-functions/v2/firestore";
 
-import { adminUrl } from "../shared/appConfig";
+import { adminLink } from "../shared/appConfig";
 import { db } from "../shared/config";
 import { money } from "../shared/format";
 import { notifyUser, staffUids } from "../shared/notify";
@@ -27,7 +27,7 @@ export const onPropertyUpdated = onDocumentUpdated("properties/{propertyId}", as
       body:
         `${after.orgName ?? "Un publieur"} a modifié « ${listingTitle(after)} » : ` +
         "l'annonce est retirée du site jusqu'à votre décision.",
-      link: `${adminUrl()}/annonces`,
+      link: adminLink("/annonces"),
     });
   }
   await batch.commit();

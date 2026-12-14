@@ -83,6 +83,10 @@ règlent dans le back-office, menu *Facturation* (admins).
    ```
 3. Se déconnecter puis se reconnecter sur le back-office.
 
+Les rôles suivants se donnent dans le back-office, menu *Équipe et rôles*, avec l'adresse e-mail
+de la personne. Sans compte ou sans adresse confirmée, le rôle l'attend (`staffInvites`) : elle le
+reçoit en ouvrant le back-office avec une adresse confirmée (Google, ou lien reçu par e-mail).
+
 ## Tests
 
 ```bash
@@ -177,14 +181,14 @@ firebase deploy --only hosting -P dev
 
 ### APK Android à partager (sans passer par le Play Store)
 
-Depuis `app/`. L'APK utilise zaka-dev-01, mais sans les marques du mode dev :
-l'option `ENV_MARKS=false` retire le bandeau « DEV », le nom « ZAKA Dev » et le suffixe
-« -dev » de la version. L'identifiant est `com.zaka.zaka`, celui du Play Store (les APK
+Depuis `app/`. `config/dev.json` vise zaka-dev-01, la future production, sans les marques du
+mode dev : son option `ENV_MARKS: false` retire le bandeau « DEV », le nom « ZAKA Dev » et le
+suffixe « -dev » de la version (sites, APK et AAB). L'identifiant est `com.zaka.zaka`, celui du Play Store (les APK
 d'avant le 11/12/2026 portent l'ancien identifiant `com.zaka.app.dev` et s'installent à part).
 
 ```powershell
 cd app
-flutter build apk --release --flavor dev --dart-define-from-file=config/dev.json --dart-define=ENV_MARKS=false
+flutter build apk --release --flavor dev --dart-define-from-file=config/dev.json
 ```
 
 Le fichier est `app/build/app/outputs/flutter-apk/app-dev-release.apk` : renommez-le
@@ -192,8 +196,8 @@ Le fichier est `app/build/app/outputs/flutter-apk/app-dev-release.apk` : renomme
 `app/android/key.properties` existe, sinon avec la clé de debug. À l'installation, Android demande d'autoriser les sources inconnues et Play Protect
 peut afficher un avertissement. Les paiements restent simulés (bandeau « Mode test » au paiement).
 
-Sans `ENV_MARKS=false` (les `flutter run` et les sites web de dev), les marques restent visibles
-pour ne pas confondre les environnements.
+Sur les émulateurs (`flutter run` sans `config/dev.json`), les marques restent visibles pour ne
+pas confondre les environnements.
 
 ### AAB pour le Play Store
 
@@ -204,7 +208,7 @@ pour ne pas confondre les environnements.
 2. **Compiler** depuis `app/` (augmenter le `+N` de `version` dans `pubspec.yaml` à chaque envoi) :
 
    ```powershell
-   flutter build appbundle --release --flavor dev --dart-define-from-file=config/dev.json --dart-define=ENV_MARKS=false
+   flutter build appbundle --release --flavor dev --dart-define-from-file=config/dev.json
    ```
 
    Le fichier est `app/build/app/outputs/bundle/devRelease/app-dev-release.aab`. Vérifier qu'il est

@@ -21,6 +21,15 @@ enum DocumentKind {
   final String key;
 }
 
+extension DocumentPath on VerificationDocuments {
+  /// Chemin Storage de la pièce, ou null si elle n'a pas été fournie.
+  String? path(DocumentKind kind) => switch (kind) {
+    DocumentKind.ifu => ifu,
+    DocumentKind.rccm => rccm,
+    DocumentKind.proofOfAddress => proofOfAddress,
+  };
+}
+
 const allowedDocumentExtensions = ['pdf', 'jpg', 'jpeg', 'png', 'webp'];
 const maxDocumentBytes = 10 * 1024 * 1024;
 
@@ -81,6 +90,14 @@ class OrganizationRepository {
       .snapshots()
       .map((snap) => snap.exists ? fromDoc(snap, Organization.fromJson) : null);
 
+  DocumentReference<Map<String, dynamic>> _details(String orgId) =>
+      _orgs.doc(orgId).collection('private').doc('details');
+
+  /// Coordonnées, données légales et pièces (membres et équipe ZAKA).
+  Stream<OrgDetails> watchDetails(String orgId) => _details(
+    orgId,
+  ).snapshots().map((snap) => snap.exists ? fromDoc(snap, OrgDetails.fromJson) : const OrgDetails());
+
   /// Organisations dont l'utilisateur est membre (30 au plus, limite de `whereIn`).
   Stream<List<Organization>> watchMany(List<String> orgIds) {
     if (orgIds.isEmpty) return Stream.value(const []);
@@ -104,21 +121,29 @@ class OrganizationRepository {
     return result.data['orgId'] as String;
   }
 
-  /// Modifie le profil public (nom, description, contact).
+  /// Modifie le profil : nom, présentation et ville (publics), coordonnées (privées).
   Future<void> updateProfile(
     String orgId, {
     required String name,
     required String description,
     required OrgContact contact,
-  }) => _orgs.doc(orgId).update({
-    'name': name.trim(),
-    'description': description.trim(),
-    'contact': contact.toJson(),
-    'updatedAt': FieldValue.serverTimestamp(),
-  });
+    required OrgPrivateContact privateContact,
+  }) =>
+      (_db.batch()
+            ..update(_orgs.doc(orgId), {
+              'name': name.trim(),
+              'description': description.trim(),
+              'contact': contact.toJson(),
+              'updatedAt': FieldValue.serverTimestamp(),
+            })
+            ..update(_details(orgId), {
+              'contact': privateContact.toJson(),
+              'updatedAt': FieldValue.serverTimestamp(),
+            }))
+          .commit();
 
   /// Données légales : modifiables tant que le dossier n'est pas envoyé.
-  Future<void> updateLegal(String orgId, OrgLegal legal) => _orgs.doc(orgId).update({
+  Future<void> updateLegal(String orgId, OrgLegal legal) => _details(orgId).update({
     'legal': legal.toJson(),
     'updatedAt': FieldValue.serverTimestamp(),
   });
@@ -166,6 +191,10 @@ final organizationRepositoryProvider = Provider<OrganizationRepository>(
 
 final organizationProvider = StreamProvider.family<Organization?, String>(
   (ref, orgId) => ref.watch(organizationRepositoryProvider).watch(orgId),
+);
+
+final orgDetailsProvider = StreamProvider.family<OrgDetails, String>(
+  (ref, orgId) => ref.watch(organizationRepositoryProvider).watchDetails(orgId),
 );
 
 final orgMembersProvider = StreamProvider.family<List<OrgMember>, String>(

@@ -125,7 +125,7 @@ class _ReviewCard extends ConsumerWidget {
     final types = ref.watch(propertyTypesProvider).value ?? const <PropertyType>[];
     final amenities = ref.watch(amenitiesProvider).value ?? const <Amenity>[];
     final org = ref.watch(organizationProvider(p.orgId)).value;
-    final phone = org?.contact.phone ?? '';
+    final phone = ref.watch(orgDetailsProvider(p.orgId)).value?.contact.phone ?? '';
     final address = [p.address, placeOf(p.district, p.city)].where((s) => s.trim().isNotEmpty).join(' · ');
     return Card.outlined(
       margin: const EdgeInsets.only(bottom: 16),
@@ -518,8 +518,8 @@ Future<void> moderateFromReport(BuildContext context, WidgetRef ref, ListingKind
   }
 }
 
-/// Lien public d'une annonce.
-String publicListingUrl(ListingKind kind, String id) => '$publicSiteUrl/${switch (kind) {
+/// Lien public d'une annonce (le site utilise des adresses en `/#/page`).
+String publicListingUrl(ListingKind kind, String id) => '$publicSiteUrl/#/${switch (kind) {
   ListingKind.hotel => 'hotel',
   ListingKind.property => 'bien',
   ListingKind.project => 'programme',

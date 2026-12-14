@@ -4,9 +4,10 @@ import { HttpsError, onCall } from "firebase-functions/v2/https";
 
 import { writeAudit } from "../shared/audit";
 import { db } from "../shared/config";
-import { adminUrl } from "../shared/appConfig";
+import { adminLink } from "../shared/appConfig";
 import { parseInput, requireAuth } from "../shared/guards";
 import { notifyUser, staffUids } from "../shared/notify";
+import { orgPrivateRef } from "./privateDetails";
 import {
   DocumentKinds,
   SubmitVerificationInput,
@@ -37,9 +38,11 @@ export const submitOrgVerification = onCall(async (request) => {
   }
 
   const orgRef = db.collection("organizations").doc(orgId);
+  const privateRef = orgPrivateRef(orgId);
   const orgName = await db.runTransaction(async (tx) => {
-    const [orgSnap, memberSnap] = await Promise.all([
+    const [orgSnap, privateSnap, memberSnap] = await Promise.all([
       tx.get(orgRef),
+      tx.get(privateRef),
       tx.get(orgRef.collection("members").doc(uid)),
     ]);
     if (!orgSnap.exists) throw new HttpsError("not-found", "Organisation introuvable.");
@@ -51,7 +54,8 @@ export const submitOrgVerification = onCall(async (request) => {
     if (!canSubmit(org.type, org.verification?.status ?? "draft")) {
       throw new HttpsError("failed-precondition", "Ce dossier ne peut pas être envoyé dans son état actuel.");
     }
-    if (!org.legal?.ifuNumber || !org.legal?.rccmNumber || !org.legal?.representativeName) {
+    const legal = privateSnap.get("legal");
+    if (!legal?.ifuNumber || !legal?.rccmNumber || !legal?.representativeName) {
       throw new HttpsError(
         "failed-precondition",
         "Renseignez le numéro IFU, le numéro RCCM et le nom du représentant légal.",
@@ -60,8 +64,11 @@ export const submitOrgVerification = onCall(async (request) => {
 
     tx.update(orgRef, {
       "verification.status": "pending",
-      "verification.documents": documents,
       "verification.submittedAt": FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+    tx.update(privateRef, {
+      "verification.documents": documents,
       "verification.note": null,
       updatedAt: FieldValue.serverTimestamp(),
     });
@@ -82,7 +89,7 @@ export const submitOrgVerification = onCall(async (request) => {
       notifyUser(batch, staffUid, {
         title: "Dossier à vérifier",
         body: `${orgName} a envoyé son dossier de vérification.`,
-        link: `${adminUrl()}/comptes/${orgId}`,
+        link: adminLink(`/comptes/${orgId}`),
       });
     }
     await batch.commit();

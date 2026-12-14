@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Organization {
 
-@JsonKey(includeToJson: false) String get id; OrgType get type; String get name; String get description; String? get logoUrl; OrgContact get contact; OrgLegal? get legal; Verification get verification; String? get subscriptionId; String? get createdBy;@TimestampConverter() DateTime? get deletedAt;@TimestampConverter() DateTime? get createdAt;@TimestampConverter() DateTime? get updatedAt;
+@JsonKey(includeToJson: false) String get id; OrgType get type; String get name; String get description; String? get logoUrl; OrgContact get contact; Verification get verification; String? get subscriptionId; String? get createdBy;@TimestampConverter() DateTime? get deletedAt;@TimestampConverter() DateTime? get createdAt;@TimestampConverter() DateTime? get updatedAt;
 /// Create a copy of Organization
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $OrganizationCopyWith<Organization> get copyWith => _$OrganizationCopyWithImpl<O
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Organization&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.logoUrl, logoUrl) || other.logoUrl == logoUrl)&&(identical(other.contact, contact) || other.contact == contact)&&(identical(other.legal, legal) || other.legal == legal)&&(identical(other.verification, verification) || other.verification == verification)&&(identical(other.subscriptionId, subscriptionId) || other.subscriptionId == subscriptionId)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Organization&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.logoUrl, logoUrl) || other.logoUrl == logoUrl)&&(identical(other.contact, contact) || other.contact == contact)&&(identical(other.verification, verification) || other.verification == verification)&&(identical(other.subscriptionId, subscriptionId) || other.subscriptionId == subscriptionId)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,type,name,description,logoUrl,contact,legal,verification,subscriptionId,createdBy,deletedAt,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,type,name,description,logoUrl,contact,verification,subscriptionId,createdBy,deletedAt,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'Organization(id: $id, type: $type, name: $name, description: $description, logoUrl: $logoUrl, contact: $contact, legal: $legal, verification: $verification, subscriptionId: $subscriptionId, createdBy: $createdBy, deletedAt: $deletedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'Organization(id: $id, type: $type, name: $name, description: $description, logoUrl: $logoUrl, contact: $contact, verification: $verification, subscriptionId: $subscriptionId, createdBy: $createdBy, deletedAt: $deletedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -48,11 +48,11 @@ abstract mixin class $OrganizationCopyWith<$Res>  {
   factory $OrganizationCopyWith(Organization value, $Res Function(Organization) _then) = _$OrganizationCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(includeToJson: false) String id, OrgType type, String name, String description, String? logoUrl, OrgContact contact, OrgLegal? legal, Verification verification, String? subscriptionId, String? createdBy,@TimestampConverter() DateTime? deletedAt,@TimestampConverter() DateTime? createdAt,@TimestampConverter() DateTime? updatedAt
+@JsonKey(includeToJson: false) String id, OrgType type, String name, String description, String? logoUrl, OrgContact contact, Verification verification, String? subscriptionId, String? createdBy,@TimestampConverter() DateTime? deletedAt,@TimestampConverter() DateTime? createdAt,@TimestampConverter() DateTime? updatedAt
 });
 
 
-$OrgContactCopyWith<$Res> get contact;$OrgLegalCopyWith<$Res>? get legal;$VerificationCopyWith<$Res> get verification;
+$OrgContactCopyWith<$Res> get contact;$VerificationCopyWith<$Res> get verification;
 
 }
 /// @nodoc
@@ -65,7 +65,7 @@ class _$OrganizationCopyWithImpl<$Res>
 
 /// Create a copy of Organization
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? type = null,Object? name = null,Object? description = null,Object? logoUrl = freezed,Object? contact = null,Object? legal = freezed,Object? verification = null,Object? subscriptionId = freezed,Object? createdBy = freezed,Object? deletedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? type = null,Object? name = null,Object? description = null,Object? logoUrl = freezed,Object? contact = null,Object? verification = null,Object? subscriptionId = freezed,Object? createdBy = freezed,Object? deletedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
@@ -73,8 +73,7 @@ as OrgType,name: null == name ? _self.name : name // ignore: cast_nullable_to_no
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String,logoUrl: freezed == logoUrl ? _self.logoUrl : logoUrl // ignore: cast_nullable_to_non_nullable
 as String?,contact: null == contact ? _self.contact : contact // ignore: cast_nullable_to_non_nullable
-as OrgContact,legal: freezed == legal ? _self.legal : legal // ignore: cast_nullable_to_non_nullable
-as OrgLegal?,verification: null == verification ? _self.verification : verification // ignore: cast_nullable_to_non_nullable
+as OrgContact,verification: null == verification ? _self.verification : verification // ignore: cast_nullable_to_non_nullable
 as Verification,subscriptionId: freezed == subscriptionId ? _self.subscriptionId : subscriptionId // ignore: cast_nullable_to_non_nullable
 as String?,createdBy: freezed == createdBy ? _self.createdBy : createdBy // ignore: cast_nullable_to_non_nullable
 as String?,deletedAt: freezed == deletedAt ? _self.deletedAt : deletedAt // ignore: cast_nullable_to_non_nullable
@@ -91,18 +90,6 @@ $OrgContactCopyWith<$Res> get contact {
   
   return $OrgContactCopyWith<$Res>(_self.contact, (value) {
     return _then(_self.copyWith(contact: value));
-  });
-}/// Create a copy of Organization
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$OrgLegalCopyWith<$Res>? get legal {
-    if (_self.legal == null) {
-    return null;
-  }
-
-  return $OrgLegalCopyWith<$Res>(_self.legal!, (value) {
-    return _then(_self.copyWith(legal: value));
   });
 }/// Create a copy of Organization
 /// with the given fields replaced by the non-null parameter values.
@@ -195,10 +182,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false)  String id,  OrgType type,  String name,  String description,  String? logoUrl,  OrgContact contact,  OrgLegal? legal,  Verification verification,  String? subscriptionId,  String? createdBy, @TimestampConverter()  DateTime? deletedAt, @TimestampConverter()  DateTime? createdAt, @TimestampConverter()  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false)  String id,  OrgType type,  String name,  String description,  String? logoUrl,  OrgContact contact,  Verification verification,  String? subscriptionId,  String? createdBy, @TimestampConverter()  DateTime? deletedAt, @TimestampConverter()  DateTime? createdAt, @TimestampConverter()  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Organization() when $default != null:
-return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_that.contact,_that.legal,_that.verification,_that.subscriptionId,_that.createdBy,_that.deletedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_that.contact,_that.verification,_that.subscriptionId,_that.createdBy,_that.deletedAt,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -216,10 +203,10 @@ return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false)  String id,  OrgType type,  String name,  String description,  String? logoUrl,  OrgContact contact,  OrgLegal? legal,  Verification verification,  String? subscriptionId,  String? createdBy, @TimestampConverter()  DateTime? deletedAt, @TimestampConverter()  DateTime? createdAt, @TimestampConverter()  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false)  String id,  OrgType type,  String name,  String description,  String? logoUrl,  OrgContact contact,  Verification verification,  String? subscriptionId,  String? createdBy, @TimestampConverter()  DateTime? deletedAt, @TimestampConverter()  DateTime? createdAt, @TimestampConverter()  DateTime? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _Organization():
-return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_that.contact,_that.legal,_that.verification,_that.subscriptionId,_that.createdBy,_that.deletedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_that.contact,_that.verification,_that.subscriptionId,_that.createdBy,_that.deletedAt,_that.createdAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -236,10 +223,10 @@ return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeToJson: false)  String id,  OrgType type,  String name,  String description,  String? logoUrl,  OrgContact contact,  OrgLegal? legal,  Verification verification,  String? subscriptionId,  String? createdBy, @TimestampConverter()  DateTime? deletedAt, @TimestampConverter()  DateTime? createdAt, @TimestampConverter()  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeToJson: false)  String id,  OrgType type,  String name,  String description,  String? logoUrl,  OrgContact contact,  Verification verification,  String? subscriptionId,  String? createdBy, @TimestampConverter()  DateTime? deletedAt, @TimestampConverter()  DateTime? createdAt, @TimestampConverter()  DateTime? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _Organization() when $default != null:
-return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_that.contact,_that.legal,_that.verification,_that.subscriptionId,_that.createdBy,_that.deletedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_that.contact,_that.verification,_that.subscriptionId,_that.createdBy,_that.deletedAt,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -251,7 +238,7 @@ return $default(_that.id,_that.type,_that.name,_that.description,_that.logoUrl,_
 @JsonSerializable()
 
 class _Organization extends Organization {
-  const _Organization({@JsonKey(includeToJson: false) this.id = '', required this.type, required this.name, this.description = '', this.logoUrl, required this.contact, this.legal, this.verification = const Verification(), this.subscriptionId, this.createdBy, @TimestampConverter() this.deletedAt, @TimestampConverter() this.createdAt, @TimestampConverter() this.updatedAt}): super._();
+  const _Organization({@JsonKey(includeToJson: false) this.id = '', required this.type, required this.name, this.description = '', this.logoUrl, required this.contact, this.verification = const Verification(), this.subscriptionId, this.createdBy, @TimestampConverter() this.deletedAt, @TimestampConverter() this.createdAt, @TimestampConverter() this.updatedAt}): super._();
   factory _Organization.fromJson(Map<String, dynamic> json) => _$OrganizationFromJson(json);
 
 @override@JsonKey(includeToJson: false) final  String id;
@@ -260,7 +247,6 @@ class _Organization extends Organization {
 @override@JsonKey() final  String description;
 @override final  String? logoUrl;
 @override final  OrgContact contact;
-@override final  OrgLegal? legal;
 @override@JsonKey() final  Verification verification;
 @override final  String? subscriptionId;
 @override final  String? createdBy;
@@ -281,16 +267,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Organization&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.logoUrl, logoUrl) || other.logoUrl == logoUrl)&&(identical(other.contact, contact) || other.contact == contact)&&(identical(other.legal, legal) || other.legal == legal)&&(identical(other.verification, verification) || other.verification == verification)&&(identical(other.subscriptionId, subscriptionId) || other.subscriptionId == subscriptionId)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Organization&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.logoUrl, logoUrl) || other.logoUrl == logoUrl)&&(identical(other.contact, contact) || other.contact == contact)&&(identical(other.verification, verification) || other.verification == verification)&&(identical(other.subscriptionId, subscriptionId) || other.subscriptionId == subscriptionId)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,type,name,description,logoUrl,contact,legal,verification,subscriptionId,createdBy,deletedAt,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,type,name,description,logoUrl,contact,verification,subscriptionId,createdBy,deletedAt,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'Organization(id: $id, type: $type, name: $name, description: $description, logoUrl: $logoUrl, contact: $contact, legal: $legal, verification: $verification, subscriptionId: $subscriptionId, createdBy: $createdBy, deletedAt: $deletedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'Organization(id: $id, type: $type, name: $name, description: $description, logoUrl: $logoUrl, contact: $contact, verification: $verification, subscriptionId: $subscriptionId, createdBy: $createdBy, deletedAt: $deletedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -301,11 +287,11 @@ abstract mixin class _$OrganizationCopyWith<$Res> implements $OrganizationCopyWi
   factory _$OrganizationCopyWith(_Organization value, $Res Function(_Organization) _then) = __$OrganizationCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(includeToJson: false) String id, OrgType type, String name, String description, String? logoUrl, OrgContact contact, OrgLegal? legal, Verification verification, String? subscriptionId, String? createdBy,@TimestampConverter() DateTime? deletedAt,@TimestampConverter() DateTime? createdAt,@TimestampConverter() DateTime? updatedAt
+@JsonKey(includeToJson: false) String id, OrgType type, String name, String description, String? logoUrl, OrgContact contact, Verification verification, String? subscriptionId, String? createdBy,@TimestampConverter() DateTime? deletedAt,@TimestampConverter() DateTime? createdAt,@TimestampConverter() DateTime? updatedAt
 });
 
 
-@override $OrgContactCopyWith<$Res> get contact;@override $OrgLegalCopyWith<$Res>? get legal;@override $VerificationCopyWith<$Res> get verification;
+@override $OrgContactCopyWith<$Res> get contact;@override $VerificationCopyWith<$Res> get verification;
 
 }
 /// @nodoc
@@ -318,7 +304,7 @@ class __$OrganizationCopyWithImpl<$Res>
 
 /// Create a copy of Organization
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? type = null,Object? name = null,Object? description = null,Object? logoUrl = freezed,Object? contact = null,Object? legal = freezed,Object? verification = null,Object? subscriptionId = freezed,Object? createdBy = freezed,Object? deletedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? type = null,Object? name = null,Object? description = null,Object? logoUrl = freezed,Object? contact = null,Object? verification = null,Object? subscriptionId = freezed,Object? createdBy = freezed,Object? deletedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_Organization(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
@@ -326,8 +312,7 @@ as OrgType,name: null == name ? _self.name : name // ignore: cast_nullable_to_no
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String,logoUrl: freezed == logoUrl ? _self.logoUrl : logoUrl // ignore: cast_nullable_to_non_nullable
 as String?,contact: null == contact ? _self.contact : contact // ignore: cast_nullable_to_non_nullable
-as OrgContact,legal: freezed == legal ? _self.legal : legal // ignore: cast_nullable_to_non_nullable
-as OrgLegal?,verification: null == verification ? _self.verification : verification // ignore: cast_nullable_to_non_nullable
+as OrgContact,verification: null == verification ? _self.verification : verification // ignore: cast_nullable_to_non_nullable
 as Verification,subscriptionId: freezed == subscriptionId ? _self.subscriptionId : subscriptionId // ignore: cast_nullable_to_non_nullable
 as String?,createdBy: freezed == createdBy ? _self.createdBy : createdBy // ignore: cast_nullable_to_non_nullable
 as String?,deletedAt: freezed == deletedAt ? _self.deletedAt : deletedAt // ignore: cast_nullable_to_non_nullable
@@ -350,18 +335,6 @@ $OrgContactCopyWith<$Res> get contact {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$OrgLegalCopyWith<$Res>? get legal {
-    if (_self.legal == null) {
-    return null;
-  }
-
-  return $OrgLegalCopyWith<$Res>(_self.legal!, (value) {
-    return _then(_self.copyWith(legal: value));
-  });
-}/// Create a copy of Organization
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
 $VerificationCopyWith<$Res> get verification {
   
   return $VerificationCopyWith<$Res>(_self.verification, (value) {
@@ -374,8 +347,8 @@ $VerificationCopyWith<$Res> get verification {
 /// @nodoc
 mixin _$OrgContact {
 
-// Valeurs par défaut : un espace particulier anonymisé n'a plus de contact.
- String get phone; String? get email; String? get address; String get city; String get country;
+// Valeurs par défaut : un espace particulier anonymisé n'a plus de ville.
+ String get city; String get country;
 /// Create a copy of OrgContact
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -388,16 +361,16 @@ $OrgContactCopyWith<OrgContact> get copyWith => _$OrgContactCopyWithImpl<OrgCont
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrgContact&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email)&&(identical(other.address, address) || other.address == address)&&(identical(other.city, city) || other.city == city)&&(identical(other.country, country) || other.country == country));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrgContact&&(identical(other.city, city) || other.city == city)&&(identical(other.country, country) || other.country == country));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,phone,email,address,city,country);
+int get hashCode => Object.hash(runtimeType,city,country);
 
 @override
 String toString() {
-  return 'OrgContact(phone: $phone, email: $email, address: $address, city: $city, country: $country)';
+  return 'OrgContact(city: $city, country: $country)';
 }
 
 
@@ -408,7 +381,7 @@ abstract mixin class $OrgContactCopyWith<$Res>  {
   factory $OrgContactCopyWith(OrgContact value, $Res Function(OrgContact) _then) = _$OrgContactCopyWithImpl;
 @useResult
 $Res call({
- String phone, String? email, String? address, String city, String country
+ String city, String country
 });
 
 
@@ -425,12 +398,9 @@ class _$OrgContactCopyWithImpl<$Res>
 
 /// Create a copy of OrgContact
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? phone = null,Object? email = freezed,Object? address = freezed,Object? city = null,Object? country = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? city = null,Object? country = null,}) {
   return _then(_self.copyWith(
-phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
-as String,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
-as String?,city: null == city ? _self.city : city // ignore: cast_nullable_to_non_nullable
+city: null == city ? _self.city : city // ignore: cast_nullable_to_non_nullable
 as String,country: null == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -517,10 +487,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String phone,  String? email,  String? address,  String city,  String country)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String city,  String country)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrgContact() when $default != null:
-return $default(_that.phone,_that.email,_that.address,_that.city,_that.country);case _:
+return $default(_that.city,_that.country);case _:
   return orElse();
 
 }
@@ -538,10 +508,10 @@ return $default(_that.phone,_that.email,_that.address,_that.city,_that.country);
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String phone,  String? email,  String? address,  String city,  String country)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String city,  String country)  $default,) {final _that = this;
 switch (_that) {
 case _OrgContact():
-return $default(_that.phone,_that.email,_that.address,_that.city,_that.country);case _:
+return $default(_that.city,_that.country);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -558,10 +528,10 @@ return $default(_that.phone,_that.email,_that.address,_that.city,_that.country);
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String phone,  String? email,  String? address,  String city,  String country)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String city,  String country)?  $default,) {final _that = this;
 switch (_that) {
 case _OrgContact() when $default != null:
-return $default(_that.phone,_that.email,_that.address,_that.city,_that.country);case _:
+return $default(_that.city,_that.country);case _:
   return null;
 
 }
@@ -573,13 +543,10 @@ return $default(_that.phone,_that.email,_that.address,_that.city,_that.country);
 @JsonSerializable()
 
 class _OrgContact implements OrgContact {
-  const _OrgContact({this.phone = '', this.email, this.address, this.city = '', this.country = 'BF'});
+  const _OrgContact({this.city = '', this.country = 'BF'});
   factory _OrgContact.fromJson(Map<String, dynamic> json) => _$OrgContactFromJson(json);
 
-// Valeurs par défaut : un espace particulier anonymisé n'a plus de contact.
-@override@JsonKey() final  String phone;
-@override final  String? email;
-@override final  String? address;
+// Valeurs par défaut : un espace particulier anonymisé n'a plus de ville.
 @override@JsonKey() final  String city;
 @override@JsonKey() final  String country;
 
@@ -596,16 +563,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrgContact&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email)&&(identical(other.address, address) || other.address == address)&&(identical(other.city, city) || other.city == city)&&(identical(other.country, country) || other.country == country));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrgContact&&(identical(other.city, city) || other.city == city)&&(identical(other.country, country) || other.country == country));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,phone,email,address,city,country);
+int get hashCode => Object.hash(runtimeType,city,country);
 
 @override
 String toString() {
-  return 'OrgContact(phone: $phone, email: $email, address: $address, city: $city, country: $country)';
+  return 'OrgContact(city: $city, country: $country)';
 }
 
 
@@ -616,7 +583,7 @@ abstract mixin class _$OrgContactCopyWith<$Res> implements $OrgContactCopyWith<$
   factory _$OrgContactCopyWith(_OrgContact value, $Res Function(_OrgContact) _then) = __$OrgContactCopyWithImpl;
 @override @useResult
 $Res call({
- String phone, String? email, String? address, String city, String country
+ String city, String country
 });
 
 
@@ -633,14 +600,603 @@ class __$OrgContactCopyWithImpl<$Res>
 
 /// Create a copy of OrgContact
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? phone = null,Object? email = freezed,Object? address = freezed,Object? city = null,Object? country = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? city = null,Object? country = null,}) {
   return _then(_OrgContact(
+city: null == city ? _self.city : city // ignore: cast_nullable_to_non_nullable
+as String,country: null == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$OrgDetails {
+
+ OrgPrivateContact get contact; OrgLegal get legal;@JsonKey(name: 'verification') OrgReview get review;
+/// Create a copy of OrgDetails
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$OrgDetailsCopyWith<OrgDetails> get copyWith => _$OrgDetailsCopyWithImpl<OrgDetails>(this as OrgDetails, _$identity);
+
+  /// Serializes this OrgDetails to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrgDetails&&(identical(other.contact, contact) || other.contact == contact)&&(identical(other.legal, legal) || other.legal == legal)&&(identical(other.review, review) || other.review == review));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,contact,legal,review);
+
+@override
+String toString() {
+  return 'OrgDetails(contact: $contact, legal: $legal, review: $review)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $OrgDetailsCopyWith<$Res>  {
+  factory $OrgDetailsCopyWith(OrgDetails value, $Res Function(OrgDetails) _then) = _$OrgDetailsCopyWithImpl;
+@useResult
+$Res call({
+ OrgPrivateContact contact, OrgLegal legal,@JsonKey(name: 'verification') OrgReview review
+});
+
+
+$OrgPrivateContactCopyWith<$Res> get contact;$OrgLegalCopyWith<$Res> get legal;$OrgReviewCopyWith<$Res> get review;
+
+}
+/// @nodoc
+class _$OrgDetailsCopyWithImpl<$Res>
+    implements $OrgDetailsCopyWith<$Res> {
+  _$OrgDetailsCopyWithImpl(this._self, this._then);
+
+  final OrgDetails _self;
+  final $Res Function(OrgDetails) _then;
+
+/// Create a copy of OrgDetails
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? contact = null,Object? legal = null,Object? review = null,}) {
+  return _then(_self.copyWith(
+contact: null == contact ? _self.contact : contact // ignore: cast_nullable_to_non_nullable
+as OrgPrivateContact,legal: null == legal ? _self.legal : legal // ignore: cast_nullable_to_non_nullable
+as OrgLegal,review: null == review ? _self.review : review // ignore: cast_nullable_to_non_nullable
+as OrgReview,
+  ));
+}
+/// Create a copy of OrgDetails
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OrgPrivateContactCopyWith<$Res> get contact {
+  
+  return $OrgPrivateContactCopyWith<$Res>(_self.contact, (value) {
+    return _then(_self.copyWith(contact: value));
+  });
+}/// Create a copy of OrgDetails
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OrgLegalCopyWith<$Res> get legal {
+  
+  return $OrgLegalCopyWith<$Res>(_self.legal, (value) {
+    return _then(_self.copyWith(legal: value));
+  });
+}/// Create a copy of OrgDetails
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OrgReviewCopyWith<$Res> get review {
+  
+  return $OrgReviewCopyWith<$Res>(_self.review, (value) {
+    return _then(_self.copyWith(review: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [OrgDetails].
+extension OrgDetailsPatterns on OrgDetails {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _OrgDetails value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _OrgDetails() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _OrgDetails value)  $default,){
+final _that = this;
+switch (_that) {
+case _OrgDetails():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _OrgDetails value)?  $default,){
+final _that = this;
+switch (_that) {
+case _OrgDetails() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( OrgPrivateContact contact,  OrgLegal legal, @JsonKey(name: 'verification')  OrgReview review)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _OrgDetails() when $default != null:
+return $default(_that.contact,_that.legal,_that.review);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( OrgPrivateContact contact,  OrgLegal legal, @JsonKey(name: 'verification')  OrgReview review)  $default,) {final _that = this;
+switch (_that) {
+case _OrgDetails():
+return $default(_that.contact,_that.legal,_that.review);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( OrgPrivateContact contact,  OrgLegal legal, @JsonKey(name: 'verification')  OrgReview review)?  $default,) {final _that = this;
+switch (_that) {
+case _OrgDetails() when $default != null:
+return $default(_that.contact,_that.legal,_that.review);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _OrgDetails implements OrgDetails {
+  const _OrgDetails({this.contact = const OrgPrivateContact(), this.legal = const OrgLegal(), @JsonKey(name: 'verification') this.review = const OrgReview()});
+  factory _OrgDetails.fromJson(Map<String, dynamic> json) => _$OrgDetailsFromJson(json);
+
+@override@JsonKey() final  OrgPrivateContact contact;
+@override@JsonKey() final  OrgLegal legal;
+@override@JsonKey(name: 'verification') final  OrgReview review;
+
+/// Create a copy of OrgDetails
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OrgDetailsCopyWith<_OrgDetails> get copyWith => __$OrgDetailsCopyWithImpl<_OrgDetails>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$OrgDetailsToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrgDetails&&(identical(other.contact, contact) || other.contact == contact)&&(identical(other.legal, legal) || other.legal == legal)&&(identical(other.review, review) || other.review == review));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,contact,legal,review);
+
+@override
+String toString() {
+  return 'OrgDetails(contact: $contact, legal: $legal, review: $review)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OrgDetailsCopyWith<$Res> implements $OrgDetailsCopyWith<$Res> {
+  factory _$OrgDetailsCopyWith(_OrgDetails value, $Res Function(_OrgDetails) _then) = __$OrgDetailsCopyWithImpl;
+@override @useResult
+$Res call({
+ OrgPrivateContact contact, OrgLegal legal,@JsonKey(name: 'verification') OrgReview review
+});
+
+
+@override $OrgPrivateContactCopyWith<$Res> get contact;@override $OrgLegalCopyWith<$Res> get legal;@override $OrgReviewCopyWith<$Res> get review;
+
+}
+/// @nodoc
+class __$OrgDetailsCopyWithImpl<$Res>
+    implements _$OrgDetailsCopyWith<$Res> {
+  __$OrgDetailsCopyWithImpl(this._self, this._then);
+
+  final _OrgDetails _self;
+  final $Res Function(_OrgDetails) _then;
+
+/// Create a copy of OrgDetails
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? contact = null,Object? legal = null,Object? review = null,}) {
+  return _then(_OrgDetails(
+contact: null == contact ? _self.contact : contact // ignore: cast_nullable_to_non_nullable
+as OrgPrivateContact,legal: null == legal ? _self.legal : legal // ignore: cast_nullable_to_non_nullable
+as OrgLegal,review: null == review ? _self.review : review // ignore: cast_nullable_to_non_nullable
+as OrgReview,
+  ));
+}
+
+/// Create a copy of OrgDetails
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OrgPrivateContactCopyWith<$Res> get contact {
+  
+  return $OrgPrivateContactCopyWith<$Res>(_self.contact, (value) {
+    return _then(_self.copyWith(contact: value));
+  });
+}/// Create a copy of OrgDetails
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OrgLegalCopyWith<$Res> get legal {
+  
+  return $OrgLegalCopyWith<$Res>(_self.legal, (value) {
+    return _then(_self.copyWith(legal: value));
+  });
+}/// Create a copy of OrgDetails
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OrgReviewCopyWith<$Res> get review {
+  
+  return $OrgReviewCopyWith<$Res>(_self.review, (value) {
+    return _then(_self.copyWith(review: value));
+  });
+}
+}
+
+
+/// @nodoc
+mixin _$OrgPrivateContact {
+
+ String get phone; String? get email; String? get address;
+/// Create a copy of OrgPrivateContact
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$OrgPrivateContactCopyWith<OrgPrivateContact> get copyWith => _$OrgPrivateContactCopyWithImpl<OrgPrivateContact>(this as OrgPrivateContact, _$identity);
+
+  /// Serializes this OrgPrivateContact to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrgPrivateContact&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email)&&(identical(other.address, address) || other.address == address));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,phone,email,address);
+
+@override
+String toString() {
+  return 'OrgPrivateContact(phone: $phone, email: $email, address: $address)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $OrgPrivateContactCopyWith<$Res>  {
+  factory $OrgPrivateContactCopyWith(OrgPrivateContact value, $Res Function(OrgPrivateContact) _then) = _$OrgPrivateContactCopyWithImpl;
+@useResult
+$Res call({
+ String phone, String? email, String? address
+});
+
+
+
+
+}
+/// @nodoc
+class _$OrgPrivateContactCopyWithImpl<$Res>
+    implements $OrgPrivateContactCopyWith<$Res> {
+  _$OrgPrivateContactCopyWithImpl(this._self, this._then);
+
+  final OrgPrivateContact _self;
+  final $Res Function(OrgPrivateContact) _then;
+
+/// Create a copy of OrgPrivateContact
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? phone = null,Object? email = freezed,Object? address = freezed,}) {
+  return _then(_self.copyWith(
 phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
-as String?,city: null == city ? _self.city : city // ignore: cast_nullable_to_non_nullable
-as String,country: null == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
-as String,
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [OrgPrivateContact].
+extension OrgPrivateContactPatterns on OrgPrivateContact {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _OrgPrivateContact value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _OrgPrivateContact() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _OrgPrivateContact value)  $default,){
+final _that = this;
+switch (_that) {
+case _OrgPrivateContact():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _OrgPrivateContact value)?  $default,){
+final _that = this;
+switch (_that) {
+case _OrgPrivateContact() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String phone,  String? email,  String? address)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _OrgPrivateContact() when $default != null:
+return $default(_that.phone,_that.email,_that.address);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String phone,  String? email,  String? address)  $default,) {final _that = this;
+switch (_that) {
+case _OrgPrivateContact():
+return $default(_that.phone,_that.email,_that.address);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String phone,  String? email,  String? address)?  $default,) {final _that = this;
+switch (_that) {
+case _OrgPrivateContact() when $default != null:
+return $default(_that.phone,_that.email,_that.address);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _OrgPrivateContact implements OrgPrivateContact {
+  const _OrgPrivateContact({this.phone = '', this.email, this.address});
+  factory _OrgPrivateContact.fromJson(Map<String, dynamic> json) => _$OrgPrivateContactFromJson(json);
+
+@override@JsonKey() final  String phone;
+@override final  String? email;
+@override final  String? address;
+
+/// Create a copy of OrgPrivateContact
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OrgPrivateContactCopyWith<_OrgPrivateContact> get copyWith => __$OrgPrivateContactCopyWithImpl<_OrgPrivateContact>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$OrgPrivateContactToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrgPrivateContact&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email)&&(identical(other.address, address) || other.address == address));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,phone,email,address);
+
+@override
+String toString() {
+  return 'OrgPrivateContact(phone: $phone, email: $email, address: $address)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OrgPrivateContactCopyWith<$Res> implements $OrgPrivateContactCopyWith<$Res> {
+  factory _$OrgPrivateContactCopyWith(_OrgPrivateContact value, $Res Function(_OrgPrivateContact) _then) = __$OrgPrivateContactCopyWithImpl;
+@override @useResult
+$Res call({
+ String phone, String? email, String? address
+});
+
+
+
+
+}
+/// @nodoc
+class __$OrgPrivateContactCopyWithImpl<$Res>
+    implements _$OrgPrivateContactCopyWith<$Res> {
+  __$OrgPrivateContactCopyWithImpl(this._self, this._then);
+
+  final _OrgPrivateContact _self;
+  final $Res Function(_OrgPrivateContact) _then;
+
+/// Create a copy of OrgPrivateContact
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? phone = null,Object? email = freezed,Object? address = freezed,}) {
+  return _then(_OrgPrivateContact(
+phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -1189,7 +1745,7 @@ as String?,
 /// @nodoc
 mixin _$Verification {
 
- VerificationStatus get status; VerificationDocuments get documents;@TimestampConverter() DateTime? get submittedAt; String? get reviewedBy;@TimestampConverter() DateTime? get reviewedAt; String? get note;
+ VerificationStatus get status;@TimestampConverter() DateTime? get submittedAt;
 /// Create a copy of Verification
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1202,16 +1758,16 @@ $VerificationCopyWith<Verification> get copyWith => _$VerificationCopyWithImpl<V
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Verification&&(identical(other.status, status) || other.status == status)&&(identical(other.documents, documents) || other.documents == documents)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.reviewedBy, reviewedBy) || other.reviewedBy == reviewedBy)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.note, note) || other.note == note));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Verification&&(identical(other.status, status) || other.status == status)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,documents,submittedAt,reviewedBy,reviewedAt,note);
+int get hashCode => Object.hash(runtimeType,status,submittedAt);
 
 @override
 String toString() {
-  return 'Verification(status: $status, documents: $documents, submittedAt: $submittedAt, reviewedBy: $reviewedBy, reviewedAt: $reviewedAt, note: $note)';
+  return 'Verification(status: $status, submittedAt: $submittedAt)';
 }
 
 
@@ -1222,11 +1778,11 @@ abstract mixin class $VerificationCopyWith<$Res>  {
   factory $VerificationCopyWith(Verification value, $Res Function(Verification) _then) = _$VerificationCopyWithImpl;
 @useResult
 $Res call({
- VerificationStatus status, VerificationDocuments documents,@TimestampConverter() DateTime? submittedAt, String? reviewedBy,@TimestampConverter() DateTime? reviewedAt, String? note
+ VerificationStatus status,@TimestampConverter() DateTime? submittedAt
 });
 
 
-$VerificationDocumentsCopyWith<$Res> get documents;
+
 
 }
 /// @nodoc
@@ -1239,27 +1795,14 @@ class _$VerificationCopyWithImpl<$Res>
 
 /// Create a copy of Verification
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? documents = null,Object? submittedAt = freezed,Object? reviewedBy = freezed,Object? reviewedAt = freezed,Object? note = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? submittedAt = freezed,}) {
   return _then(_self.copyWith(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as VerificationStatus,documents: null == documents ? _self.documents : documents // ignore: cast_nullable_to_non_nullable
-as VerificationDocuments,submittedAt: freezed == submittedAt ? _self.submittedAt : submittedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,reviewedBy: freezed == reviewedBy ? _self.reviewedBy : reviewedBy // ignore: cast_nullable_to_non_nullable
-as String?,reviewedAt: freezed == reviewedAt ? _self.reviewedAt : reviewedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
-as String?,
+as VerificationStatus,submittedAt: freezed == submittedAt ? _self.submittedAt : submittedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
-/// Create a copy of Verification
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$VerificationDocumentsCopyWith<$Res> get documents {
-  
-  return $VerificationDocumentsCopyWith<$Res>(_self.documents, (value) {
-    return _then(_self.copyWith(documents: value));
-  });
-}
+
 }
 
 
@@ -1341,10 +1884,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( VerificationStatus status,  VerificationDocuments documents, @TimestampConverter()  DateTime? submittedAt,  String? reviewedBy, @TimestampConverter()  DateTime? reviewedAt,  String? note)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( VerificationStatus status, @TimestampConverter()  DateTime? submittedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Verification() when $default != null:
-return $default(_that.status,_that.documents,_that.submittedAt,_that.reviewedBy,_that.reviewedAt,_that.note);case _:
+return $default(_that.status,_that.submittedAt);case _:
   return orElse();
 
 }
@@ -1362,10 +1905,10 @@ return $default(_that.status,_that.documents,_that.submittedAt,_that.reviewedBy,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( VerificationStatus status,  VerificationDocuments documents, @TimestampConverter()  DateTime? submittedAt,  String? reviewedBy, @TimestampConverter()  DateTime? reviewedAt,  String? note)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( VerificationStatus status, @TimestampConverter()  DateTime? submittedAt)  $default,) {final _that = this;
 switch (_that) {
 case _Verification():
-return $default(_that.status,_that.documents,_that.submittedAt,_that.reviewedBy,_that.reviewedAt,_that.note);case _:
+return $default(_that.status,_that.submittedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1382,10 +1925,10 @@ return $default(_that.status,_that.documents,_that.submittedAt,_that.reviewedBy,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( VerificationStatus status,  VerificationDocuments documents, @TimestampConverter()  DateTime? submittedAt,  String? reviewedBy, @TimestampConverter()  DateTime? reviewedAt,  String? note)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( VerificationStatus status, @TimestampConverter()  DateTime? submittedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _Verification() when $default != null:
-return $default(_that.status,_that.documents,_that.submittedAt,_that.reviewedBy,_that.reviewedAt,_that.note);case _:
+return $default(_that.status,_that.submittedAt);case _:
   return null;
 
 }
@@ -1397,15 +1940,11 @@ return $default(_that.status,_that.documents,_that.submittedAt,_that.reviewedBy,
 @JsonSerializable()
 
 class _Verification implements Verification {
-  const _Verification({this.status = VerificationStatus.draft, this.documents = const VerificationDocuments(), @TimestampConverter() this.submittedAt, this.reviewedBy, @TimestampConverter() this.reviewedAt, this.note});
+  const _Verification({this.status = VerificationStatus.draft, @TimestampConverter() this.submittedAt});
   factory _Verification.fromJson(Map<String, dynamic> json) => _$VerificationFromJson(json);
 
 @override@JsonKey() final  VerificationStatus status;
-@override@JsonKey() final  VerificationDocuments documents;
 @override@TimestampConverter() final  DateTime? submittedAt;
-@override final  String? reviewedBy;
-@override@TimestampConverter() final  DateTime? reviewedAt;
-@override final  String? note;
 
 /// Create a copy of Verification
 /// with the given fields replaced by the non-null parameter values.
@@ -1420,16 +1959,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Verification&&(identical(other.status, status) || other.status == status)&&(identical(other.documents, documents) || other.documents == documents)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.reviewedBy, reviewedBy) || other.reviewedBy == reviewedBy)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.note, note) || other.note == note));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Verification&&(identical(other.status, status) || other.status == status)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,documents,submittedAt,reviewedBy,reviewedAt,note);
+int get hashCode => Object.hash(runtimeType,status,submittedAt);
 
 @override
 String toString() {
-  return 'Verification(status: $status, documents: $documents, submittedAt: $submittedAt, reviewedBy: $reviewedBy, reviewedAt: $reviewedAt, note: $note)';
+  return 'Verification(status: $status, submittedAt: $submittedAt)';
 }
 
 
@@ -1440,11 +1979,11 @@ abstract mixin class _$VerificationCopyWith<$Res> implements $VerificationCopyWi
   factory _$VerificationCopyWith(_Verification value, $Res Function(_Verification) _then) = __$VerificationCopyWithImpl;
 @override @useResult
 $Res call({
- VerificationStatus status, VerificationDocuments documents,@TimestampConverter() DateTime? submittedAt, String? reviewedBy,@TimestampConverter() DateTime? reviewedAt, String? note
+ VerificationStatus status,@TimestampConverter() DateTime? submittedAt
 });
 
 
-@override $VerificationDocumentsCopyWith<$Res> get documents;
+
 
 }
 /// @nodoc
@@ -1457,19 +1996,296 @@ class __$VerificationCopyWithImpl<$Res>
 
 /// Create a copy of Verification
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? documents = null,Object? submittedAt = freezed,Object? reviewedBy = freezed,Object? reviewedAt = freezed,Object? note = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? submittedAt = freezed,}) {
   return _then(_Verification(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as VerificationStatus,documents: null == documents ? _self.documents : documents // ignore: cast_nullable_to_non_nullable
-as VerificationDocuments,submittedAt: freezed == submittedAt ? _self.submittedAt : submittedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,reviewedBy: freezed == reviewedBy ? _self.reviewedBy : reviewedBy // ignore: cast_nullable_to_non_nullable
+as VerificationStatus,submittedAt: freezed == submittedAt ? _self.submittedAt : submittedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$OrgReview {
+
+ VerificationDocuments get documents; String? get reviewedBy;@TimestampConverter() DateTime? get reviewedAt; String? get note;
+/// Create a copy of OrgReview
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$OrgReviewCopyWith<OrgReview> get copyWith => _$OrgReviewCopyWithImpl<OrgReview>(this as OrgReview, _$identity);
+
+  /// Serializes this OrgReview to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrgReview&&(identical(other.documents, documents) || other.documents == documents)&&(identical(other.reviewedBy, reviewedBy) || other.reviewedBy == reviewedBy)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.note, note) || other.note == note));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,documents,reviewedBy,reviewedAt,note);
+
+@override
+String toString() {
+  return 'OrgReview(documents: $documents, reviewedBy: $reviewedBy, reviewedAt: $reviewedAt, note: $note)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $OrgReviewCopyWith<$Res>  {
+  factory $OrgReviewCopyWith(OrgReview value, $Res Function(OrgReview) _then) = _$OrgReviewCopyWithImpl;
+@useResult
+$Res call({
+ VerificationDocuments documents, String? reviewedBy,@TimestampConverter() DateTime? reviewedAt, String? note
+});
+
+
+$VerificationDocumentsCopyWith<$Res> get documents;
+
+}
+/// @nodoc
+class _$OrgReviewCopyWithImpl<$Res>
+    implements $OrgReviewCopyWith<$Res> {
+  _$OrgReviewCopyWithImpl(this._self, this._then);
+
+  final OrgReview _self;
+  final $Res Function(OrgReview) _then;
+
+/// Create a copy of OrgReview
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? documents = null,Object? reviewedBy = freezed,Object? reviewedAt = freezed,Object? note = freezed,}) {
+  return _then(_self.copyWith(
+documents: null == documents ? _self.documents : documents // ignore: cast_nullable_to_non_nullable
+as VerificationDocuments,reviewedBy: freezed == reviewedBy ? _self.reviewedBy : reviewedBy // ignore: cast_nullable_to_non_nullable
+as String?,reviewedAt: freezed == reviewedAt ? _self.reviewedAt : reviewedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+/// Create a copy of OrgReview
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$VerificationDocumentsCopyWith<$Res> get documents {
+  
+  return $VerificationDocumentsCopyWith<$Res>(_self.documents, (value) {
+    return _then(_self.copyWith(documents: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [OrgReview].
+extension OrgReviewPatterns on OrgReview {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _OrgReview value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _OrgReview() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _OrgReview value)  $default,){
+final _that = this;
+switch (_that) {
+case _OrgReview():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _OrgReview value)?  $default,){
+final _that = this;
+switch (_that) {
+case _OrgReview() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( VerificationDocuments documents,  String? reviewedBy, @TimestampConverter()  DateTime? reviewedAt,  String? note)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _OrgReview() when $default != null:
+return $default(_that.documents,_that.reviewedBy,_that.reviewedAt,_that.note);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( VerificationDocuments documents,  String? reviewedBy, @TimestampConverter()  DateTime? reviewedAt,  String? note)  $default,) {final _that = this;
+switch (_that) {
+case _OrgReview():
+return $default(_that.documents,_that.reviewedBy,_that.reviewedAt,_that.note);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( VerificationDocuments documents,  String? reviewedBy, @TimestampConverter()  DateTime? reviewedAt,  String? note)?  $default,) {final _that = this;
+switch (_that) {
+case _OrgReview() when $default != null:
+return $default(_that.documents,_that.reviewedBy,_that.reviewedAt,_that.note);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _OrgReview implements OrgReview {
+  const _OrgReview({this.documents = const VerificationDocuments(), this.reviewedBy, @TimestampConverter() this.reviewedAt, this.note});
+  factory _OrgReview.fromJson(Map<String, dynamic> json) => _$OrgReviewFromJson(json);
+
+@override@JsonKey() final  VerificationDocuments documents;
+@override final  String? reviewedBy;
+@override@TimestampConverter() final  DateTime? reviewedAt;
+@override final  String? note;
+
+/// Create a copy of OrgReview
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OrgReviewCopyWith<_OrgReview> get copyWith => __$OrgReviewCopyWithImpl<_OrgReview>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$OrgReviewToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrgReview&&(identical(other.documents, documents) || other.documents == documents)&&(identical(other.reviewedBy, reviewedBy) || other.reviewedBy == reviewedBy)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.note, note) || other.note == note));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,documents,reviewedBy,reviewedAt,note);
+
+@override
+String toString() {
+  return 'OrgReview(documents: $documents, reviewedBy: $reviewedBy, reviewedAt: $reviewedAt, note: $note)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OrgReviewCopyWith<$Res> implements $OrgReviewCopyWith<$Res> {
+  factory _$OrgReviewCopyWith(_OrgReview value, $Res Function(_OrgReview) _then) = __$OrgReviewCopyWithImpl;
+@override @useResult
+$Res call({
+ VerificationDocuments documents, String? reviewedBy,@TimestampConverter() DateTime? reviewedAt, String? note
+});
+
+
+@override $VerificationDocumentsCopyWith<$Res> get documents;
+
+}
+/// @nodoc
+class __$OrgReviewCopyWithImpl<$Res>
+    implements _$OrgReviewCopyWith<$Res> {
+  __$OrgReviewCopyWithImpl(this._self, this._then);
+
+  final _OrgReview _self;
+  final $Res Function(_OrgReview) _then;
+
+/// Create a copy of OrgReview
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? documents = null,Object? reviewedBy = freezed,Object? reviewedAt = freezed,Object? note = freezed,}) {
+  return _then(_OrgReview(
+documents: null == documents ? _self.documents : documents // ignore: cast_nullable_to_non_nullable
+as VerificationDocuments,reviewedBy: freezed == reviewedBy ? _self.reviewedBy : reviewedBy // ignore: cast_nullable_to_non_nullable
 as String?,reviewedAt: freezed == reviewedAt ? _self.reviewedAt : reviewedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
 
-/// Create a copy of Verification
+/// Create a copy of OrgReview
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')

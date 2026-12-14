@@ -29,6 +29,13 @@ class AdminRecord {
 /// Décisions possibles sur un compte (Cloud Function `reviewOrg`).
 enum OrgDecision { verify, reject, suspend, reinstate }
 
+/// Résultat de l'attribution d'un rôle par e-mail. `pending` : la personne n'a
+/// pas encore de compte, ou n'a pas confirmé son adresse ; le rôle l'attend.
+enum RoleGrant { granted, pending }
+
+/// Réponse du serveur à une personne connectée sans rôle.
+enum StaffAccess { granted, unverified, none }
+
 /// Compteurs du tableau de bord.
 class AdminCounters {
   const AdminCounters({
@@ -154,14 +161,6 @@ class AdminRepository {
     return snap.exists ? fromDoc(snap, UserProfile.fromJson) : null;
   }
 
-  /// Recherche exacte par e-mail (l'identifiant des comptes).
-  Future<List<UserProfile>> searchUsers(String text) async {
-    final value = text.trim().toLowerCase();
-    if (value.isEmpty) return const [];
-    final q = await _db.collection('users').where('email', isEqualTo: value).limit(20).get();
-    return q.docs.map((d) => fromDoc(d, UserProfile.fromJson)).toList();
-  }
-
   Stream<List<UserProfile>> watchStaff() => _db
       .collection('users')
       .where('staffRole', whereIn: ['admin', 'moderator'])
@@ -170,6 +169,36 @@ class AdminRepository {
 
   Future<void> setRole(String uid, String role) =>
       _functions.httpsCallable('setUserRole').call<void>({'uid': uid, 'role': role});
+
+  /// Donne un rôle à partir d'une adresse e-mail, que la personne ait déjà un
+  /// compte ou non.
+  Future<RoleGrant> grantRole(String email, String role) async {
+    final result = await _functions.httpsCallable('setUserRole').call<Map<String, dynamic>>({
+      'email': email.trim().toLowerCase(),
+      'role': role,
+    });
+    return result.data['status'] == 'pending' ? RoleGrant.pending : RoleGrant.granted;
+  }
+
+  /// Rôles en attente d'une première connexion, du plus récent au plus ancien.
+  Stream<List<AdminRecord>> watchInvites() => _db
+      .collection('staffInvites')
+      .orderBy('createdAt', descending: true)
+      .snapshots()
+      .map((q) => q.docs.map(AdminRecord.fromDoc).toList());
+
+  Future<void> cancelInvite(String email) =>
+      _functions.httpsCallable('setUserRole').call<void>({'email': email, 'role': 'none'});
+
+  /// Demande le rôle qui attend éventuellement la personne connectée.
+  Future<StaffAccess> claimAccess() async {
+    final result = await _functions.httpsCallable('claimStaffInvite').call<Map<String, dynamic>>();
+    return switch (result.data['status']) {
+      'granted' => StaffAccess.granted,
+      'unverified' => StaffAccess.unverified,
+      _ => StaffAccess.none,
+    };
+  }
 
   // ---------- Catalogues ----------
 
@@ -222,6 +251,10 @@ final pendingDeletionsProvider = StreamProvider.autoDispose<List<AdminRecord>>(
 
 final staffProvider = StreamProvider.autoDispose<List<UserProfile>>(
   (ref) => ref.watch(adminRepositoryProvider).watchStaff(),
+);
+
+final staffInvitesProvider = StreamProvider.autoDispose<List<AdminRecord>>(
+  (ref) => ref.watch(adminRepositoryProvider).watchInvites(),
 );
 
 final catalogProvider = StreamProvider.autoDispose.family<List<Map<String, dynamic>>, String>(

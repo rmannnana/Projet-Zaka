@@ -218,7 +218,8 @@ class BottomActionBar extends StatelessWidget {
                   Expanded(
                     child: Text(
                       price!,
-                      maxLines: 2,
+                      // « À partir de 42 000 000 FCFA » prend trois lignes sur un petit écran.
+                      maxLines: 3,
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w800,
                         color: theme.colorScheme.primary,

@@ -67,7 +67,7 @@ Nous ne vendons pas vos données personnelles et nous ne les utilisons pas pour 
 Quand vous envoyez une demande, il reçoit votre nom, votre adresse e-mail, votre numéro de téléphone si vous l'avez indiqué, votre message et les détails de la demande. Il peut vous répondre sur ZAKA, vous appeler ou vous écrire par WhatsApp ; ces échanges hors de ZAKA suivent les règles du service utilisé.
 
 4.2. Le public
-Les annonces en ligne et leurs photos sont publiques. Le profil d'un espace partenaire l'est aussi : nom, description, logo, coordonnées et, pour les professionnels, identifiants de l'entreprise (IFU, RCCM, représentant légal). N'y indiquez que des coordonnées que vous acceptez de rendre publiques. Les copies de vos justificatifs ne sont jamais publiques.
+Les annonces en ligne et leurs photos sont publiques. Le profil d'un espace partenaire l'est aussi : nom, description, logo, ville, pays et statut de vérification. Le téléphone, l'e-mail, l'adresse, les identifiants de l'entreprise (IFU, RCCM, représentant légal) et les justificatifs ne sont jamais publics : seuls les membres de l'espace et l'équipe ZAKA y ont accès.
 
 4.3. L'équipe ZAKA
 Seules les personnes habilitées (administration et modération) accèdent aux comptes, aux justificatifs, aux demandes et aux messages, pour vérifier les partenaires, traiter un signalement, un litige ou une demande d'assistance. Les opérations sensibles sont enregistrées dans un journal.
@@ -89,14 +89,13 @@ Notre base de données et nos fichiers sont hébergés par Google Cloud dans l'U
 6.1. Nous gardons vos données tant que votre compte existe.
 
 6.2. Quand votre demande de suppression est acceptée :
-- votre compte, votre profil, votre photo, vos favoris et vos notifications sont effacés ;
+- votre compte, votre profil, votre photo, vos favoris, vos notifications et les e-mails de service qui vous étaient destinés sont effacés ;
 - dans vos demandes passées, votre nom est remplacé par « Utilisateur supprimé », et votre e-mail et votre téléphone sont retirés ;
 - si vous publiez en tant que particulier, votre espace est rendu anonyme et vos annonces sont retirées du site.
 
 6.3. Certaines informations restent conservées, pour la comptabilité, la sécurité et d'éventuels litiges :
 - les dates, les montants et le texte des demandes et des messages déjà échangés : évitez d'y écrire des informations sensibles ;
 - les paiements, les abonnements, les commissions et le journal des opérations ;
-- la trace technique des e-mails de service qui vous étaient destinés ;
 - les dossiers déjà constitués pour un litige ;
 - les données d'un compte professionnel, qui appartiennent à l'entreprise.
 Vous pouvez nous demander d'effacer un élément précis en nous écrivant.

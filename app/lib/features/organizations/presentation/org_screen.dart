@@ -233,15 +233,16 @@ class _Stats extends ConsumerWidget {
 final _compact = NumberFormat.compact(locale: 'fr');
 
 /// Statut de vérification, avec l'action à mener s'il y en a une.
-class _StatusCard extends StatelessWidget {
+class _StatusCard extends ConsumerWidget {
   const _StatusCard({required this.org});
 
   final Organization org;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final v = org.verification;
+    final note = ref.watch(orgDetailsProvider(org.id)).value?.review.note ?? '-';
     final date = DateFormat.yMMMMd('fr');
 
     final (String text, String? action, Tone tone, IconData icon) = switch (v.status) {
@@ -259,12 +260,12 @@ class _StatusCard extends StatelessWidget {
         Icons.verified_outlined,
       ),
       VerificationStatus.rejected => (
-        l10n.statusRejectedHelp(v.note ?? '-'),
+        l10n.statusRejectedHelp(note),
         l10n.verificationFix,
         Tone.danger,
         Icons.error_outline,
       ),
-      VerificationStatus.suspended => (l10n.statusSuspendedHelp(v.note ?? '-'), null, Tone.danger, Icons.block),
+      VerificationStatus.suspended => (l10n.statusSuspendedHelp(note), null, Tone.danger, Icons.block),
     };
 
     return NoticeCard(
@@ -283,7 +284,7 @@ class _StatusCard extends StatelessWidget {
   }
 }
 
-/// Modification du profil public d'un espace.
+/// Modification du profil d'un espace.
 class EditOrgScreen extends ConsumerWidget {
   const EditOrgScreen({super.key, required this.orgId});
 
@@ -293,9 +294,10 @@ class EditOrgScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final org = ref.watch(organizationProvider(orgId)).value;
+    final details = ref.watch(orgDetailsProvider(orgId)).value;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.orgEditProfile)),
-      body: org == null
+      body: org == null || details == null
           ? const Center(child: CircularProgressIndicator())
           : Readable(
               maxWidth: 640,
@@ -305,7 +307,12 @@ class EditOrgScreen extends ConsumerWidget {
                   OrgProfileForm(
                     type: org.type,
                     submitLabel: l10n.save,
-                    initial: OrgProfileValues(name: org.name, description: org.description, contact: org.contact),
+                    initial: OrgProfileValues(
+                      name: org.name,
+                      description: org.description,
+                      contact: org.contact,
+                      privateContact: details.contact,
+                    ),
                     onSubmit: (values) async {
                       try {
                         await ref
@@ -315,6 +322,7 @@ class EditOrgScreen extends ConsumerWidget {
                               name: values.name,
                               description: values.description,
                               contact: values.contact,
+                              privateContact: values.privateContact,
                             );
                         if (context.mounted) context.pop();
                         return null;

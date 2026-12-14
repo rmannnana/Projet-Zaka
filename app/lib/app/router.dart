@@ -9,6 +9,7 @@ import '../features/admin/presentation/admin_dashboard_screen.dart';
 import '../features/admin/presentation/admin_shell.dart';
 import '../features/admin/presentation/audit_screen.dart';
 import '../features/admin/presentation/catalogs_screen.dart';
+import '../features/admin/presentation/forbidden_screen.dart';
 import '../features/admin/presentation/moderation_screens.dart';
 import '../features/admin/presentation/org_review_screens.dart';
 import '../features/admin/presentation/requests_screens.dart';

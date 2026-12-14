@@ -21,27 +21,31 @@ class VerificationScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final org = ref.watch(organizationProvider(orgId)).value;
+    final details = ref.watch(orgDetailsProvider(orgId)).value;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.verificationFile)),
-      body: org == null
+      body: org == null || details == null
           ? const Center(child: CircularProgressIndicator())
           : Readable(
               maxWidth: 640,
-              child: org.canEditVerification ? _VerificationForm(org: org) : _ReadOnly(org: org),
+              child: org.canEditVerification
+                  ? _VerificationForm(org: org, details: details)
+                  : _ReadOnly(org: org, details: details),
             ),
     );
   }
 }
 
 class _ReadOnly extends StatelessWidget {
-  const _ReadOnly({required this.org});
+  const _ReadOnly({required this.org, required this.details});
 
   final Organization org;
+  final OrgDetails details;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final legal = org.legal ?? const OrgLegal();
+    final legal = details.legal;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -66,8 +70,8 @@ class _ReadOnly extends StatelessWidget {
             for (final kind in DocumentKind.values)
               _DocumentRow(
                 label: kind.label(l10n),
-                status: _documentPath(org, kind) == null ? l10n.documentMissing : l10n.documentReceived,
-                received: _documentPath(org, kind) != null,
+                status: details.review.documents.path(kind) == null ? l10n.documentMissing : l10n.documentReceived,
+                received: details.review.documents.path(kind) != null,
               ),
           ],
         ),
@@ -76,19 +80,11 @@ class _ReadOnly extends StatelessWidget {
   }
 }
 
-String? _documentPath(Organization org, DocumentKind kind) {
-  final docs = org.verification.documents;
-  return switch (kind) {
-    DocumentKind.ifu => docs.ifu,
-    DocumentKind.rccm => docs.rccm,
-    DocumentKind.proofOfAddress => docs.proofOfAddress,
-  };
-}
-
 class _VerificationForm extends ConsumerStatefulWidget {
-  const _VerificationForm({required this.org});
+  const _VerificationForm({required this.org, required this.details});
 
   final Organization org;
+  final OrgDetails details;
 
   @override
   ConsumerState<_VerificationForm> createState() => _VerificationFormState();
@@ -96,13 +92,13 @@ class _VerificationForm extends ConsumerStatefulWidget {
 
 class _VerificationFormState extends ConsumerState<_VerificationForm> {
   final _formKey = GlobalKey<FormState>();
-  late final _ifu = TextEditingController(text: widget.org.legal?.ifuNumber);
-  late final _rccm = TextEditingController(text: widget.org.legal?.rccmNumber);
-  late final _representative = TextEditingController(text: widget.org.legal?.representativeName);
+  late final _ifu = TextEditingController(text: widget.details.legal.ifuNumber);
+  late final _rccm = TextEditingController(text: widget.details.legal.rccmNumber);
+  late final _representative = TextEditingController(text: widget.details.legal.representativeName);
 
   /// Pièces déjà envoyées (dossier refusé) ou nouvellement déposées.
   late final Map<DocumentKind, String> _documents = {
-    for (final kind in DocumentKind.values) kind: ?_documentPath(widget.org, kind),
+    for (final kind in DocumentKind.values) kind: ?widget.details.review.documents.path(kind),
   };
 
   /// Nom du fichier choisi, pour l'affichage.
@@ -170,7 +166,7 @@ class _VerificationFormState extends ConsumerState<_VerificationForm> {
         rccmNumber: _rccm.text.trim(),
         representativeName: _representative.text.trim(),
       );
-      if (legal != widget.org.legal) await repo.updateLegal(widget.org.id, legal);
+      if (legal != widget.details.legal) await repo.updateLegal(widget.org.id, legal);
       await repo.submitVerification(widget.org.id, _documents);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.verificationSent)));
@@ -187,7 +183,7 @@ class _VerificationFormState extends ConsumerState<_VerificationForm> {
     final l10n = AppLocalizations.of(context);
     final busy = _submitting || _uploading != null;
     String? required(String? v) => (v == null || v.trim().length < 3) ? l10n.fieldRequired : null;
-    final note = widget.org.verification.note;
+    final note = widget.details.review.note;
 
     return Form(
       key: _formKey,

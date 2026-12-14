@@ -34,7 +34,7 @@ beforeAll(async () => {
 
 afterAll(() => env.cleanup());
 
-const contact = { phone: "+22670000000", city: "ouagadougou", country: "BF" };
+const contact = { city: "ouagadougou", country: "BF" };
 
 beforeEach(async () => {
   await env.clearFirestore();
@@ -65,7 +65,12 @@ beforeEach(async () => {
     };
     for (const [id, data] of Object.entries(orgs)) {
       await setDoc(doc(db, "organizations", id), data);
+      await setDoc(doc(db, `organizations/${id}/private/details`), {
+        contact: { phone: "+22670000000", address: "Zone du Bois" },
+        verification: { documents: {} },
+      });
     }
+    await setDoc(doc(db, "staffInvites/i1"), { email: "awa@exemple.bf", role: "admin" });
     await setDoc(doc(db, "organizations/owner1/members/awa"), { role: "owner" });
     await setDoc(doc(db, "organizations/agency1/members/moussa"), { role: "owner" });
     await setDoc(doc(db, "organizations/hotel1/members/ali"), { role: "owner" });
@@ -250,17 +255,48 @@ describe("organisations et utilisateurs", () => {
     );
   });
 
+  it("un visiteur lit le profil public, jamais les coordonnées ni les données légales", async () => {
+    await assertSucceeds(getDoc(doc(anon(), "organizations/agency1")));
+    await assertFails(getDoc(doc(anon(), "organizations/agency1/private/details")));
+    await assertFails(getDoc(doc(as("awa"), "organizations/agency1/private/details")));
+    await assertSucceeds(getDoc(doc(as("moussa"), "organizations/agency1/private/details")));
+    await assertSucceeds(getDoc(doc(as("fatou"), "organizations/agency1/private/details")));
+    await assertSucceeds(getDoc(doc(as("modo", { role: "moderator" }), "organizations/agency1/private/details")));
+  });
+
+  it("les coordonnées ne peuvent plus être écrites dans le profil public", async () => {
+    const org = doc(as("moussa"), "organizations/agency1");
+    await assertSucceeds(updateDoc(org, { name: "Faso Immo+", contact: { city: "Koudougou", country: "BF" } }));
+    await assertFails(updateDoc(org, { contact: { ...contact, phone: "+22670000000" } }));
+    await assertFails(updateDoc(org, { "contact.email": "a@b.bf" }));
+    await assertFails(updateDoc(org, { legal: { ifuNumber: "000" } }));
+  });
+
+  it("le propriétaire modifie ses coordonnées, pas les pièces ni les motifs ; un éditeur, rien", async () => {
+    const path = "organizations/agency1/private/details";
+    await assertSucceeds(updateDoc(doc(as("moussa"), path), { contact: { phone: "+22671000000", email: null, address: null } }));
+    await assertFails(updateDoc(doc(as("moussa"), path), { "verification.note": null }));
+    await assertFails(updateDoc(doc(as("moussa"), path), { "verification.documents": { ifu: "x" } }));
+    await assertFails(updateDoc(doc(as("fatou"), path), { contact: { phone: "+22671000000" } }));
+    await assertFails(setDoc(doc(as("moussa"), "organizations/agency1/private/autre"), { contact: {} }));
+  });
+
+  it("les rôles en attente ne se lisent que par un admin et ne s'écrivent pas depuis l'app", async () => {
+    await assertSucceeds(getDoc(doc(as("boss", { role: "admin" }), "staffInvites/i1")));
+    await assertFails(getDoc(doc(as("modo", { role: "moderator" }), "staffInvites/i1")));
+    await assertFails(getDoc(doc(as("awa"), "staffInvites/i1")));
+    await assertFails(setDoc(doc(as("boss", { role: "admin" }), "staffInvites/i2"), { email: "x@y.bf", role: "admin" }));
+    await assertFails(setDoc(doc(as("awa"), "staffInvites/i2"), { email: "x@y.bf", role: "admin" }));
+  });
+
   it("les données légales sont figées une fois le dossier envoyé", async () => {
+    const details = doc(as("ali"), "organizations/hotel1/private/details");
     // hotel1 est "pending" : IFU non modifiable.
-    await assertFails(
-      updateDoc(doc(as("ali"), "organizations/hotel1"), { legal: { ifuNumber: "000" } }),
-    );
+    await assertFails(updateDoc(details, { legal: { ifuNumber: "000" } }));
     await env.withSecurityRulesDisabled((ctx) =>
       updateDoc(doc(ctx.firestore(), "organizations/hotel1"), { "verification.status": "rejected" }),
     );
-    await assertSucceeds(
-      updateDoc(doc(as("ali"), "organizations/hotel1"), { legal: { ifuNumber: "000" } }),
-    );
+    await assertSucceeds(updateDoc(details, { legal: { ifuNumber: "000" } }));
   });
 
   it("un utilisateur modifie son nom mais pas ses organisations", async () => {

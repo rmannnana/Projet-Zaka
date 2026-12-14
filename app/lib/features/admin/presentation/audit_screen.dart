@@ -17,6 +17,8 @@ const _actionLabels = {
   'organization.addMember': 'Membre ajouté',
   'organization.removeMember': 'Membre retiré',
   'user.setRole': 'Rôle modifié',
+  'staffInvite.create': 'Rôle en attente de connexion',
+  'staffInvite.cancel': 'Rôle en attente annulé',
   'privacy.deleteUserData': 'Données personnelles effacées',
   'privacy.refuseDeletion': 'Demande de suppression refusée',
   'subscriptionPlan.create': "Plan d'abonnement créé",

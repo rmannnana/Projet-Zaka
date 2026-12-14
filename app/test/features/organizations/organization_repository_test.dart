@@ -27,7 +27,7 @@ void main() {
       'contact': {'country': 'BF'},
       'verification': {'status': 'suspended'},
     });
-    expect(org.contact.phone, '');
+    expect(org.contact.city, '');
     expect(org.verification.status, VerificationStatus.suspended);
   });
 
@@ -35,7 +35,7 @@ void main() {
     Organization pro(VerificationStatus status) => Organization(
       type: OrgType.agency,
       name: 'Faso Immo',
-      contact: const OrgContact(phone: '+22670000000', city: 'Ouagadougou'),
+      contact: const OrgContact(city: 'Ouagadougou'),
       verification: Verification(status: status),
     );
     expect(pro(VerificationStatus.draft).canEditVerification, isTrue);

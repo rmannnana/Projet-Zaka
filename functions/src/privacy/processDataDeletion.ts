@@ -2,8 +2,10 @@ import { getAuth } from "firebase-admin/auth";
 import { FieldValue } from "firebase-admin/firestore";
 import { getStorage } from "firebase-admin/storage";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
-import { setOrgListingsSuspended } from "../listings/triggers";
 
+import { inviteRef } from "../admin/staffInvites";
+import { setOrgListingsSuspended } from "../listings/triggers";
+import { orgPrivateRef } from "../organizations/privateDetails";
 import { writeAudit } from "../shared/audit";
 import { db } from "../shared/config";
 import { parseInput, requireStaff } from "../shared/guards";
@@ -17,9 +19,24 @@ import {
 } from "./deletionPlan";
 
 /**
+ * Efface les e-mails adressés à la personne (collection `mail` : adresse et
+ * texte du message) et le rôle qui l'attendait éventuellement.
+ */
+async function deleteMailTo(addresses: string[]) {
+  const unique = [...new Set(addresses.flatMap((a) => [a, a.toLowerCase()]))];
+  if (unique.length === 0) return;
+  const mails = await db.collection("mail").where("to", "in", unique).select().get();
+  const writer = db.bulkWriter();
+  for (const mail of mails.docs) writer.delete(mail.ref);
+  for (const address of new Set(unique.map((a) => a.toLowerCase()))) writer.delete(inviteRef(address));
+  await writer.close();
+}
+
+/**
  * Traite une demande d'effacement des données personnelles (CGU, politique de
  * confidentialité) :
- * - supprime le profil, ses favoris et notifications, sa photo et son compte Auth ;
+ * - supprime le profil, ses favoris et notifications, sa photo, les e-mails en file
+ *   d'envoi et son compte Auth ;
  * - remplace le nom et le téléphone figés dans ses demandes par « Utilisateur supprimé »,
  *   en gardant les dates et montants (comptabilité, litiges) ;
  * - anonymise son espace particulier et le retire des comptes pros.
@@ -60,7 +77,8 @@ export const processDataDeletion = onCall(async (request) => {
 
   // 1. Organisations : vérifier qu'aucun compte pro ne se retrouve sans propriétaire.
   const userRef = db.collection("users").doc(uid);
-  const orgIds: string[] = (await userRef.get()).get("orgIds") ?? [];
+  const user = await userRef.get();
+  const orgIds: string[] = user.get("orgIds") ?? [];
   const memberships: Membership[] = [];
   for (const orgId of orgIds) {
     const orgRef = db.collection("organizations").doc(orgId);
@@ -97,8 +115,16 @@ export const processDataDeletion = onCall(async (request) => {
       logoUrl: null,
       contact: { country: org.get("contact.country") ?? null },
       "verification.status": "suspended",
-      "verification.note": "Données personnelles effacées à la demande de l'utilisateur.",
       deletedAt: FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+    // Remplacé en entier : téléphone, e-mail et adresse disparaissent.
+    writer.set(orgPrivateRef(orgId), {
+      contact: {},
+      verification: {
+        documents: {},
+        note: "Données personnelles effacées à la demande de l'utilisateur.",
+      },
       updatedAt: FieldValue.serverTimestamp(),
     });
   }
@@ -119,9 +145,14 @@ export const processDataDeletion = onCall(async (request) => {
   await writer.close();
   for (const orgId of plan.anonymize) await setOrgListingsSuspended(orgId, true);
 
-  // 3. Profil (avec favoris et notifications), photos, compte Auth.
+  // 3. Profil (avec favoris et notifications), photos, e-mails et rôle en attente, compte Auth.
+  const authUser = await getAuth()
+    .getUser(uid)
+    .catch(() => null);
+  const emails = [user.get("email"), authUser?.email].filter((e): e is string => typeof e === "string");
   await db.recursiveDelete(userRef);
   await getStorage().bucket().deleteFiles({ prefix: `public/users/${uid}/` });
+  await deleteMailTo(emails);
   await getAuth()
     .deleteUser(uid)
     .catch((e: { code?: string }) => {

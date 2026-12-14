@@ -17,8 +17,13 @@ export function adminUrl(): string {
   return process.env.ADMIN_URL ?? appUrl();
 }
 
+/** Page du back-office, ex. "/annonces". Les deux sites ont des adresses en `/#/page`. */
+export function adminLink(path: string): string {
+  return `${adminUrl()}/#${path}`;
+}
+
 /** Lien absolu (back-office) ou chemin de l'app publique. */
 export function absoluteLink(link: string | null | undefined): string {
   if (!link) return appUrl();
-  return link.startsWith("http") ? link : `${appUrl()}${link}`;
+  return link.startsWith("http") ? link : `${appUrl()}/#${link}`;
 }

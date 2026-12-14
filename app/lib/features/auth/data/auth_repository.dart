@@ -33,6 +33,9 @@ class AuthRepository {
   /// Envoie le lien de réinitialisation du mot de passe à [email].
   Future<void> sendPasswordReset(String email) => _auth.sendPasswordResetEmail(email: email.trim());
 
+  /// Envoie à la personne connectée un lien pour confirmer son adresse.
+  Future<void> sendEmailVerification() async => _auth.currentUser?.sendEmailVerification();
+
   Future<void> signInWithGoogle() async {
     final provider = GoogleAuthProvider()..setCustomParameters({'prompt': 'select_account'});
     if (kIsWeb) {

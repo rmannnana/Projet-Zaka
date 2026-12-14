@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/listing_widgets.dart';
-import '../../../l10n/app_localizations.dart';
 import '../../auth/data/auth_repository.dart';
 import '../data/admin_repository.dart';
 import '../data/moderation_repository.dart';
@@ -194,24 +193,4 @@ class _Heading extends StatelessWidget {
       style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, fontSize: 18),
     ),
   );
-}
-
-class AdminForbiddenScreen extends ConsumerWidget {
-  const AdminForbiddenScreen({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      body: EmptyState(
-        icon: Icons.lock_outline,
-        title: l10n.adminForbidden,
-        action: OutlinedButton.icon(
-          onPressed: () => ref.read(authRepositoryProvider).signOut(),
-          icon: const Icon(Icons.logout),
-          label: Text(l10n.signOut),
-        ),
-      ),
-    );
-  }
 }

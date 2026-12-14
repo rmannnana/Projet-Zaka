@@ -6,6 +6,7 @@ import { db } from "../shared/config";
 import { parseInput, requireStaff } from "../shared/guards";
 import { notifyUser } from "../shared/notify";
 import { setOrgListingsSuspended } from "../listings/triggers";
+import { orgPrivateRef } from "./privateDetails";
 import { ReviewOrgInput, decisionMessage, nextStatus } from "./verification";
 
 /**
@@ -34,11 +35,20 @@ export const reviewOrg = onCall(async (request) => {
 
     tx.update(orgRef, {
       "verification.status": next,
-      "verification.reviewedBy": staffUid,
-      "verification.reviewedAt": FieldValue.serverTimestamp(),
-      "verification.note": note ?? null,
       updatedAt: FieldValue.serverTimestamp(),
     });
+    tx.set(
+      orgPrivateRef(orgId),
+      {
+        verification: {
+          reviewedBy: staffUid,
+          reviewedAt: FieldValue.serverTimestamp(),
+          note: note ?? null,
+        },
+        updatedAt: FieldValue.serverTimestamp(),
+      },
+      { merge: true },
+    );
     writeAudit(tx, {
       actorUid: staffUid,
       action: `organization.${decision}`,

@@ -6,7 +6,8 @@ part 'organization.freezed.dart';
 part 'organization.g.dart';
 
 /// Document `organizations/{orgId}` : un compte publieur (hôtel, agence,
-/// promoteur ou particulier propriétaire).
+/// promoteur ou particulier propriétaire). Il est public : les coordonnées, les
+/// données légales et les pièces sont dans [OrgDetails].
 @freezed
 abstract class Organization with _$Organization {
   const Organization._();
@@ -18,7 +19,6 @@ abstract class Organization with _$Organization {
     @Default('') String description,
     String? logoUrl,
     required OrgContact contact,
-    OrgLegal? legal,
     @Default(Verification()) Verification verification,
     String? subscriptionId,
     String? createdBy,
@@ -56,20 +56,37 @@ enum OrgType {
 @JsonEnum(fieldRename: FieldRename.snake)
 enum VerificationStatus { draft, pending, verified, rejected, suspended }
 
-
-
+/// Localisation affichée au public.
 @freezed
 abstract class OrgContact with _$OrgContact {
   const factory OrgContact({
-    // Valeurs par défaut : un espace particulier anonymisé n'a plus de contact.
-    @Default('') String phone,
-    String? email,
-    String? address,
+    // Valeurs par défaut : un espace particulier anonymisé n'a plus de ville.
     @Default('') String city,
     @Default('BF') String country,
   }) = _OrgContact;
 
   factory OrgContact.fromJson(Map<String, dynamic> json) => _$OrgContactFromJson(json);
+}
+
+/// Document `organizations/{orgId}/private/details` : lu par les membres de
+/// l'espace et l'équipe ZAKA seulement.
+@freezed
+abstract class OrgDetails with _$OrgDetails {
+  const factory OrgDetails({
+    @Default(OrgPrivateContact()) OrgPrivateContact contact,
+    @Default(OrgLegal()) OrgLegal legal,
+    @JsonKey(name: 'verification') @Default(OrgReview()) OrgReview review,
+  }) = _OrgDetails;
+
+  factory OrgDetails.fromJson(Map<String, dynamic> json) => _$OrgDetailsFromJson(json);
+}
+
+/// Coordonnées réservées à ZAKA et aux membres de l'espace.
+@freezed
+abstract class OrgPrivateContact with _$OrgPrivateContact {
+  const factory OrgPrivateContact({@Default('') String phone, String? email, String? address}) = _OrgPrivateContact;
+
+  factory OrgPrivateContact.fromJson(Map<String, dynamic> json) => _$OrgPrivateContactFromJson(json);
 }
 
 @freezed
@@ -101,14 +118,23 @@ abstract class VerificationDocuments with _$VerificationDocuments {
 abstract class Verification with _$Verification {
   const factory Verification({
     @Default(VerificationStatus.draft) VerificationStatus status,
-    @Default(VerificationDocuments()) VerificationDocuments documents,
     @TimestampConverter() DateTime? submittedAt,
-    String? reviewedBy,
-    @TimestampConverter() DateTime? reviewedAt,
-    String? note,
   }) = _Verification;
 
   factory Verification.fromJson(Map<String, dynamic> json) => _$VerificationFromJson(json);
+}
+
+/// Pièces du dossier et dernière décision de l'équipe ZAKA.
+@freezed
+abstract class OrgReview with _$OrgReview {
+  const factory OrgReview({
+    @Default(VerificationDocuments()) VerificationDocuments documents,
+    String? reviewedBy,
+    @TimestampConverter() DateTime? reviewedAt,
+    String? note,
+  }) = _OrgReview;
+
+  factory OrgReview.fromJson(Map<String, dynamic> json) => _$OrgReviewFromJson(json);
 }
 
 /// Document `organizations/{orgId}/members/{uid}`.

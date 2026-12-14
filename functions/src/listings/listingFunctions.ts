@@ -3,7 +3,7 @@ import { HttpsError, onCall } from "firebase-functions/v2/https";
 
 import { effectiveLimits } from "../billing/features";
 import { DAY_MS, parseDay } from "../bookings/stay";
-import { adminUrl } from "../shared/appConfig";
+import { adminLink } from "../shared/appConfig";
 import { writeAudit } from "../shared/audit";
 import { db } from "../shared/config";
 import { parseInput, requireAdmin, requireAuth, requireStaff, staffRoleOf } from "../shared/guards";
@@ -96,7 +96,7 @@ export const publishListing = onCall(async (request) => {
     notifyUser(batch, staffUid, {
       title: "Annonce à valider",
       body: `${org.name} a envoyé « ${listingTitle(listing)} » à la validation.`,
-      link: `${adminUrl()}/annonces`,
+      link: adminLink("/annonces"),
     });
   }
   await batch.commit();
@@ -223,7 +223,7 @@ export const inspectListing = onCall(async (request) => {
         notifyUser(tx, uid, {
           title: "Visite sur place à faire",
           body: `« ${title} »${place ? ` (${place})` : ""} doit être vérifié sur place avant approbation.`,
-          link: `${adminUrl()}/annonces`,
+          link: adminLink("/annonces"),
         });
       }
       for (const uid of members) {
@@ -258,7 +258,7 @@ export const inspectListing = onCall(async (request) => {
         notifyUser(tx, uid, {
           title: "Compte rendu de visite",
           body: `« ${title} » : avis ${input.favorable ? "favorable" : "défavorable"} de ${staffName}. L'annonce attend votre décision.`,
-          link: `${adminUrl()}/annonces`,
+          link: adminLink("/annonces"),
         });
       }
     }

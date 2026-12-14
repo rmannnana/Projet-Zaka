@@ -41,7 +41,7 @@ class ZakaApp extends ConsumerWidget {
 }
 
 /// Bandeau « DEV » pendant le développement.
-/// Absent dans l'APK à partager (`ENV_MARKS=false`).
+/// Absent des sites, de l'APK et de l'AAB (`ENV_MARKS=false` dans `config/dev.json`).
 class EnvBanner extends StatelessWidget {
   const EnvBanner({super.key, required this.flavor, required this.child});
 

@@ -183,15 +183,16 @@ erDiagram
 |---|---|---|
 | type | enum | `hotel` · `individual_owner` · `agency` · `developer` |
 | name, description, logoUrl | string | |
-| contact | map | téléphone, e-mail, adresse, ville, pays |
-| legal | map | `{ ifuNumber, rccmNumber, representativeName }` |
+| contact | map | ville, pays |
 | verification.status | enum | (protégé) `draft` · `pending` · `verified` · `rejected` · `suspended` |
-| verification.documents | map | `{ ifu, rccm, proofOfAddress }` : chemins Storage privés (vide pour un particulier) |
-| verification.submittedAt / reviewedBy / reviewedAt / note | | (protégé) |
+| verification.submittedAt | timestamp | (protégé) |
 | createdBy | string | (protégé) uid du créateur |
 | subscriptionId | string? | (protégé) abonnement en cours |
 
 - `organizations/{orgId}/members/{uid}` → `{ role: owner|editor, addedAt }`
+- `organizations/{orgId}/private/details` → partie privée, lue par les membres et l'équipe ZAKA seulement : `contact { phone, email, address }`, `legal { ifuNumber, rccmNumber, representativeName }`, `verification { documents { ifu, rccm, proofOfAddress }, reviewedBy, reviewedAt, note }` (chemins Storage privés ; pièces et décision écrites par les Cloud Functions)
+
+**`staffInvites/{empreinte de l'adresse}`** : rôle en attente `{ email, role, invitedBy, createdAt }` pour une personne sans compte ou dont l'adresse n'est pas confirmée (lecture : admins ; écriture : `setUserRole`).
 
 **Cycle de vérification**
 - **Pro** (hôtel, agence, promoteur) : `draft` (pièces en cours d'envoi) → `pending` (dossier complet) → `verified` ou `rejected` (avec motif).
@@ -500,7 +501,8 @@ Le détail des champs figure dans la version précédente du plan et sera repris
 | `onPropertyUpdated` | Firestore | Bien en ligne modifié par son publieur : date la nouvelle demande d'approbation et alerte l'équipe |
 | `moderateListing` | Callable (modérateur) | Suspend (motif obligatoire) ou rétablit une annonce, dans son état précédent |
 | `setFeatured` / `recordView` | Callable | Mise à la une dans la limite du plan ; compteur de vues des fiches |
-| `setUserRole` | Callable (admin) | Pose les custom claims |
+| `setUserRole` | Callable (admin) | Donne ou retire un rôle (custom claim), par compte ou par adresse e-mail. Adresse sans compte ou non confirmée : le rôle est mis en attente |
+| `claimStaffInvite` | Callable | Appelée par le back-office : donne à la personne connectée le rôle qui l'attend, si son adresse est confirmée |
 | `createBookingRequest` | Callable | Valide les dates et la capacité, calcule l'estimation, fixe `expiresAt` à +48 h, notifie l'hôtel |
 | `updateBookingStatus` | Callable | Vérifie la transition et les droits, notifie le client, écrit l'audit |
 | `bookingMaintenance` | Planifiée (toutes les 15 min) | Passe en `expired` les demandes sans réponse dans le délai, rappelle l'hôtel quand il reste moins de 12 h, termine d'office les séjours acceptés 3 jours après le départ |
@@ -516,7 +518,7 @@ Le détail des champs figure dans la version précédente du plan et sera repris
 | `onBookingMessageCreated` / `onLeadMessageCreated` | Firestore | Notifie l'autre partie d'un message ; la réponse du client à une demande de précisions remet la réservation en attente |
 | `onNotificationCreated` | Firestore | Envoie chaque notification de l'app en push (FCM) et par e-mail (collection `mail`, extension Trigger Email) |
 | `onReportCreated` | Firestore | Alerte les modérateurs |
-| `processDataDeletion` | Callable (modérateur) | Efface le profil, les photos et le compte Auth ; remplace les données personnelles dans les demandes et messages par « Utilisateur supprimé » ; garde les montants pour la comptabilité |
+| `processDataDeletion` | Callable (modérateur) | Efface le profil, les photos, les e-mails en file d'envoi et le compte Auth ; remplace les données personnelles dans les demandes et messages par « Utilisateur supprimé » ; garde les montants pour la comptabilité |
 | `expireSubscriptions` | Planifiée (chaque jour, 3 h) | Prévient 7 jours avant la fin, puis repasse au plan Gratuit les abonnements échus |
 | `dailyStats` | Planifiée (chaque nuit) | *Pas encore développée* : au MVP, les statistiques sont des compteurs par annonce et les compteurs du tableau de bord ; export BigQuery après le lancement |
 | `cinetpayWebhook` | HTTPS | Retour de paiement CinetPay (phase 6) |

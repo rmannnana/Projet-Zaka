@@ -91,14 +91,28 @@ service cloud.firestore {
     // ---------- Organisations ----------
 
     match /organizations/{orgId} {
-      // Profil public du publieur (nom, contact). Les pièces sont dans Storage, en privé.
+      // Profil public du publieur : nom, présentation, logo, ville, pays, statut.
+      // Téléphone, e-mail, adresse et données légales sont dans private/details.
       allow read: if true;
       // Création et vérification : via Cloud Functions.
       allow create, delete: if false;
-      // Les données légales (IFU, RCCM, représentant) sont figées dès l'envoi du dossier.
       allow update: if isOrgOwner(orgId)
-        && keeps(['type', 'verification', 'subscriptionId', 'createdBy', 'createdAt', 'deletedAt'])
-        && (keeps(['legal']) || resource.data.verification.status in ['draft', 'rejected']);
+        && onlyChanges(['name', 'description', 'logoUrl', 'contact', 'updatedAt'])
+        && request.resource.data.contact.keys().hasOnly(['city', 'country']);
+
+      // Coordonnées, identifiants légaux, pièces et motifs : membres et équipe ZAKA.
+      match /private/details {
+        allow read: if isMember(orgId) || isStaff();
+        allow create, delete: if false;
+        // Les données légales (IFU, RCCM, représentant) sont figées dès l'envoi du dossier.
+        allow update: if isOrgOwner(orgId)
+          && onlyChanges(['contact', 'legal', 'updatedAt'])
+          && request.resource.data.contact.keys().hasOnly(['phone', 'email', 'address'])
+          && (keeps(['legal'])
+              || (org(orgId).verification.status in ['draft', 'rejected']
+                  && request.resource.data.legal.keys().hasOnly(
+                       ['ifuNumber', 'rccmNumber', 'representativeName'])));
+      }
 
       match /members/{memberUid} {
         allow read: if isMember(orgId) || isStaff();
@@ -357,6 +371,12 @@ service cloud.firestore {
 
     match /auditLogs/{logId} {
       allow read: if isStaff();
+      allow write: if false;
+    }
+
+    // Rôles en attente d'une première connexion (écrits par setUserRole).
+    match /staffInvites/{inviteId} {
+      allow read: if isAdmin();
       allow write: if false;
     }
 
