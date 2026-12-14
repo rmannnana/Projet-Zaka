@@ -169,7 +169,7 @@ Ils sont obligatoires pour publier sur les stores ou exigés par le cahier des c
 - [ ] (en cours) **Conditions générales d'utilisation** et **politique de confidentialité** : version du 14/12/2026 en ligne, dans `app/assets/legal/`. Reste à faire : ajouter la raison sociale, le RCCM, l'IFU et l'adresse dès l'immatriculation, et faire relire par un juriste. Adresse à donner à Google Play : `https://zaka-dev-01.web.app/#/confidentialite`
 - [ ] Vérifier auprès de la **CIL du Burkina Faso** les formalités de déclaration du traitement des données
 - [ ] **Conditions partenaires** (règles de publication, commissions, abonnements)
-- [ ] Fiches des stores : nom, description, captures d'écran, icône, catégorie
+- [ ] (en cours) Fiche Google Play : descriptions, image d'illustration, icône et 8 captures prêtes dans [play-store](play-store/) ; vidéo à publier sur YouTube. Reste à remplir la fiche dans la Play Console
 - [x] Procédure de **sauvegarde et restauration** (livrable du cahier des charges) : [SAUVEGARDE_RESTAURATION.md](SAUVEGARDE_RESTAURATION.md)
 
 ---
